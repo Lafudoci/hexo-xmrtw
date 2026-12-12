@@ -72,6 +72,358 @@
       <div class="outer">
         <section id="main">
   
+    <article id="y2018-devmeeting-20180909" class="article article-type-y2018" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2018/09/15/devmeeting-20180909/" class="article-date">
+  <time datetime="2018-09-15T04:39:53.000Z" itemprop="datePublished">2018-09-15</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2018/09/15/devmeeting-20180909/">開發者會議紀錄 DevMeeting 20180909</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <ul>
+<li><ul>
+<li>由於與表定分叉更新的時間已非常接近(約於2018年10月18)，因此下次的版號將直上V0.13.0.0而非原規劃的v0.12.4.0</li>
+<li>最新的PoW已更動為CryptoNightv2，需要一些會C++的開發者幫忙審查</li>
+<li>Kovri 的程式碼已正式從GitHub移至Gitlab，而主要的Monero 程式碼尚未決定是否要移動<ul>
+<li>很可能以Gitlab為主而Github作為鏡像備份</li>
+<li>也可能Monero就直接用Gitlab的軟體自行架站</li>
+<li>防彈協定(BulletProofs)與CryptoNightv2程式碼的合併並於testnet上運行預期會在9月10-11號開始</li>
+<li>  下次開會時間為2018年9月16號</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+        
+          <p class="article-more-link">
+            <a href="/2018/09/15/devmeeting-20180909/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2018/09/15/devmeeting-20180909/" data-id="cmxk8uttn004b26m25vxz3do6" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/CryptoNight/" rel="tag">CryptoNight</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Gitlab/" rel="tag">Gitlab</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2018-multiple-counting-bug" class="article article-type-y2018" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2018/09/06/multiple-counting-bug/" class="article-date">
+  <time datetime="2018-09-06T09:49:51.000Z" itemprop="datePublished">2018-09-06</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/">官方消息宣布</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2018/09/06/multiple-counting-bug/">關於重複計數漏洞的事後檢討</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>這篇文章要來談重複計數(multiple counting)的漏洞，其包括了兩個變種。這篇文章的目標是對上述的漏洞提供完整的細節，解釋這是如何被用來攻擊線上服務、商家與交易所，並且 Monero (開發)社群是如何處理這個漏洞。</p>
+<p>重複計數漏洞的兩個變種存在於子地址(subaddress)功能中，這功能用了個不同的交易金鑰程式碼架構。第一個漏洞的變種簡單來說就是沒有對重複的公鑰進行檢查，因此攻擊者可以重複將同份交易公鑰包含在交易中，這結果導致了接收者的錢包會回報收到了x倍於其真正收到的的交易數量(x是代表收到幾次交易金鑰的一個整數)，所有用來回報收到交易的指令(如show_transfers (CLI), get_transfers (RPC))都被此漏洞影響。但是餘額並沒有受到影響，錢包依舊會回報正常的資金餘額。可惜的是，大多數的交易所都是利用 get_transfers 或 get_payments RPC指令在運作，因此重複的交易公鑰將會導致計算出錯誤的金額。 </p>
+<p>不幸的是，這個漏洞的變種非常容易被使用，攻擊者可以輕易的利用在 src/cryptonote_core/cryptonote_tx_utils.cpp 中的 add_tx_pub_key_to_extra(tx, txkey_pub) 來附加重複的交易公鑰。實際上的運作如下: 攻擊者在 src/cryptonote_core/cryptonote_tx_utils.cpp 中附加了譬如三次的金鑰，因此在他的交易中就會出現四筆相同的交易公鑰。這導致了當攻擊者將一筆 1 XMR 的交易發送至目標交易所的時候，交易所很有可能就會計帳給攻擊者 4 XMR 的餘額，於是攻擊者就可以領出4 XMR的資金而惡意盜取了交易所 3 XMR 的資金。若交易所沒有進行對餘額與進出交易金額的核對或檢查熱錢包的異常狀況，那麼攻擊者基本上可以重複上述攻擊直到交易所的熱錢包被領空或更慘的是到整個交易所的資金耗盡為止。 </p>
+<p>本漏洞的第二個變種，<a target="_blank" rel="noopener" href="https://hackerone.com/reports/379049">在 HackerOne 上有完整的報告</a>，原理是程式碼沒有對假冒的交易公鑰進行檢查。因此攻擊者可以利用變造後的交易公鑰欺騙錢包使其將交易輸出計算為實際收到的兩倍，而與第一個變種類似，錢包餘額並不會受到此漏洞影響。 本漏洞的第一個變種<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/issues/3983">最早是在 GitHub 上被提出</a>並迅速地在<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/3985">這份 PR 中被 moneromooo 修正</a>。 不幸的是，這個漏洞的嚴重性被低估，直到 (i) 一個交易所的 Monero 分叉幣被利用此手法攻擊 (ii) 在 HackerOne 上的一位資安研究員(jagerman)提供了<a target="_blank" rel="noopener" href="https://hackerone.com/reports/377592">完整報告關於如何利用此漏洞</a>竊取交易所資金。而漏洞的第二變種是由 <a target="_blank" rel="noopener" href="https://hackerone.com/reports/379049">HackerOne 上的 phiren 所提出</a>，並也被快速的<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/4118">在此份PR中修正</a>。兩份修正都已由 fluffypony 合併在 v0.12.3.0 的發布版本中。 </p>
+<p>在 v0.12.3.0 定版之後，筆者(dEBRUYNE)與其他開發者們私下地盡可能通知了所有的交易所、線上服務、與商家。但顯然這不是個最好的方法: (i)這不可避免地排除了與我們沒有聯絡管道但又是 Monero 生態中重要的對象。(ii) 這可能導致差別待遇的觀感。此外，這個漏洞消息應該要於公開地郵件列表中發布，但可惜的是並沒有，我們應要能從這樣的疏忽中記取教訓。我們是一個 Monero 的社群，應該要找出一個更順暢的資安弱點處理流程(譬如回報重要漏洞給交易所、線上服務與商家的的流程)，一個只提供給交易所、線上服務與商家的”祕密”郵件列表或許符合這個概念。加上需要一些繁瑣的認證程序或許會比公開的郵件列表安全，因為聰明的攻擊者會毫不猶豫地訂閱這份郵件列表。 </p>
+<p>總而言之，在錢包中的一個重要漏洞，在初期被低估其嚴重性，導致在攻擊者得以在 Monero 生態中的竊取交易所的資金。幸好，這個漏洞僅限於影響錢包軟體中的計帳功能，而在交易協定和貨幣發行量上沒有受到影響。我們必須在此次事件中記取教訓去改進使我們在未來遇到類似漏洞時能夠阻緩其帶來的影響。此外，這個事件也是一個重要的提醒，加密貨幣與其軟體都還是在發展中階段，容易出現(重大)漏洞。因此對於提供服務的單位，盡可能納入完整性檢查是比較好的(替如檢查交易總和是否吻合真實帳戶餘額)，此外，Monero 開發社群也正在研究加入這類核對功能至 RPC 錢包中的可行性。 </p>
+<p>註記: 1. 一份包含著50份相同交易公鑰的交易範例: (01ede13f013833f8aef14a9397b83fd5171833ab55bc480104dd6ba86ca8f13558) 可以<a target="_blank" rel="noopener" href="https://xmrchain.net/tx/705501446556cb9dfed7997c6f3e31e76c43bdf459ae8c5485b8d1600bb7e142">在此查看</a>這份交易內容。 </p>
+<p>本篇消息譯自核心開發團隊網站: <a target="_blank" rel="noopener" href="https://getmonero.org/2018/09/05/a-post-mortum-of-the-multiple-counting-bug-2018-09-05.html">https://getmonero.org/2018/09/05/a-post-mortum-of-the-multiple-counting-bug-2018-09-05.html</a></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2018/09/06/multiple-counting-bug/" data-id="cmxk8uttn004726m2ampmgz2r" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Subaddresses/" rel="tag">Subaddresses</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%BC%8F%E6%B4%9E/" rel="tag">漏洞</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2018-devmeeting-20180826" class="article article-type-y2018" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2018/08/29/devmeeting-20180826/" class="article-date">
+  <time datetime="2018-08-28T16:19:30.000Z" itemprop="datePublished">2018-08-29</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2018/08/29/devmeeting-20180826/">開發者會議紀錄 DevMeeting 20180826</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <ul>
+<li>  下次分叉的日期暫訂為2018年的10月18日</li>
+<li>SChernykh已貼出了CrptoNight-v2最後的更動<ul>
+<li>  即將要合併入程式碼</li>
+<li>  這將會是分叉後的新Proof of Work協定</li>
+</ul>
+</li>
+<li>最終版的防彈協定即將要合併<ul>
+<li>  不確定是否會納入數個可以加速程式速度的程式碼修正</li>
+</ul>
+</li>
+<li>  Endogenic 的LightWallet pull request需要幫忙審閱</li>
+<li>  ph4r05 提交了一些初步的程式碼來支援Trezor的硬體錢包</li>
+<li>一旦新防彈協定和CryptoNight-v2的合併入主程式碼後，testnet的區塊鏈將會重組並會需要一些測試者<ul>
+<li>  預計下禮拜開始，最早禮拜二。</li>
+</ul>
+</li>
+<li>  GUI在分叉前可能還是會有個v0.12.4.0的更新發布</li>
+<li>  讓Monero可進行重現編譯(reproducible builds)的工作持續進行中，正在徵求額外的協助</li>
+<li>  下次開會時間是2018年9月9日
+        
+          <p class="article-more-link">
+            <a href="/2018/08/29/devmeeting-20180826/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2018/08/29/devmeeting-20180826/" data-id="cmxk8uttl004026m2c1ue6p8u" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/CrptoNight/" rel="tag">CrptoNight</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Trezor/" rel="tag">Trezor</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/reproducible-build/" rel="tag">reproducible build</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2018-devmeeting-20180729" class="article article-type-y2018" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2018/08/01/devmeeting-20180729/" class="article-date">
+  <time datetime="2018-07-31T16:01:45.000Z" itemprop="datePublished">2018-08-01</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2018/08/01/devmeeting-20180729/">開發者會議紀錄 DevMeeting 20180729</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <ul>
+<li>已收到所有防彈協定的審查結果了<ul>
+<li>  未發現明顯的問題</li>
+<li>  並得到一些最佳化上的建議</li>
+<li>  所有跡象都顯示防彈協定將可以被排入下一次的協定升級中</li>
+</ul>
+</li>
+<li>vtnerd 研究msgpack應用在monero上的編碼已有一段時間，預計將可與json做為並行方案<ul>
+<li>  msgpack是編碼/解碼速度普遍較純JSON快的二進位通訊編碼</li>
+</ul>
+</li>
+<li>  vtnerd 將會繼續處理ZeroMQ(0MQ)的實作</li>
+<li>  MoneroMooo 開發出了一個區塊鏈的分析工具來計算交易輸出來源的基數(the cardinal of an output’s ancestry)</li>
+<li>  還有一大堆GUI的工作仍舊持續在進行中</li>
+<li>  hyc正在測試新的PoW運作方案-randomJS已經用C++改寫，且正在Wownero中測試</li>
+<li>  下次會議將於8月12日舉行
+        
+          <p class="article-more-link">
+            <a href="/2018/08/01/devmeeting-20180729/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2018/08/01/devmeeting-20180729/" data-id="cmxk8uttm004426m27ef890ey" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Proof-of-Work/" rel="tag">Proof of Work</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/msgpack/" rel="tag">msgpack</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/randomJS/" rel="tag">randomJS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2018-devmeeting-20180715" class="article article-type-y2018" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2018/07/29/devmeeting-20180715/" class="article-date">
+  <time datetime="2018-07-29T15:57:52.000Z" itemprop="datePublished">2018-07-29</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2018/07/29/devmeeting-20180715/">開發者會議紀錄 DevMeeting 20180715</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <ul>
+<li>  Monero v0.12.3 CLI命令列介面版本錢包已發布</li>
+<li>Monero v0.12.3 GUI錢包<ul>
+<li>  已標記發布版本號並由Fluffy編譯發布</li>
+<li>  此版本將開始原生支援Ledger硬體錢包</li>
+<li>  0.12.3版發布之後，後續的重要目標將是改善使用者體驗</li>
+<li>  亦將開始開發安卓和iOS系統原生支援的版本</li>
+<li>  若任何人對套件打包有興趣，請與dEBRUYNE聯繫</li>
+</ul>
+</li>
+<li>rbrunner 持續開發Monero訊息系統中<ul>
+<li>  endogenic 表示他們打算做出類似OpenMonero的東西</li>
+</ul>
+</li>
+<li>  Oneiric 正在處理 Kovri的SSU(加密的UDP封包)</li>
+<li>  endogenic 成功的把Monero原始碼轉譯(transpiling)成Javascript了(透過wasm)</li>
+<li>vtnerd 預估Lightwallet的起始/測試用伺服器的實作PR將會在今日(7/15)上傳<ul>
+<li>  隨著進度的推展將會有許多次較小的程式碼上傳</li>
+</ul>
+</li>
+<li>  可能將會有個小版釋出(0.12.3.1 或 0.12.4)來修正會隨機閃退的問題</li>
+<li>  若你對學習嵌入式硬體的開發有興趣，請聯繫msvb-lab。該硬體團隊開發出了一款徽章，將會在今年的世界駭客大賽上亮相，這是個很好的入門學習機會。
+        
+          <p class="article-more-link">
+            <a href="/2018/07/29/devmeeting-20180715/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2018/07/29/devmeeting-20180715/" data-id="cmxk8uttl003x26m2bswga9hd" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Kovri/" rel="tag">Kovri</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" rel="tag">輕錢包</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2018-devmeeting-20180701" class="article article-type-y2018" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2018/07/10/devmeeting-20180701/" class="article-date">
+  <time datetime="2018-07-10T12:09:06.000Z" itemprop="datePublished">2018-07-10</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2018/07/10/devmeeting-20180701/">開發者會議紀錄 DevMeeting 20180701</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <ul>
+<li>  今日的會議十分簡短，多數圍繞在如何使GUI效能更好的各種方式上。
+        
+          <p class="article-more-link">
+            <a href="/2018/07/10/devmeeting-20180701/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2018/07/10/devmeeting-20180701/" data-id="cmxk8uttk003t26m2ccsc9hub" class="article-share-link">Share</a>
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+  
     <article id="y2018-devmeeting-20180617" class="article article-type-y2018" itemscope itemprop="blogPost">
   <div class="article-meta">
     <a href="/2018/06/26/devmeeting-20180617/" class="article-date">
@@ -123,7 +475,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/06/26/devmeeting-20180617/" data-id="cmxk3enui003q29m29jc96u2w" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/06/26/devmeeting-20180617/" data-id="cmxk8uttj003q26m2ay1cbpbk" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ZeroMQ/" rel="tag">ZeroMQ</a></li></ul>
@@ -192,7 +544,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/05/24/devmeeting-20180520/" data-id="cmxk3enui003k29m26vzded7z" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/05/24/devmeeting-20180520/" data-id="cmxk8uttj003n26m2dbgze3a6" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/OpenCart/" rel="tag">OpenCart</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/mymonero/" rel="tag">mymonero</a></li></ul>
@@ -277,7 +629,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/05/11/devmeeting-20180506/" data-id="cmxk3enuh003h29m20kysgjkh" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/05/11/devmeeting-20180506/" data-id="cmxk8utti003k26m2hrduatr9" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Lithium-Luna/" rel="tag">Lithium Luna</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Monero-Research-Lab/" rel="tag">Monero Research Lab</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li></ul>
@@ -342,378 +694,10 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/04/27/devmeeting-20180422/" data-id="cmxk3enuh003f29m273ka4uq1" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/04/27/devmeeting-20180422/" data-id="cmxk8utti003h26m27mae1504" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Lithium-Luna/" rel="tag">Lithium Luna</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Proof-of-Work/" rel="tag">Proof of Work</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/mymonero/" rel="tag">mymonero</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2018-devmeeting-20180318" class="article article-type-y2018" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2018/03/19/devmeeting-20180318/" class="article-date">
-  <time datetime="2018-03-19T13:58:45.000Z" itemprop="datePublished">2018-03-19</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2018/03/19/devmeeting-20180318/">開發者會議紀錄 DevMeeting 20180318</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <ul>
-<li>為了讓測試所有新功能的時間更充裕，Monero的發布時間推遲到4月6日附近: <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/3424">https://github.com/monero-project/monero/pull/3424</a><ul>
-<li>  0.12版版名為”Lithium Luna”</li>
-<li>  預計會在本周被tag上正式版本號並準備好提供測試</li>
-</ul>
-</li>
-<li>0.12版的重要功能<ul>
-<li>  多重簽名(Multisig)</li>
-<li>  子地址(SubAddresses)</li>
-<li>  將預設環簽(Ring)數量從五提升到七</li>
-<li>  為了對抗ASIC而微調了Proof of Work演算法</li>
-<li>  Ledger硬體錢包的初步功能支援</li>
-<li>  金鑰映像攻擊緩解措施</li>
-</ul>
-</li>
-<li>  官方GUI錢包的暗色系佈景主題應當在本周會完成</li>
-</ul>
-        
-          <p class="article-more-link">
-            <a href="/2018/03/19/devmeeting-20180318/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/03/19/devmeeting-20180318/" data-id="cmxk3enug003a29m20geugph9" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Lithium-Luna/" rel="tag">Lithium Luna</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Subaddresses/" rel="tag">Subaddresses</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" rel="tag">金鑰映像</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2018-devmeeting-20180311" class="article article-type-y2018" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2018/03/19/devmeeting-20180311/" class="article-date">
-  <time datetime="2018-03-19T13:50:41.000Z" itemprop="datePublished">2018-03-19</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2018/03/19/devmeeting-20180311/">開發者會議紀錄 DevMeeting 20180311</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <ul>
-<li>  防彈協定委外審核的募資完成了，將有三方的審核開始分頭進行。</li>
-<li>  Moneromooo 在GUI上作出了一些當金鑰映像被重複使用下造成之風險的<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/3322/files">緩解措施</a>。</li>
-<li>  Ledger的程式碼已經合併入Monero codebase了，但這不代表Monero已經可以在Ledger上使用了，Ledger 團隊還正在將功能植入他們的軟體中。</li>
-<li>  Stagenet 已經被建立起來了。</li>
-<li>  surae將在近日公布一個”神奇的”事情。針對讓學生學習加密貨幣與興建學校所創立的一個非營利教育組織。</li>
-<li>  Moneromooo的波羅米安簽名加速(Borromean Signature Speedup)(約可加快10%的簽名驗證時間)若趕不及在三月底一起發布，就會在之後使用小數版號更新的方式發布。</li>
-<li>  某些鼓勵不要使用Payment ID的措施已經在做了。但這”至少”在九月以前不會啟用-且基於兼容的問題，其相關功能(在可預見未來內)並不會被完全移除。</li>
-<li>Endogenic 與vtnerd 正埋首於”門羅幣共識函式庫”(libMoneroConsensus)<ul>
-<li>  是個可以輕易存取Monero的核心服務來發送交易的程式/工具函式庫</li>
-<li>  將會減少開發一個新的軟體時把 Monero”import”所需要的工作</li>
-<li>  他們需要各方的協助。_有興趣的開發者們請注意_，快去看看有什麼能幫忙的。</li>
-</ul>
-</li>
-<li>驚爆!發布版本名稱還沒有被訂出來!<ul>
-<li>  可能會是Lithium Luna</li>
-</ul>
-</li>
-</ul>
-        
-          <p class="article-more-link">
-            <a href="/2018/03/19/devmeeting-20180311/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/03/19/devmeeting-20180311/" data-id="cmxk3enug003c29m2b88uf7fb" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Borromean-Signature-Speedup/" rel="tag">Borromean Signature Speedup</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/libMoneroConsensus/" rel="tag">libMoneroConsensus</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%98%E6%AC%BEID/" rel="tag">付款ID</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2018-devmeeting-20180304" class="article article-type-y2018" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2018/03/08/devmeeting-20180304/" class="article-date">
-  <time datetime="2018-03-08T13:19:17.000Z" itemprop="datePublished">2018-03-08</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2018/03/08/devmeeting-20180304/">開發者會議紀錄 DevMeeting 20180304</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <ul>
-<li>  Ledger(Blue/Nano S)上的程式碼已經成功的合併了</li>
-<li>  本周應該還有最後一次的PoW更新會上傳至Github</li>
-<li>  未來幾天將會公布確切的硬分叉區塊高度</li>
-<li>  已有共識決議將環狀簽名大小預設值調整為7</li>
-<li>  審查防彈協定的募資活動(於論壇資助系統上)將訂於三月五日(周一)開始。Sarang將會公布更多資訊。</li>
-<li>  若你對如何減輕因重複使用金鑰而造成的隱私疑慮的”技術性”討論有興趣，請點<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/3322">這裡</a></li>
-</ul>
-        
-          <p class="article-more-link">
-            <a href="/2018/03/08/devmeeting-20180304/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/03/08/devmeeting-20180304/" data-id="cmxk3enuf003729m2b0zeh9cc" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ASIC/" rel="tag">ASIC</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2018-core-team-announcement" class="article article-type-y2018" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2018/03/07/core-team-announcement/" class="article-date">
-  <time datetime="2018-03-07T03:01:22.000Z" itemprop="datePublished">2018-03-07</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/">官方消息宣布</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2018/03/07/core-team-announcement/">核心開發團隊公告</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p><img src="/2018/03/07/core-team-announcement/monero-core.jpg" class="" title="monero-core"></p>
-
-<p>在Monero上的2018年，許多令人興奮的新技術正順利地進行著，然而為了保持Monero可以走在隱私保護與區塊鏈技術的尖端，技術並不是全部。考慮到這點，核心開發團隊(Core Team )想要在以下的文章提醒整個社群關於核心開發者在這專案中所扮演的角色和地位。 </p>
-<p>核心開發者在Monero中的角色常常是個讓人難以理解的事情，尤其是與其他的加密貨幣專案領導結構相比之下顯得不同。有鑑於不需信任(trustless)的社群經營尚無法實現，在某些情況下還是要有人負責需要信任的那些工作。簡單的例子就像是域名的管理(如getmonero.org)或是伺服器的管理(getmonero.org網站所在的伺服器)，目前是沒有辦法讓一個去中心化的社群一起來擁有一個域名，所以有人就必須負責擁有這個域名。這種概念就像是核心開發團隊負責作為一個去中心化社群與中心化現實世界的橋樑。 核心開發團隊的責任如下(無特定順序):</p>
-<ul>
-<li>  作為主要可信任的社群資助系統(Forum Funding System, FFS)的仲裁人，確保眾籌成功的專案有被依規格完成。</li>
-<li>  管理Monero專案的程式碼，包括在GitHub上合併提交的修改、保存備份、以及確保任何人都可以安全且自由的取得程式碼。</li>
-<li>  管理Monero專案的捐款，並把Monero花在被認為適合的專案上。</li>
-<li>  簽署與分發可信任的官方版本Monero客戶端軟體。</li>
-<li>  為Monero專案設定方向與遠景。</li>
-</ul>
-<p>那些認為核心開發團隊怠惰於責任的人們都可以自由取用(fork)一份專案程式碼出去，開創一個新的專案，就如同Monero當初誕生時thankful_for_today所做的事情。 下列則是核心開發團隊”不”負責的部分，舉一些常常被社群誤會怪罪的事項:</p>
-<ul>
-<li>  核心開發者的成員並不是任何人的上司，做任何事情都不需要經過他們的允許。</li>
-<li>  核心開發者並”不”成為中心化的單點失效(point of failure)，而是做為鼓勵組織性的、自發性的Monero專案生態建立起始點。</li>
-<li>  核心開發者並”不”等於Monero專案，如果哪天核心開發者全部變成詐騙集團的時候，我們必須要記得Monero是一個專案行動，一個增進隱私並提供真正且滿足替代性的電子錢幣的全球性專案。這個目標是可以不需要核心開發團隊的存在也能做到的。</li>
-</ul>
-<p>另一個核心開發者的需求則是需要足夠的活耀度，當某位開發者不能繼續在Monero專案中活耀的時候，那就應該要空出其位置並讓給其他人來替補，依上述的理由，tacotime已正式退出核心開發團隊，若不是在Monero創立初期的幾個月內的夥伴們應該不多都不知道tacotime與其對現今Monero發展所作出的貢獻。簡單的說，他與smooth在bitmonero的發展早期時奮鬥著凝聚社群與在thankfulfortoday之後的時期領導專案的方向。他作為程式碼的主要維護者，而這工作後來由fluffypony取而代之，我們很可以大膽的說如果沒有tacotime早期的努力，就沒有今天的Monero。核心開發團隊感謝他過去的貢獻，也希望他未來一切順利。</p>
-<p> 但是每次的改變其實也帶來了新的機會，核心開發團隊很高興地要歡迎我們的新成員Jeremie “binaryFate” Dubois-Lacoste加入核心團隊。binaryFate擁有電腦科學博士學位，在組合數學系統與演算法最佳化上具有學術專長。經過數年在學術研究單位的工作後，他決定要成為全職的加密貨幣創業人。他從2012年開始，已經在加密貨幣的投資、交易、和創業中活耀了一段時間。他在2014年時開始參與Monero專案，接著就成為隱私與貨幣替代性的技術積極擁護者，不論是在線上或真實世界中都是如此。</p>
-<p>  不論是過去或是現任的全體核心開發團隊都要向所有持續不懈工作付出的志願開發者和貢獻者表達感謝。我們滿心期待2018能夠帶給專案和社群的成果。</p>
-<p>  頁首圖來源: <a target="_blank" rel="noopener" href="https://cryptopop.net/2018/03/03/monero-core-no-2/">helloluis</a><br>  官方原文: <a target="_blank" rel="noopener" href="https://getmonero.org/2018/03/01/core-team-announcement.html">https://getmonero.org/2018/03/01/core-team-announcement.html</a></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/03/07/core-team-announcement/" data-id="cmxk3enuf003529m2hx1g4661" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Core-team/" rel="tag">Core team</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" rel="tag">核心開發團隊</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2018-devmeeting-20180225" class="article article-type-y2018" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2018/03/05/devmeeting-20180225/" class="article-date">
-  <time datetime="2018-03-05T03:05:13.000Z" itemprop="datePublished">2018-03-05</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2018/03/05/devmeeting-20180225/">開發者會議紀錄 DevMeeting 20180225</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <ul>
-<li>支援ledger硬體錢包的程式碼距離可以被合併的進度又大幅的縮短了<ul>
-<li>  需要與ledger硬體錢包的團隊更進一步的討論才能收尾</li>
-</ul>
-</li>
-<li>三月的硬分叉(協定的升級)<ul>
-<li>  正在等待vtnerd的PoW調整。CUDA跟CPU的部分已經上傳到Github了，而OpenCL還在測試中。</li>
-<li>  在硬分叉前後一周的禮拜天都將舉行開發者會議，時間在17:00 UTC</li>
-</ul>
-</li>
-<li>有關預設環狀簽數量的討論<ul>
-<li>  <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/issues/3035">https://github.com/monero-project/monero/issues/3035</a></li>
-<li>  Surae(MRL小組成員)建議: “我投固定在7一票，辦不到的話，最少要7，還是不行的話，預設在7但最低為目前的5，以上是我建議的順序。”</li>
-<li>  Sarang(MRL小組成員)表示同意。</li>
-<li>  於Surae建議的第二個選項達成共識 - 環狀簽的數量最少要在7。</li>
-<li>  SGP做了一點研究: <a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1iLa_yklutjHqn_DrOlO_eTb00l4YDAezijX2J5r6P14/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1iLa_yklutjHqn_DrOlO_eTb00l4YDAezijX2J5r6P14/edit?usp=sharing</a></li>
-</ul>
-</li>
-</ul>
-        
-          <p class="article-more-link">
-            <a href="/2018/03/05/devmeeting-20180225/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/03/05/devmeeting-20180225/" data-id="cmxk3enue003229m2ez6r6o79" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RingCT/" rel="tag">RingCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2018-pow-change-and-key-reuse" class="article article-type-y2018" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2018/02/23/pow-change-and-key-reuse/" class="article-date">
-  <time datetime="2018-02-23T13:02:55.000Z" itemprop="datePublished">2018-02-23</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/">官方消息宣布</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2018/02/23/pow-change-and-key-reuse/">關於PoW共識機制更動與重複使用金鑰</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <h2 id="PoW共識機制的更動"><a href="#PoW共識機制的更動" class="headerlink" title="PoW共識機制的更動"></a>PoW共識機制的更動</h2><p>最近常常可以看到關於抵抗ASIC礦機和如何面對潛在的ASIC礦機威脅等話題，這篇文將會(稍微)認真地指出: 我們對於如何藉由在硬分叉時調整PoW共識機制以維持抗ASIC礦機特性的立場。 </p>
-<p>特殊應用積體電路(Application Specific Integrated Circuit)簡稱ASIC在這邊指得是被特殊設計出來的挖礦硬體，舉例來說，BTC的ASIC礦機被設計用來挖SHA256演算法的加密貨幣。由於這種硬體是被特別設計用來挖礦的，也因此會比CPU、GPU、甚至是FPGA等日常使用的硬體來得有大量的效能優勢。因此，任何被設計出來的ASIC將會顯著地主宰全網算力並導致中心化的問題。 </p>
-<p>Monero的程式碼是從CryptoNote參考實作分出(fork)，在CryptoNote的白皮書(<a target="_blank" rel="noopener" href="https://cryptonote.org/whitepaper.pdf">https://cryptonote.org/whitepaper.pdf</a>)中提到，比特幣的一個最大的缺點即是其PoW共識機制導致了中心化的問題。為了打造更平等的挖礦網路和更去中心化的特性，原先的CryptoNote開發者創造了Cryptonight PoW共識機制，以此拉近CPU(大眾)與GPU/FPGA/ASIC(少數人)的挖礦能力差距。CryptoNote的作者亦提到了”有些礦工比其他礦工更有優勢是合理的”，因為”他們的投資應能線性的提升其算力優勢”，這代表ASIC礦機的出現或許是必然的。我們雖然也認同這樣的可能性，但為了去中心化的原則下，我們認為任何ASIC礦機算力優勢的出現必須要越平等越好。在發文此刻，我們認為任何新發展的ASIC礦機都不會是平等的算力，更不會使Monero網路趨向去中心化。 </p>
-<p>比特幣使用的PoW共識機制(SHA256)具有一個重大的缺點，就是太容易就能從CPU轉移至GPU、接著至FPGA、最後就發展到了ASIC，這其中每一個轉移都帶來了巨大的效率提升。因此CPU挖礦與ASIC挖礦之間就存在著巨大的效益差距，導致最後ASIC成為了唯一挖礦的可行方案，這在本質上造成了中心化，因為只有少數的製造商才有辦法生產ASIC礦機。Cryptonight (Monero的PoW機制)為了拉近CPU、GPU、FPGA、ASIC的差距，在PoW共識機制中綁定了一定數量的記憶體需求，這樣的方式造成了ASIC的製造成本顯著提升。這個PoW機制帶來了更平等的挖礦，這樣的好處有: 第一，如果挖礦算力是去中心化的，這將會防止礦工刻意去挑選或忽略特定交易的確認，避免Monero的區塊鏈審查行為。第二，這將會降低挖礦趨於中心化至大型挖礦廠房。第三，這將會讓政府難以管制可以用來挖礦的硬體。 </p>
-<p>進一步地說，特製的硬體幾乎只能由少數的公司設計，如同比特幣目前的情況，最大宗的ASIC礦機都是由Bitmain設計與生產。如Peter Todd所說: “世界上僅有非常少數的公司有能力創造出有競爭力的ASIC礦機，基本上就是Intel、ASMC、GlobalFoundries等等”。 </p>
-<p>這造成了一個單點失效(single point of failure)的弱點，例如，政府可能向ASIC製造商要求增加一個”自殺開關”，這樣使得其能從遠端關閉或是控制礦機，而這將是有潛力破壞整個交易網路的威脅。或是政府也可以要求礦工必須擁有執照才能使用ASIC挖礦，如此就限制了ASIC礦機只能被特定的團體所持有。這樣的證照系統最終可能導致某些交易的黑名單行為，譬如，政府可以要求礦工不得打包特定的交易否則就撤銷證照。相反的，用日常用途的硬體挖礦就可以讓這些手段無法被實際執行。 </p>
-<p>挖礦這件事，通常來說也具有著讓富者恆富的效應，最終導致中心化的問題。譬如具有經濟規模的礦工可能會更有足夠資本來提升其在全網算力裡的占比。而Cryptonight演算法，拜其平等的特性所賜，或多或少迴避了這個問題，因為礦工必須面對數種來源的競爭: (i) 幾乎沒有成本的殭屍網路(botnet)、(ii) 愛好者礦工，並非由利益驅動的使用他們的CPU與GPU支持網路、(iii)網頁礦工，這種有可能是非法(未經同意透過廣告挖礦)也有可能是合法(用來代替CAPTCHAs或減少/替代廣告)的方式。相對之下，ASIC礦機加速了富者恆富，因為他們沒有上述提及的競爭對手。 </p>
-<p>總結來說，我們強烈的相信保持抵抗ASIC的特性將會帶來好處，因此若有需要時，我們可能會發起臨時性的硬分叉以約束任何潛在的ASIC礦機威脅。此外，為了維持去中心化的目標並抑制檯面下的ASIC開發，Monero核心開發團隊將會在每次的例行分叉更新時微調PoW共識機制，也就是一年兩次的周期，這些更動將會是細微的調整，且不會影響效能太多，第一次微調已在測試中，將在本次三月的硬分叉中實施。我們的最終目標則是研發出新的一套PoW共識機制演算法以取代Cryptonight來確保更好的ASIC抵抗能力。 </p>
-<p>微調將會相容於下列軟體: zone117x’s pool, Snipa’s pool, Lucas Jones’ CPU miner, wolf0’s CPU miner, ccminer-cryptonight, sgminer-gm, xmr-stak, xmrig-nvidia, wolf-xmr-miner。</p>
-<h2 id="金鑰的重複使用"><a href="#金鑰的重複使用" class="headerlink" title="金鑰的重複使用"></a>金鑰的重複使用</h2><p>身為使用者的你必須意識到Monero網路與你所擁有的Monero安全性是取決於你握有的Monero私鑰，你的Monero金鑰就是Monero金鑰。請不要把他們拿來使用在其他用途，包括在Monero的其他分叉幣上取得錢幣。若你使用同一份金鑰(key)在不同鏈上重複花費同一筆交易輸出(output)，這將會傷害你的隱私，同時也對其他人的隱私造成傷害，因為這會產生相同的金鑰映像(key image)在不同的環簽名(ring)之中(這不影響隱匿性地址或保密交易協定，僅影響環狀簽名)。此外，當你在其他鏈上使用相同的金鑰之後，你的私鑰安全性將依賴那些第三方的信用。</p>
-<ul>
-<li>  分叉者們: 如果你們要分叉Monero區塊鏈，請不要要求使用者重複使用他們的私鑰，而是讓使用者在你們的新鏈上產生新的私鑰。</li>
-<li>  使用者們: 如果分叉者要求你在他們的新鏈上輸入你的Monero金鑰(在這篇文章發表之後)，他們很有可能正在試著操縱你參與大規模的Monero攻擊事件。</li>
-</ul>
-<p>請注意安全，並不要在Monero以外的用途重複使用你的Monero金鑰。   </p>
-<p>本文譯自getmonero.org <a target="_blank" rel="noopener" href="https://getmonero.org/2018/02/11/PoW-change-and-key-reuse.html">https://getmonero.org/2018/02/11/PoW-change-and-key-reuse.html</a></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/02/23/pow-change-and-key-reuse/" data-id="cmxk3enue003029m2cwoq8rv1" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ASIC/" rel="tag">ASIC</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/CryptoNote/" rel="tag">CryptoNote</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Mining/" rel="tag">Mining</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" rel="tag">金鑰映像</a></li></ul>
 
     </footer>
   </div>
@@ -1147,7 +1131,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">標籤雲</h3>
     <div class="widget tagcloud">
-      <a href="/tags/ASIC/" style="font-size: 11px;">ASIC</a> <a href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" style="font-size: 10px;">ASIC礦機</a> <a href="/tags/Beryllium-Bullet/" style="font-size: 10px;">Beryllium Bullet</a> <a href="/tags/Boron-Butterfly/" style="font-size: 10px;">Boron Butterfly</a> <a href="/tags/Borromean-Signature-Speedup/" style="font-size: 10px;">Borromean Signature Speedup</a> <a href="/tags/BulletProofs/" style="font-size: 19px;">BulletProofs</a> <a href="/tags/Bytecoin/" style="font-size: 10px;">Bytecoin</a> <a href="/tags/CLSAG/" style="font-size: 12px;">CLSAG</a> <a href="/tags/Carbon-Chamaeleon/" style="font-size: 11px;">Carbon Chamaeleon</a> <a href="/tags/Community/" style="font-size: 12px;">Community</a> <a href="/tags/Core-team/" style="font-size: 10px;">Core team</a> <a href="/tags/CrptoNight/" style="font-size: 10px;">CrptoNight</a> <a href="/tags/CryptoNight/" style="font-size: 10px;">CryptoNight</a> <a href="/tags/CryptoNote/" style="font-size: 11px;">CryptoNote</a> <a href="/tags/FFS/" style="font-size: 11px;">FFS</a> <a href="/tags/Fluorine-Fermi/" style="font-size: 13px;">Fluorine Fermi</a> <a href="/tags/GUI/" style="font-size: 11px;">GUI</a> <a href="/tags/GUI%E9%8C%A2%E5%8C%85/" style="font-size: 20px;">GUI錢包</a> <a href="/tags/Gitlab/" style="font-size: 10px;">Gitlab</a> <a href="/tags/Helium-Hydra/" style="font-size: 12px;">Helium Hydra</a> <a href="/tags/Kovri/" style="font-size: 10px;">Kovri</a> <a href="/tags/LMDB/" style="font-size: 11px;">LMDB</a> <a href="/tags/Lithium-Luna/" style="font-size: 12px;">Lithium Luna</a> <a href="/tags/Mining/" style="font-size: 12px;">Mining</a> <a href="/tags/Monero-Research-Lab/" style="font-size: 17px;">Monero Research Lab</a> <a href="/tags/MultiSig/" style="font-size: 16px;">MultiSig</a> <a href="/tags/Nitrogen-Nebula/" style="font-size: 11px;">Nitrogen Nebula</a> <a href="/tags/OpenCart/" style="font-size: 10px;">OpenCart</a> <a href="/tags/Oxygen-Orion/" style="font-size: 15px;">Oxygen Orion</a> <a href="/tags/Proof-of-Work/" style="font-size: 11px;">Proof of Work</a> <a href="/tags/RandomX/" style="font-size: 11px;">RandomX</a> <a href="/tags/RingCT/" style="font-size: 17px;">RingCT</a> <a href="/tags/RingCT2-0/" style="font-size: 10px;">RingCT2.0</a> <a href="/tags/RuffCT/" style="font-size: 11px;">RuffCT</a> <a href="/tags/Subaddresses/" style="font-size: 16px;">Subaddresses</a> <a href="/tags/Tor/" style="font-size: 10px;">Tor</a> <a href="/tags/Trezor/" style="font-size: 11px;">Trezor</a> <a href="/tags/ZeroMQ/" style="font-size: 13px;">ZeroMQ</a> <a href="/tags/coinhive/" style="font-size: 10px;">coinhive</a> <a href="/tags/compile/" style="font-size: 10px;">compile</a> <a href="/tags/fluffy%E5%8D%80%E5%A1%8A/" style="font-size: 11px;">fluffy區塊</a> <a href="/tags/libMoneroConsensus/" style="font-size: 10px;">libMoneroConsensus</a> <a href="/tags/msgpack/" style="font-size: 10px;">msgpack</a> <a href="/tags/mymonero/" style="font-size: 15px;">mymonero</a> <a href="/tags/open-source/" style="font-size: 10px;">open source</a> <a href="/tags/payment-id/" style="font-size: 10px;">payment id</a> <a href="/tags/randomJS/" style="font-size: 10px;">randomJS</a> <a href="/tags/reproducible-build/" style="font-size: 10px;">reproducible build</a> <a href="/tags/testnet/" style="font-size: 12px;">testnet</a> <a href="/tags/%E4%BB%98%E6%AC%BEID/" style="font-size: 12px;">付款ID</a> <a href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" style="font-size: 11px;">密碼學</a> <a href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" style="font-size: 10px;">心得介紹</a> <a href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" style="font-size: 14px;">手機錢包</a> <a href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" style="font-size: 11px;">手續費</a> <a href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" style="font-size: 10px;">整合型地址</a> <a href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" style="font-size: 10px;">核心開發團隊</a> <a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 12px;">漏洞</a> <a href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" style="font-size: 17px;">環狀簽名</a> <a href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" style="font-size: 10px;">環簽交易</a> <a href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" style="font-size: 20px;">硬分叉</a> <a href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" style="font-size: 18px;">硬體錢包</a> <a href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" style="font-size: 15px;">輕錢包</a> <a href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" style="font-size: 11px;">遠端節點</a> <a href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" style="font-size: 12px;">金鑰映像</a> <a href="/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/" style="font-size: 11px;">開發日誌</a> <a href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" style="font-size: 11px;">隱匿性地址</a>
+      <a href="/tags/ASIC/" style="font-size: 10.91px;">ASIC</a> <a href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" style="font-size: 10px;">ASIC礦機</a> <a href="/tags/Beryllium-Bullet/" style="font-size: 10px;">Beryllium Bullet</a> <a href="/tags/Boron-Butterfly/" style="font-size: 10px;">Boron Butterfly</a> <a href="/tags/Borromean-Signature-Speedup/" style="font-size: 10px;">Borromean Signature Speedup</a> <a href="/tags/BulletProofs/" style="font-size: 19.09px;">BulletProofs</a> <a href="/tags/Bytecoin/" style="font-size: 10px;">Bytecoin</a> <a href="/tags/CLSAG/" style="font-size: 11.82px;">CLSAG</a> <a href="/tags/Carbon-Chamaeleon/" style="font-size: 10.91px;">Carbon Chamaeleon</a> <a href="/tags/Community/" style="font-size: 16.36px;">Community</a> <a href="/tags/Core-team/" style="font-size: 10.91px;">Core team</a> <a href="/tags/CrptoNight/" style="font-size: 10px;">CrptoNight</a> <a href="/tags/CryptoNight/" style="font-size: 10px;">CryptoNight</a> <a href="/tags/CryptoNote/" style="font-size: 10.91px;">CryptoNote</a> <a href="/tags/FCMP/" style="font-size: 11.82px;">FCMP++</a> <a href="/tags/FFS/" style="font-size: 10.91px;">FFS</a> <a href="/tags/Fluorine-Fermi/" style="font-size: 12.73px;">Fluorine Fermi</a> <a href="/tags/GUI/" style="font-size: 10.91px;">GUI</a> <a href="/tags/GUI%E9%8C%A2%E5%8C%85/" style="font-size: 20px;">GUI錢包</a> <a href="/tags/Gitlab/" style="font-size: 10px;">Gitlab</a> <a href="/tags/Helium-Hydra/" style="font-size: 11.82px;">Helium Hydra</a> <a href="/tags/Kovri/" style="font-size: 10px;">Kovri</a> <a href="/tags/LMDB/" style="font-size: 10.91px;">LMDB</a> <a href="/tags/Lithium-Luna/" style="font-size: 11.82px;">Lithium Luna</a> <a href="/tags/Mining/" style="font-size: 11.82px;">Mining</a> <a href="/tags/Monero-Research-Lab/" style="font-size: 17.27px;">Monero Research Lab</a> <a href="/tags/MultiSig/" style="font-size: 15.45px;">MultiSig</a> <a href="/tags/Nitrogen-Nebula/" style="font-size: 10.91px;">Nitrogen Nebula</a> <a href="/tags/OpenCart/" style="font-size: 10px;">OpenCart</a> <a href="/tags/Oxygen-Orion/" style="font-size: 14.55px;">Oxygen Orion</a> <a href="/tags/Proof-of-Work/" style="font-size: 10.91px;">Proof of Work</a> <a href="/tags/RandomX/" style="font-size: 10.91px;">RandomX</a> <a href="/tags/RingCT/" style="font-size: 16.36px;">RingCT</a> <a href="/tags/RingCT2-0/" style="font-size: 10px;">RingCT2.0</a> <a href="/tags/RuffCT/" style="font-size: 10.91px;">RuffCT</a> <a href="/tags/Subaddresses/" style="font-size: 15.45px;">Subaddresses</a> <a href="/tags/Tor/" style="font-size: 10px;">Tor</a> <a href="/tags/Trezor/" style="font-size: 10.91px;">Trezor</a> <a href="/tags/ZeroMQ/" style="font-size: 12.73px;">ZeroMQ</a> <a href="/tags/coinhive/" style="font-size: 10px;">coinhive</a> <a href="/tags/compile/" style="font-size: 10px;">compile</a> <a href="/tags/fluffy%E5%8D%80%E5%A1%8A/" style="font-size: 10.91px;">fluffy區塊</a> <a href="/tags/libMoneroConsensus/" style="font-size: 10px;">libMoneroConsensus</a> <a href="/tags/msgpack/" style="font-size: 10px;">msgpack</a> <a href="/tags/mymonero/" style="font-size: 14.55px;">mymonero</a> <a href="/tags/open-source/" style="font-size: 10px;">open source</a> <a href="/tags/payment-id/" style="font-size: 10px;">payment id</a> <a href="/tags/randomJS/" style="font-size: 10px;">randomJS</a> <a href="/tags/reproducible-build/" style="font-size: 10px;">reproducible build</a> <a href="/tags/testnet/" style="font-size: 11.82px;">testnet</a> <a href="/tags/%E4%BB%98%E6%AC%BEID/" style="font-size: 11.82px;">付款ID</a> <a href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" style="font-size: 10.91px;">密碼學</a> <a href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" style="font-size: 10px;">心得介紹</a> <a href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" style="font-size: 13.64px;">手機錢包</a> <a href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" style="font-size: 10.91px;">手續費</a> <a href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" style="font-size: 10px;">整合型地址</a> <a href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" style="font-size: 10px;">核心開發團隊</a> <a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 12.73px;">漏洞</a> <a href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" style="font-size: 16.36px;">環狀簽名</a> <a href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" style="font-size: 10px;">環簽交易</a> <a href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" style="font-size: 20px;">硬分叉</a> <a href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" style="font-size: 18.18px;">硬體錢包</a> <a href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" style="font-size: 14.55px;">輕錢包</a> <a href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" style="font-size: 10.91px;">遠端節點</a> <a href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" style="font-size: 11.82px;">金鑰映像</a> <a href="/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/" style="font-size: 10.91px;">開發日誌</a> <a href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" style="font-size: 10.91px;">隱匿性地址</a>
     </div>
   </div>
 
@@ -1156,7 +1140,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">彙整</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a></li></ul>
     </div>
   </div>
 
@@ -1177,15 +1161,15 @@
           </li>
         
           <li>
-            <a href="/2023/10/07/monero-0-18-3-1-release/">Monero 發布新版本 v0.18.3.1（代號：氟費米）</a>
+            <a href="/2026/09/08/announcing-the-getmonero-org-beta/">全新改版測試站 beta.getmonero.org 正式上線</a>
           </li>
         
           <li>
-            <a href="/2023/04/04/monero-0-18-2-2-release/">Monero 發布新版本 v0.18.2.2（代號：氟費米）</a>
+            <a href="/2026/05/10/deprecating-unlock-time/">Monero 將正式棄用自訂交易解鎖時間（Unlock Time）功能</a>
           </li>
         
           <li>
-            <a href="/2021/12/04/monero-0-17-3-0-released/">Monero 發布新版本 v0.17.3.0（代號：氧氣獵戶座）</a>
+            <a href="/2025/08/27/fcmp++-contest-final/">FCMP++ 密碼學函式庫優化競賽結果公布</a>
           </li>
         
       </ul>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+  <meta charset="utf-8">
+  
+  <title>find_and_save_rings() 錢包隱私洩漏漏洞事後檢討報告 | Monero - 台灣正體中文站</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://xmr-tw.org/2025/08/26/post-mortem-of-find-and-save-rings-bug/">
+  <meta name="description" content="Monero 官方揭露 wallet2 中 find_and_save_rings() 的隱私洩漏漏洞，強烈建議升級至 v0.18.4.2 或更高版本。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="find_and_save_rings() 錢包隱私洩漏漏洞事後檢討報告">
+<meta property="og:url" content="https://xmr-tw.org/2025/08/26/post-mortem-of-find-and-save-rings-bug/">
+<meta property="og:site_name" content="Monero - 台灣正體中文站">
+<meta property="og:description" content="Monero 官方揭露 wallet2 中 find_and_save_rings() 的隱私洩漏漏洞，強烈建議升級至 v0.18.4.2 或更高版本。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://xmr-tw.org/images/site/og_image.png">
+<meta property="article:published_time" content="2025-08-26T01:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-12T09:56:21.364Z">
+<meta property="article:author" content="XMR-TW.org">
+<meta property="article:tag" content="漏洞">
+<meta property="article:tag" content="Core team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xmr-tw.org/images/site/og_image.png">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"find_and_save_rings() 錢包隱私洩漏漏洞事後檢討報告","url":"https://xmr-tw.org/2025/08/26/post-mortem-of-find-and-save-rings-bug/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xmr-tw.org/2025/08/26/post-mortem-of-find-and-save-rings-bug/"},"datePublished":"2025-08-26T01:00:00.000Z","dateModified":"2026-12-12T09:56:21.364Z","inLanguage":"zh-TW","author":{"@type":"Organization","name":"XMR-TW.org","url":"https://xmr-tw.org/"},"publisher":{"@type":"Organization","name":"Monero - 台灣正體中文站","url":"https://xmr-tw.org/","logo":{"@type":"ImageObject","url":"https://xmr-tw.org/images/site/og_image.png"}},"image":"https://xmr-tw.org/images/site/og_image.png"}</script>
+  
+  <link rel="manifest" href="/manifest.json">
+  <link rel="shortcut icon" sizes="192x192" href="/images/site/favicons/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/site/favicons/favicon-192.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="msapplication-square310x310logo" content="/images/site/favicons/favicon-310.png">
+  <link rel="apple-touch-icon" href="/images/site/favicons/favicon-180.png">
+  
+  <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
+  
+  <link rel="stylesheet" href="/css/style.css?v=20261212-4">
+<meta name="generator" content="Hexo 5.4.0"></head>
+
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"></a>
+        
+          <a class="main-nav-link" href="/">首頁</a>
+        
+          <a class="main-nav-link" href="/advantage">Monero是什麼？</a>
+        
+          <a class="main-nav-link" href="/nodes">公共節點(Node)</a>
+        
+          <a class="main-nav-link" href="/xmr-eta">區塊鏈動態(XMR-ETA)</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        <a id="nav-search-btn" class="nav-icon" title="搜尋"></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://xmr-tw.org"></form>
+      </div>
+    </div>
+    <div id="logo-wrap" class="outer">
+        <a href="/">
+          <img id="logo" src="/images/site/logowspace.png" alt="Monero Taiwan logo">
+        </a>
+      </div>
+  </div>
+</header>
+      <div class="outer">
+        <section id="main"><article id="y2025-post-mortem-of-find-and-save-rings-bug" class="article article-type-y2025" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2025/08/26/post-mortem-of-find-and-save-rings-bug/" class="article-date">
+  <time datetime="2025-08-26T01:00:00.000Z" itemprop="datePublished">2025-08-26</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/">官方消息宣布</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      find_and_save_rings() 錢包隱私洩漏漏洞事後檢討報告
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>原文作者：Jeffro256</p>
+<h2 id="重點摘要"><a href="#重點摘要" class="headerlink" title="重點摘要"></a>重點摘要</h2><ul>
+<li>嚴重程度：若使用不受信任的遠端節點則為「高（HIGH）」，其餘情況為「中（MEDIUM）」</li>
+<li>受影響版本：GUI／CLI 錢包 v0.12.0.0 至 v0.18.4.1</li>
+<li>影響範圍：從檔案首次載入錢包後，會將轉出交易的 TXID 傳送給節點，降低發送者匿名性</li>
+<li>修復方式：將 Monero <a target="_blank" rel="noopener" href="https://www.getmonero.org/2025/08/26/monero-0.18.4.2-released.html">CLI</a>／<a target="_blank" rel="noopener" href="https://www.getmonero.org/2025/08/26/monero-GUI-0.18.4.2-released.html">GUI</a> 更新至 v0.18.4.2</li>
+<li>暫時緩解措施：待定（TBD）</li>
+</ul>
+<span id="more"></span>
+
+<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>2018 年，<code>wallet2</code> 新增了一個持久化的「環資料庫（ring database）」，用來解決 Monero 分叉時發送者隱私受損的問題。如果一筆輸出（enote）在分叉前收到，而錢包在分叉後於兩條分叉鏈上都嘗試花費同一筆輸出，那麼兩條鏈上該筆交易的輸入中就會出現相同的金鑰映像（key image）。在這種情況下，兩個環狀簽名中必定有一個環成員是相同的（即「真實花費」）。如果這兩個輸入之間沒有共享其他任何環成員，且兩個環狀簽名皆通過驗證，外部觀察者就能精確鎖定哪一個環成員是真實花費，進而徹底破壞發送者的匿名性。為了對抗這個問題，錢包會在使用者目錄中建立環資料庫，將已花費的金鑰映像對應到其環狀簽名。當分叉後的錢包嘗試花費已在另一條鏈上花費過的輸出時，便會從本機環資料庫查詢環狀簽名資料，並盡可能重複使用該環中的偽裝輸出（decoy），以降低跨分叉花費輸出對發送者匿名性造成的風險。</p>
+<p>填充環資料庫的途徑主要有三種：從 1）一般區塊鏈更新期間掃描到的轉出交易、2）由該錢包送出至網路的交易，以及 3）明確向節點查詢已知的轉出交易，來取得交易中的環索引（ring indices）。<code>tools::wallet2::find_and_save_rings()</code> 函式實作的正是第三種機制。它的原始目的是為 v0.12.0.0 之前建立的既有錢包（在 v0.12.0.0 之後環資訊已改為於更新時自動加入）填充環資料庫，避免使用者必須重新掃描整條區塊鏈。然而事後證明，考量到它原本僅針對特定情境的設計初衷，<code>tools::wallet2::find_and_save_rings()</code> 被呼叫的頻率遠超出了應有的範圍。</p>
+<h2 id="重現步驟"><a href="#重現步驟" class="headerlink" title="重現步驟"></a>重現步驟</h2><p>以下為使用 CLI 錢包重現此隱私洩漏漏洞的步驟（假設已連上正常運作的節點）：</p>
+<ol>
+<li>建立錢包（本機金鑰、硬體錢包金鑰、多重簽名錢包等皆可），若有種子碼請務必記下</li>
+<li>接收一筆輸出（enote），花費該輸出並等待 10 個區塊確認</li>
+<li>刪除（或移動）錢包檔案，包含金鑰檔與快取檔（cache）</li>
+<li>還原錢包並在儲存前進行更新掃描（refresh）</li>
+<li>關閉錢包</li>
+<li>（選用）開啟封包檢測軟體（例如 Wireshark）並開始記錄 RPC 流量（搭配 <code>--daemon-ssl disabled</code> 可方便觀察）</li>
+<li>重新開啟錢包</li>
+<li>此時節點已取得所有已確認轉出交易的清單</li>
+<li>（選用）若使用封包檢測軟體，可使用字串 <code>gettransactions</code> 進行過濾</li>
+<li>若要重複測試，請回到步驟 3</li>
+</ol>
+<h2 id="技術原理說明"><a href="#技術原理說明" class="headerlink" title="技術原理說明"></a>技術原理說明</h2><p>當從檔案載入錢包時，<code>wallet2::load()</code> 會無條件呼叫 <code>tools::wallet2::find_and_save_rings()</code>。正常情況下，若成員變數 <code>m_ring_history_saved</code> 為 <code>true</code>，該函式便會提早返回；且在 <code>tools::wallet2::find_and_save_rings()</code> 執行結束時，會將 <code>m_ring_history_saved</code> 設為 <code>true</code>。然而，初始化 <code>wallet2</code> 物件時會將 <code>m_ring_history_saved</code> 設為 <code>false</code>，且此欄位也會被序列化並寫入錢包快取檔中。因此，當錢包首次載入並進行第一次儲存時，若快取中已包含掃描到的轉出交易，<code>m_ring_history_saved</code> 仍為 <code>false</code>，導致下次載入時 <code>tools::wallet2::find_and_save_rings()</code> 繼續往下執行。它會擷取所有轉出交易的 TXID（儲存於成員變數 <code>m_confirmed_txs</code> 中），並帶著這份 TXID 清單向節點發出 <code>/gettransactions</code> RPC 呼叫，進而洩漏錢包的轉出交易紀錄。此 RPC 呼叫在執行時並未區分目標節點是否被標記為「受信任（trusted）」。</p>
+<p>假設你只刪除了快取檔而保留金鑰檔：雖然載入時仍會呼叫 <code>tools::wallet2::find_and_save_rings()</code>，但因為缺少快取檔導致 <code>m_confirmed_txs</code> 為空，所以會跳過 <code>/gettransactions</code> RPC 呼叫；同時 <code>m_ring_history_saved</code> 會在函式結束時被設為 <code>true</code>，此後便再也不會發出該 RPC 呼叫。因此，單純刪除快取檔並不會觸發此漏洞，必須在金鑰檔也不存在的情況下（即重新還原錢包）才會觸發。</p>
+<ul>
+<li>漏洞引入提交（master 分支）：<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/commit/5f146873c58f39632e26c5edbf2f618cacbd76a5">5f146873</a></li>
+<li>漏洞修復提交（master 分支）：<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/commit/dc350f35a5008558ecc9c868b6af8138e0cf22e8">dc350f35</a></li>
+</ul>
+<h2 id="對環狀簽名隱私的影響"><a href="#對環狀簽名隱私的影響" class="headerlink" title="對環狀簽名隱私的影響"></a>對環狀簽名隱私的影響</h2><p>當上述 RPC 呼叫被觸發時，節點會收到你錢包所有轉出交易的 TXID 清單。若該節點的惡意營運者知道這些轉出交易中某些輸出的接收者，就能將你的錢包與特定接收者之間的資金往來關聯起來。此外，考量到目前的環大小與區塊鏈整體規模，在自己的環狀簽名中恰好選中自己擁有的輸出作為偽裝輸出的機率相當低。因此，精明的惡意節點營運者在取得你的轉出 TXID 清單後，可以檢查這些轉出交易的環成員，並交叉比對其中是否包含該 TXID 清單內的輸出。若發現符合項目，營運者便能以極高的準確度推測某筆找零輸出在後續的哪一筆轉出交易中被花費了。這讓營運者即使在不知道金額的情況下，仍能針對錢包取得資金後的流向建構出機率性的交易圖譜（transaction graph）。</p>
+<h1 id="Monero-台灣社群聲明"><a href="#Monero-台灣社群聲明" class="headerlink" title="Monero 台灣社群聲明"></a>Monero 台灣社群聲明</h1><p>本篇為翻譯文章，原文來自 <a target="_blank" rel="noopener" href="https://www.getmonero.org/2025/08/26/post-mortem-of-find-and-save-rings-bug.html">Post-Mortem of find_and_save_rings() bug</a>。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2025/08/26/post-mortem-of-find-and-save-rings-bug/" data-id="cmxk8utu0006m26m2c073huxa" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Core-team/" rel="tag">Core team</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%BC%8F%E6%B4%9E/" rel="tag">漏洞</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2025/08/27/fcmp++-contest-final/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          FCMP++ 密碼學函式庫優化競賽結果公布
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2025/04/05/ospead-optimal-ring-signature-research/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">OSPEAD：最佳環狀簽名研究報告</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+</section>
+        
+          <aside id="sidebar">
+  
+    <div class="widget-wrap">
+<h3 class="widget-title">Monero Taiwan 正體中文站</h3>
+<div class="widget">
+  <p>本站是由非官方的 Monero (XMR, 門羅幣)愛好者自發性熱血建置，旨在轉貼翻譯專案開發訊息與便利服務以推廣 Monero 在台灣/中文世界的應用普及。</p>
+</div>
+</div>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">XMR 網路狀態與手續費</h3>
+  <div class="widget xmr-eta-widget" id="xmr-eta-widget" data-api="https://eta.xmr-tw.org/api/v1/status">
+    <div class="xmr-eta-live" data-role="live" hidden>
+      <div class="xmr-eta-top">
+        <span class="xmr-eta-pill is-smooth" data-role="pill">
+          <span class="xmr-eta-dot"></span>
+          <span data-role="status-text">目前網路順暢</span>
+        </span>
+      </div>
+
+      <div class="xmr-eta-hero">
+        <div class="xmr-eta-hero-label">
+          <span>轉帳建議費率</span>
+          <strong data-role="rec-tier">標準（預設）</strong>
+        </div>
+        <div class="xmr-eta-hero-val" data-role="eta-main">--</div>
+        <div class="xmr-eta-hero-sub" data-role="eta-sub"></div>
+      </div>
+
+      <div class="xmr-eta-grid">
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">交易排隊</span>
+          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
+        </div>
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">區塊使用率</span>
+          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+          <div class="xmr-eta-bar">
+            <span class="xmr-eta-bar-fill" data-role="load-bar"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xmr-eta-fallback" data-role="fallback">
+      <p>即時查看 Monero 網路是否壅塞、轉帳建議手續費與預估確認時間。</p>
+    </div>
+
+    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與預估 →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-eta-widget");
+  if (!root || typeof window.fetch !== "function") return;
+  var apiUrl = root.getAttribute("data-api");
+  if (!apiUrl) return;
+
+  function q(role) {
+    return root.querySelector('[data-role="' + role + '"]');
+  }
+
+  var liveBox = q("live");
+  var fallbackBox = q("fallback");
+  var pillEl = q("pill");
+  var statusEl = q("status-text");
+  var recTierEl = q("rec-tier");
+  var etaMainEl = q("eta-main");
+  var etaSubEl = q("eta-sub");
+  var mempoolEl = q("mempool");
+  var loadEl = q("load");
+  var loadBarEl = q("load-bar");
+
+  var statusMap = {
+    smooth: { cls: "is-smooth", text: "目前網路順暢" },
+    busy: { cls: "is-busy", text: "目前網路稍忙" },
+    congested: { cls: "is-congested", text: "目前網路壅塞" }
+  };
+  var tierMap = {
+    slow: "低速",
+    normal: "標準（預設）",
+    fast: "快速",
+    fastest: "極速"
+  };
+
+  function formatHourMin(min) {
+    var h = Math.floor(min / 60);
+    var m = Math.round(min % 60);
+    return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
+  }
+
+  function formatEtaMinutes(min) {
+    if (min >= 60) return formatHourMin(min);
+    var val = min < 10 ? min.toFixed(1) : String(Math.round(min));
+    return val + " 分鐘";
+  }
+
+  function formatEtaRange(lowMin, highMin, capped) {
+    if (!isFinite(lowMin) || lowMin < 0) return "--";
+    if (capped) {
+      return "超過 " + formatEtaMinutes(Math.round(lowMin));
+    }
+    var low = Math.max(1, Math.round(lowMin));
+    var high = isFinite(highMin) ? Math.max(low, Math.round(highMin)) : low;
+    if (high >= 60) {
+      if (low === high) return "約 " + formatEtaMinutes(low) + "確認";
+      return "約 " + formatEtaMinutes(low) + " – " + formatEtaMinutes(high) + "確認";
+    }
+    if (low === high) {
+      return "約 " + low + " 分鐘確認";
+    }
+    return "約 " + low + "–" + high + " 分鐘確認";
+  }
+
+  function render(payload) {
+    var data = payload && payload.data;
+    if (!data) return;
+
+    var level = statusMap[data.status_level] || statusMap.smooth;
+    pillEl.className = "xmr-eta-pill " + level.cls;
+    statusEl.textContent = level.text;
+
+    var rec = data.recommendation || { tier: "normal" };
+    var tiers = (data.fees && data.fees.tiers) || {};
+    var recTier = tiers[rec.tier] || tiers.normal;
+    recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
+
+    if (recTier) {
+      var recLow = Number(recTier.mean_min) || Number(recTier.p50_min);
+      etaMainEl.textContent = formatEtaRange(recLow, Number(recTier.p90_min), Boolean(recTier.capped));
+      var feeXmr = Number(recTier.typical_fee_xmr);
+      var twdRate = payload.price && Number(payload.price.twd);
+      if (isFinite(feeXmr) && feeXmr > 0) {
+        if (isFinite(twdRate) && twdRate > 0) {
+          var feeTwd = feeXmr * twdRate;
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 10 ? "NT$" + feeTwd.toFixed(1) : "NT$" + Math.round(feeTwd).toLocaleString("en-US");
+          etaSubEl.textContent = "預估單筆手續費約 " + twdText;
+        } else {
+          etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
+        }
+      }
+    }
+
+    if (data.mempool && isFinite(Number(data.mempool.txs))) {
+      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
+    }
+
+    if (data.blocks && isFinite(Number(data.blocks.usage_pct))) {
+      var pct = Number(data.blocks.usage_pct);
+      loadEl.textContent = Math.round(pct) + "%";
+      if (loadBarEl) {
+        loadBarEl.style.width = Math.max(4, Math.min(100, pct)) + "%";
+        loadBarEl.className = "xmr-eta-bar-fill " + (pct >= 100 ? "is-congested" : pct >= 70 ? "is-busy" : "is-smooth");
+      }
+    }
+
+    liveBox.hidden = false;
+    fallbackBox.hidden = true;
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) { if (json) render(json); })
+      .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">公共節點狀態</h3>
+  <div class="widget xmr-nodes-widget" id="xmr-nodes-widget" data-api="https://eta.xmr-tw.org/api/v1/nodes">
+    <ul class="xmr-nodes-list" data-role="list">
+      <li class="xmr-node-item is-checking" data-node-id="node1">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 1</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node1.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node1.xmr-tw.org:18081" aria-label="複製 Node 1 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="node2">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 2</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node2.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node2.xmr-tw.org:18081" aria-label="複製 Node 2 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="opennode">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>OpenNode</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">opennode.xmr-tw.org:18089</code>
+          <button type="button" class="xmr-node-copy" data-copy="opennode.xmr-tw.org:18089" aria-label="複製 OpenNode 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="testnet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Testnet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">testnet.xmr-tw.org:28081</code>
+          <button type="button" class="xmr-node-copy" data-copy="testnet.xmr-tw.org:28081" aria-label="複製 Testnet 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="stagenet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Stagenet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">stagenet.xmr-tw.org:38081</code>
+          <button type="button" class="xmr-node-copy" data-copy="stagenet.xmr-tw.org:38081" aria-label="複製 Stagenet 位址">複製</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="xmr-nodes-note" data-role="note" hidden></div>
+    <a class="xmr-eta-more" href="/nodes/">查看節點連線說明 →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-nodes-widget");
+  if (!root) return;
+
+  var apiUrl = root.getAttribute("data-api");
+
+  var noteEl = root.querySelector('[data-role="note"]');
+
+  function copyText(text, btn) {
+    function done() {
+      var orig = btn.textContent;
+      btn.textContent = "已複製";
+      btn.classList.add("is-copied");
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("is-copied");
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  root.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".xmr-node-copy") : null;
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy");
+    if (val) copyText(val, btn);
+  });
+
+  if (typeof window.fetch !== "function" || !apiUrl) return;
+
+  function setItemState(li, node) {
+    var state = node.status || "offline";
+    var isTest = node.network && node.network !== "mainnet";
+    li.className = "xmr-node-item is-" + state + (isTest ? " is-test" : "");
+
+    var stateEl = li.querySelector('[data-role="state"]');
+    var addrEl = li.querySelector('[data-role="addr"]');
+    var copyBtn = li.querySelector(".xmr-node-copy");
+
+    if (addrEl && node.address) {
+      addrEl.textContent = node.address;
+    }
+    if (copyBtn && node.address) {
+      copyBtn.setAttribute("data-copy", node.address);
+    }
+
+    if (!stateEl) return;
+    if (state === "online") {
+      stateEl.textContent = node.height ? "#" + Number(node.height).toLocaleString("en-US") : "在線";
+      var tip = "正常同步";
+      if (isFinite(Number(node.latency_ms)) && node.latency_ms !== null) {
+        tip += " · " + node.latency_ms + " ms";
+      }
+      stateEl.title = tip;
+    } else if (state === "syncing") {
+      stateEl.textContent = node.height_lag > 0 ? "落後 " + node.height_lag + " 塊" : "同步中";
+      stateEl.title = "節點同步中";
+    } else if (state === "checking") {
+      stateEl.textContent = "檢查中";
+      stateEl.title = "";
+    } else {
+      stateEl.textContent = "離線";
+      stateEl.title = "無法連線至節點 RPC";
+    }
+  }
+
+  function render(payload) {
+    var nodes = payload && payload.nodes;
+    if (!Array.isArray(nodes)) return;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var li = root.querySelector('[data-node-id="' + node.id + '"]');
+      if (li) setItemState(li, node);
+    }
+
+    if (noteEl) {
+      noteEl.hidden = true;
+      noteEl.textContent = "";
+    }
+  }
+
+  function showUnavailable() {
+    var items = root.querySelectorAll(".xmr-node-item");
+    for (var i = 0; i < items.length; i++) {
+      var isTest = items[i].classList.contains("is-test");
+      items[i].className = "xmr-node-item is-checking" + (isTest ? " is-test" : "");
+      var st = items[i].querySelector('[data-role="state"]');
+      if (st) st.textContent = "未知";
+    }
+    if (noteEl) {
+      noteEl.textContent = "暫時無法連線至狀態 API，節點可能維護中。";
+      noteEl.hidden = false;
+    }
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) {
+        if (json) render(json);
+        else showUnavailable();
+      })
+      .catch(function () {
+        showUnavailable();
+      });
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">官方錢包與節點下載</h3>
+  <div class="widget">
+    <a href="https://www.getmonero.org/zh-tw/downloads/" target="_blank" rel="noopener">
+      <img style="max-width:100%;max-height:100%;" src="/images/site/officiallinkwallet.png" alt="Monero 官方網站錢包下載連結"/>
+    </a>
+    <p class="widget-note">含桌面版（GUI / CLI）、行動／輕錢包與硬體錢包官方清單。</p>
+  </div>
+</div>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">加入臉書社群掌握最新資訊</h3>
+  <div class="widget">
+    <ul class="sidebar-links">
+      <li><a href="https://www.facebook.com/MoneroTaiwan/" target="_blank" rel="noopener">Monero 台灣社群（粉絲專頁）</a></li>
+      <li><a href="https://www.facebook.com/groups/MoneroTaiwan/" target="_blank" rel="noopener">Monero Taiwan（臉書討論社團）</a></li>
+    </ul>
+  </div>
+</div>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">XMR 常用連結</h3>
+  <div class="widget">
+    <dl class="sidebar-dl">
+      <dt>區塊瀏覽器</dt>
+      <dd><a href="https://xmrchain.net/" target="_blank" rel="noopener">XMRchain 區塊瀏覽器</a></dd>
+      <dd><a href="https://monerohash.com/explorer/" target="_blank" rel="noopener">MoneroHash 區塊瀏覽器</a></dd>
+      <dt>網路與官方資源</dt>
+      <dd><a href="https://www.getmonero.org/zh-tw/" target="_blank" rel="noopener">Monero 官方網站</a></dd>
+      <dd><a href="https://monerohash.com/nodes-distribution.html" target="_blank" rel="noopener">全球節點分佈</a></dd>
+    </dl>
+  </div>
+</div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分類</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Monero-%E5%B0%8F%E7%A7%98%E8%A8%A3/">Monero 小秘訣</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/Monero-%E6%8A%80%E8%A1%93%E4%BB%8B%E7%B4%B9/">Monero 技術介紹</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/Monero-%E6%96%B0%E8%81%9E/">Monero 新聞</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8D%80%E5%A1%8A%E9%8F%88%E5%88%86%E5%8F%89%E6%B6%88%E6%81%AF/">區塊鏈分叉消息</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%98%E6%96%B9%E6%96%B0%E7%89%88%E6%9C%AC%E9%87%8B%E5%87%BA/">官方新版本釋出</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/">官方消息宣布</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%AB%99%E5%8B%99%E6%B6%88%E6%81%AF/">站務消息</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">標籤雲</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/ASIC/" style="font-size: 10.91px;">ASIC</a> <a href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" style="font-size: 10px;">ASIC礦機</a> <a href="/tags/Beryllium-Bullet/" style="font-size: 10px;">Beryllium Bullet</a> <a href="/tags/Boron-Butterfly/" style="font-size: 10px;">Boron Butterfly</a> <a href="/tags/Borromean-Signature-Speedup/" style="font-size: 10px;">Borromean Signature Speedup</a> <a href="/tags/BulletProofs/" style="font-size: 19.09px;">BulletProofs</a> <a href="/tags/Bytecoin/" style="font-size: 10px;">Bytecoin</a> <a href="/tags/CLSAG/" style="font-size: 11.82px;">CLSAG</a> <a href="/tags/Carbon-Chamaeleon/" style="font-size: 10.91px;">Carbon Chamaeleon</a> <a href="/tags/Community/" style="font-size: 16.36px;">Community</a> <a href="/tags/Core-team/" style="font-size: 10.91px;">Core team</a> <a href="/tags/CrptoNight/" style="font-size: 10px;">CrptoNight</a> <a href="/tags/CryptoNight/" style="font-size: 10px;">CryptoNight</a> <a href="/tags/CryptoNote/" style="font-size: 10.91px;">CryptoNote</a> <a href="/tags/FCMP/" style="font-size: 11.82px;">FCMP++</a> <a href="/tags/FFS/" style="font-size: 10.91px;">FFS</a> <a href="/tags/Fluorine-Fermi/" style="font-size: 12.73px;">Fluorine Fermi</a> <a href="/tags/GUI/" style="font-size: 10.91px;">GUI</a> <a href="/tags/GUI%E9%8C%A2%E5%8C%85/" style="font-size: 20px;">GUI錢包</a> <a href="/tags/Gitlab/" style="font-size: 10px;">Gitlab</a> <a href="/tags/Helium-Hydra/" style="font-size: 11.82px;">Helium Hydra</a> <a href="/tags/Kovri/" style="font-size: 10px;">Kovri</a> <a href="/tags/LMDB/" style="font-size: 10.91px;">LMDB</a> <a href="/tags/Lithium-Luna/" style="font-size: 11.82px;">Lithium Luna</a> <a href="/tags/Mining/" style="font-size: 11.82px;">Mining</a> <a href="/tags/Monero-Research-Lab/" style="font-size: 17.27px;">Monero Research Lab</a> <a href="/tags/MultiSig/" style="font-size: 15.45px;">MultiSig</a> <a href="/tags/Nitrogen-Nebula/" style="font-size: 10.91px;">Nitrogen Nebula</a> <a href="/tags/OpenCart/" style="font-size: 10px;">OpenCart</a> <a href="/tags/Oxygen-Orion/" style="font-size: 14.55px;">Oxygen Orion</a> <a href="/tags/Proof-of-Work/" style="font-size: 10.91px;">Proof of Work</a> <a href="/tags/RandomX/" style="font-size: 10.91px;">RandomX</a> <a href="/tags/RingCT/" style="font-size: 16.36px;">RingCT</a> <a href="/tags/RingCT2-0/" style="font-size: 10px;">RingCT2.0</a> <a href="/tags/RuffCT/" style="font-size: 10.91px;">RuffCT</a> <a href="/tags/Subaddresses/" style="font-size: 15.45px;">Subaddresses</a> <a href="/tags/Tor/" style="font-size: 10px;">Tor</a> <a href="/tags/Trezor/" style="font-size: 10.91px;">Trezor</a> <a href="/tags/ZeroMQ/" style="font-size: 12.73px;">ZeroMQ</a> <a href="/tags/coinhive/" style="font-size: 10px;">coinhive</a> <a href="/tags/compile/" style="font-size: 10px;">compile</a> <a href="/tags/fluffy%E5%8D%80%E5%A1%8A/" style="font-size: 10.91px;">fluffy區塊</a> <a href="/tags/libMoneroConsensus/" style="font-size: 10px;">libMoneroConsensus</a> <a href="/tags/msgpack/" style="font-size: 10px;">msgpack</a> <a href="/tags/mymonero/" style="font-size: 14.55px;">mymonero</a> <a href="/tags/open-source/" style="font-size: 10px;">open source</a> <a href="/tags/payment-id/" style="font-size: 10px;">payment id</a> <a href="/tags/randomJS/" style="font-size: 10px;">randomJS</a> <a href="/tags/reproducible-build/" style="font-size: 10px;">reproducible build</a> <a href="/tags/testnet/" style="font-size: 11.82px;">testnet</a> <a href="/tags/%E4%BB%98%E6%AC%BEID/" style="font-size: 11.82px;">付款ID</a> <a href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" style="font-size: 10.91px;">密碼學</a> <a href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" style="font-size: 10px;">心得介紹</a> <a href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" style="font-size: 13.64px;">手機錢包</a> <a href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" style="font-size: 10.91px;">手續費</a> <a href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" style="font-size: 10px;">整合型地址</a> <a href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" style="font-size: 10px;">核心開發團隊</a> <a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 12.73px;">漏洞</a> <a href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" style="font-size: 16.36px;">環狀簽名</a> <a href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" style="font-size: 10px;">環簽交易</a> <a href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" style="font-size: 20px;">硬分叉</a> <a href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" style="font-size: 18.18px;">硬體錢包</a> <a href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" style="font-size: 14.55px;">輕錢包</a> <a href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" style="font-size: 10.91px;">遠端節點</a> <a href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" style="font-size: 11.82px;">金鑰映像</a> <a href="/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/" style="font-size: 10.91px;">開發日誌</a> <a href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" style="font-size: 10.91px;">隱匿性地址</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">彙整</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/07/monero-GUI-0-18-5-5-released/">Monero GUI 錢包發布新版本 v0.18.5.5（代號：氟費米）</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/07/monero-0-18-5-5-released/">Monero 發布新版本 v0.18.5.5（代號：氟費米）</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/08/announcing-the-getmonero-org-beta/">全新改版測試站 beta.getmonero.org 正式上線</a>
+          </li>
+        
+          <li>
+            <a href="/2026/05/10/deprecating-unlock-time/">Monero 將正式棄用自訂交易解鎖時間（Unlock Time）功能</a>
+          </li>
+        
+          <li>
+            <a href="/2025/08/27/fcmp++-contest-final/">FCMP++ 密碼學函式庫優化競賽結果公布</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+    
+    <div class="outer">
+        <div id="footer-info" class="inner">
+            <div>
+                <p>如果你覺得這個網站有幫助到你，請考慮贊助我們一點XMR以補貼網站運作的支出<br></p>
+                <p style="color:#FFFFFF"><strong>45XMRtw5de1EYjtsZPuLgmG3vo2n5vW8iLPM9NmT2MSG65vZSCf1cXBgaNQJtxLx45aaFYZJQawERJJV9yuHiLYsCk82j8Z</strong></p>
+                <p>亦可發送至OpenAlias地址: donate.xmr-tw.org</p>
+            </div>
+            <div>
+                <p>&copy; 2017<script>
+                    new Date().getFullYear() > 2017 && document.write("-" + new Date().getFullYear());
+                    </script> Monero-Taiwan 正體中文站<br>
+                    本網站內容採用<a target="_blank" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">創用 CC 姓名標示 4.0 國際 授權條款</a>授權</p>
+            </div>
+            Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
+        </div>
+    </div>
+</footer>
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首頁</a>
+  
+    <a href="/advantage" class="mobile-nav-link">Monero是什麼？</a>
+  
+    <a href="/nodes" class="mobile-nav-link">公共節點(Node)</a>
+  
+    <a href="/xmr-eta" class="mobile-nav-link">區塊鏈動態(XMR-ETA)</a>
+  
+</nav>
+    
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+
+
+  
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+  
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+  </div>
+</body>
+</html>
