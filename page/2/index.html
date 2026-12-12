@@ -74,6 +74,133 @@
       <div class="outer">
         <section id="main">
   
+    <article id="y2020-monero-0-17-0-released" class="article article-type-y2020" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2020/09/17/monero-0-17-0-released/" class="article-date">
+  <time datetime="2020-09-17T01:00:00.000Z" itemprop="datePublished">2020-09-17</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%96%B0%E7%89%88%E6%9C%AC%E9%87%8B%E5%87%BA/">官方新版本釋出</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2020/09/17/monero-0-17-0-released/">Monero 發布新版本 v0.17.0.0（代號：氧氣獵戶座）</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p><img src="/2020/09/17/monero-0-17-0-released/v0.17.png" class="" title="Monero v0.17.0 正式發布"></p>
+
+<p>原文作者：selsta, ErCiccione<br>更新總覽<br>====</p>
+<p>這是 Monero 軟體的 v0.17.0.0 主版本發布。這項主版本是對應 <a target="_blank" rel="noopener" href="https://www.getmonero.org/2020/08/18/network-upgrade-october-2020.html">10 月 17 號的網路協定升級</a>，將會來<a target="_blank" rel="noopener" href="https://www.getmonero.org/2020/07/31/clsag-audit.html">新的 CLSAG 交易格式</a>，加快驗證速度與降低交易資料所需容量。</p>
+<p>關於此項版本的數個重點項目:</p>
+<ul>
+<li>   支援 CLSAG 交易格式</li>
+<li>   以區塊時間決定餘額解鎖時間</li>
+<li>   強制取用最大 coinbase 數量</li>
+<li>   序列化格式改變</li>
+<li>   移除 Boost 函式庫的使用</li>
+<li>   永遠使用 P2P 傳遞原始交易資料，而非 bootstrap 節點</li>
+<li>   更新 InProofV1, OutProofV1 與 ReserveProofV1 至 V2</li>
+<li>   錢包重新整理時 ASM 的最佳化 (macOS / Linux)</li>
+<li>   當轉發交易從 i2p/tor 至 ipv4/6 時加入隨機化延遲</li>
+<li>   新的 CLI 錢包指令 - show_qr_code wallet</li>
+<li>   增加 txpool_add 和 chain_main 事件中的 ZMQ/Pub 支援  </li>
+<li>   許多錯誤修復與效能改善
+        
+          <p class="article-more-link">
+            <a href="/2020/09/17/monero-0-17-0-released/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2020/09/17/monero-0-17-0-released/" data-id="cmxjt6msy005l25m26q71hj0h" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/CLSAG/" rel="tag">CLSAG</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Oxygen-Orion/" rel="tag">Oxygen Orion</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2020-monero-GUI-0.16-released" class="article article-type-y2020" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2020/05/30/monero-GUI-0.16-released/" class="article-date">
+  <time datetime="2020-05-30T01:00:00.000Z" itemprop="datePublished">2020-05-30</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%96%B0%E7%89%88%E6%9C%AC%E9%87%8B%E5%87%BA/">官方新版本釋出</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2020/05/30/monero-GUI-0.16-released/">Monero GUI 更新版本 v0.16.0.0（代號：氮星雲）</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>原文作者：ErCiccione, selsta<br>更新總覽<br>====</p>
+<p>這是 Monero GUI 錢包軟體的 v0.16.0.0 主版本發布。</p>
+<p><a href="https://xmr-tw.org/2020/05/23/monero-0.16-released/">最新的 CLI 錢包軟體發布可以在先前的文章找到</a>。</p>
+<p>關於此項版本的數個重點項目:</p>
+<ul>
+<li>   簡易模式：改善節點尋找演算法</li>
+<li>   UX：顯示預估轉帳手續費</li>
+<li>   UX：新增更新下載與驗證功能</li>
+<li>   UX：新增錢包快取檔自動儲存功能</li>
+<li>   UI：重新設計轉帳功能頁面的進階選項</li>
+<li>   UI：改善節點同步進度條顯示</li>
+<li>   UI：新的語言選擇欄呈現</li>
+<li>   UI：新的載入動畫</li>
+<li>   UI：重新設計設定頁面</li>
+<li>   Trezor：支援新的密碼輸入機制</li>
+<li>   設定精靈：新增支援種子碼偏移</li>
+<li>   許多錯誤修復與效能改善
+        
+          <p class="article-more-link">
+            <a href="/2020/05/30/monero-GUI-0.16-released/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2020/05/30/monero-GUI-0.16-released/" data-id="cmxjt6msx005i25m20hchefdl" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Nitrogen-Nebula/" rel="tag">Nitrogen Nebula</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
     <article id="y2020-monero-0.16-released" class="article article-type-y2020" itemscope itemprop="blogPost">
   <div class="article-meta">
     <a href="/2020/05/23/monero-0.16-released/" class="article-date">
@@ -125,7 +252,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2020/05/23/monero-0.16-released/" data-id="cmxjs8fyd005h1im242wvg1p7" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2020/05/23/monero-0.16-released/" data-id="cmxjt6msx005e25m2aapz1i80" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Nitrogen-Nebula/" rel="tag">Nitrogen Nebula</a></li></ul>
@@ -173,7 +300,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2020/04/18/dandelion-implemented/" data-id="cmxjs8fyd005e1im26476a9xx" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2020/04/18/dandelion-implemented/" data-id="cmxjt6msw005b25m24mccaw94" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Community/" rel="tag">Community</a></li></ul>
@@ -221,7 +348,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2020/04/13/migration-github/" data-id="cmxjs8fyc005a1im25kodb7gd" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2020/04/13/migration-github/" data-id="cmxjt6msw005725m29s4u9jvw" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Community/" rel="tag">Community</a></li></ul>
@@ -272,7 +399,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2020/03/19/monero-0-15-0-5-release/" data-id="cmxjs8fyc00571im29uf3dt61" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2020/03/19/monero-0-15-0-5-release/" data-id="cmxjt6msv005425m24pm8fu4k" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Carbon-Chamaeleon/" rel="tag">Carbon Chamaeleon</a></li></ul>
@@ -330,7 +457,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2019/11/24/monero-0-15-0-1-release/" data-id="cmxjs8fyb00541im2bdba8gg2" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2019/11/24/monero-0-15-0-1-release/" data-id="cmxjt6msv005125m2hapf8k5w" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Carbon-Chamaeleon/" rel="tag">Carbon Chamaeleon</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li></ul>
@@ -404,7 +531,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2019/05/15/devmeeting-20190505/" data-id="cmxjs8fyb00501im2fg8x77yo" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2019/05/15/devmeeting-20190505/" data-id="cmxjt6msu004x25m2hzk31n8s" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI/" rel="tag">GUI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RandomX/" rel="tag">RandomX</a></li></ul>
@@ -467,7 +594,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2019/03/23/2018-Monero-review/" data-id="cmxjs8fyb004x1im2dl28f56w" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2019/03/23/2018-Monero-review/" data-id="cmxjt6msu004u25m28afo5v0c" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" rel="tag">ASIC礦機</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RandomX/" rel="tag">RandomX</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" rel="tag">心得介紹</a></li></ul>
@@ -527,137 +654,10 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2019/02/21/monero-0-14-0-release/" data-id="cmxjs8fya004t1im23qir379f" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2019/02/21/monero-0-14-0-release/" data-id="cmxjt6mst004n25m21n7r31ye" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Boron-Butterfly/" rel="tag">Boron Butterfly</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2019-devmeeting-20181216" class="article article-type-y2019" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2019/02/16/devmeeting-20181216/" class="article-date">
-  <time datetime="2019-02-16T13:02:42.000Z" itemprop="datePublished">2019-02-16</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2019/02/16/devmeeting-20181216/">開發者會議紀錄 DevMeeting 20181216</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <ul>
-<li>GUI錢包的開發動態<ul>
-<li>  許多Pull request(皆為新程式碼)。</li>
-<li>  多數是為了修復Bug、改善使用者體驗與效能提升。</li>
-<li>  雖然這些多數是小小的改動，全部綜合起來效能改善的程度也是很可觀。</li>
-<li>補充一些特別的註記如下:<ul>
-<li>  基於日期的復原功能-使用者復原錢包時可以選擇一個錢包約略被創建的時間範圍，復原會自動取得該時間的區塊高度來還原，使用者從此不必再去猜測區塊高度了。</li>
-<li>簡易模式-(還在計畫中)建立一個更易用的使用流程，讓新使用者可以選擇使用遠端節點而不需要下載整個區塊鏈。<ul>
-<li>  最後目標是做成混和式的方案，當使用者還在同步區塊鏈時亦可預先透過遠端節點使用錢包。</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>  計畫在下次的主要發布中開始支援Trezor，可能會在2019年的4月左右。</li>
-<li>  Windows的安裝程式在等Luigi完成他的部分。</li>
-</ul>
-</li>
-<li>核心程式碼的開發動態<ul>
-<li>  Mooo正在處理效能改善跟修剪(Pruning)功能。</li>
-<li>  vtnerd實作出了一些支援Tor的整合(p2p分享與交易廣播)。</li>
-</ul>
-</li>
-</ul>
-<p>以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/article/monero_devmeeting_2018-12-16">https://monerobase.com/article/monero_devmeeting_2018-12-16</a>   完整會議紀錄：</p>
-        
-          <p class="article-more-link">
-            <a href="/2019/02/16/devmeeting-20181216/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2019/02/16/devmeeting-20181216/" data-id="cmxjs8fya004q1im21swehzem" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Tor/" rel="tag">Tor</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Trezor/" rel="tag">Trezor</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2019-devmeeting-20181014-2" class="article article-type-y2019" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2019/02/16/devmeeting-20181014-2/" class="article-date">
-  <time datetime="2019-02-16T13:02:02.000Z" itemprop="datePublished">2019-02-16</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2019/02/16/devmeeting-20181014-2/">開發者會議紀錄 DevMeeting 20181014</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <ul>
-<li>  Monero GUI 已被標記為發布版本，但在最後又多了一些需要納入的更新(其一包含了與Ledger整合相關的東西)。</li>
-<li>基於GUI較晚發布，本次開者會議幾乎都聚焦在”如何能更妥當的讓發布前期的測試者早點拿到測試版”。<ul>
-<li>可重現編譯的版本被視為可顯著改善此狀況的方法。<ul>
-<li>  論壇資助系統(FFS)有些升級的作業<a target="_blank" rel="noopener" href="https://repo.getmonero.org/beardedwarrior/ffs/commits/master">正在進行</a>。</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<p>以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/article/monero_devmeeting_2018-10-14">https://monerobase.com/article/monero_devmeeting_2018-10-14</a> 完整會議紀錄：</p>
-        
-          <p class="article-more-link">
-            <a href="/2019/02/16/devmeeting-20181014-2/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2019/02/16/devmeeting-20181014-2/" data-id="cmxjs8fy9004m1im2bwkvf7x3" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li></ul>
 
     </footer>
   </div>
@@ -771,7 +771,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">標籤雲</h3>
     <div class="widget tagcloud">
-      <a href="/tags/ASIC/" style="font-size: 11px;">ASIC</a> <a href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" style="font-size: 10px;">ASIC礦機</a> <a href="/tags/Beryllium-Bullet/" style="font-size: 10px;">Beryllium Bullet</a> <a href="/tags/Boron-Butterfly/" style="font-size: 10px;">Boron Butterfly</a> <a href="/tags/Borromean-Signature-Speedup/" style="font-size: 10px;">Borromean Signature Speedup</a> <a href="/tags/BulletProofs/" style="font-size: 19px;">BulletProofs</a> <a href="/tags/Bytecoin/" style="font-size: 10px;">Bytecoin</a> <a href="/tags/CLSAG/" style="font-size: 12px;">CLSAG</a> <a href="/tags/Carbon-Chamaeleon/" style="font-size: 11px;">Carbon Chamaeleon</a> <a href="/tags/Community/" style="font-size: 12px;">Community</a> <a href="/tags/Core-team/" style="font-size: 10px;">Core team</a> <a href="/tags/CrptoNight/" style="font-size: 10px;">CrptoNight</a> <a href="/tags/CryptoNight/" style="font-size: 10px;">CryptoNight</a> <a href="/tags/CryptoNote/" style="font-size: 11px;">CryptoNote</a> <a href="/tags/FFS/" style="font-size: 11px;">FFS</a> <a href="/tags/Fluorine-Fermi/" style="font-size: 11px;">Fluorine Fermi</a> <a href="/tags/GUI/" style="font-size: 10px;">GUI</a> <a href="/tags/GUI%E9%8C%A2%E5%8C%85/" style="font-size: 20px;">GUI錢包</a> <a href="/tags/Gitlab/" style="font-size: 10px;">Gitlab</a> <a href="/tags/Helium-Hydra/" style="font-size: 12px;">Helium Hydra</a> <a href="/tags/Kovri/" style="font-size: 10px;">Kovri</a> <a href="/tags/LMDB/" style="font-size: 11px;">LMDB</a> <a href="/tags/Lithium-Luna/" style="font-size: 12px;">Lithium Luna</a> <a href="/tags/Mining/" style="font-size: 12px;">Mining</a> <a href="/tags/Monero-Research-Lab/" style="font-size: 17px;">Monero Research Lab</a> <a href="/tags/MultiSig/" style="font-size: 16px;">MultiSig</a> <a href="/tags/Nitrogen-Nebula/" style="font-size: 11px;">Nitrogen Nebula</a> <a href="/tags/OpenCart/" style="font-size: 10px;">OpenCart</a> <a href="/tags/Oxygen-Orion/" style="font-size: 15px;">Oxygen Orion</a> <a href="/tags/Proof-of-Work/" style="font-size: 11px;">Proof of Work</a> <a href="/tags/RandomX/" style="font-size: 11px;">RandomX</a> <a href="/tags/RingCT/" style="font-size: 17px;">RingCT</a> <a href="/tags/RingCT2-0/" style="font-size: 10px;">RingCT2.0</a> <a href="/tags/RuffCT/" style="font-size: 11px;">RuffCT</a> <a href="/tags/Subaddresses/" style="font-size: 16px;">Subaddresses</a> <a href="/tags/Tor/" style="font-size: 10px;">Tor</a> <a href="/tags/Trezor/" style="font-size: 11px;">Trezor</a> <a href="/tags/ZeroMQ/" style="font-size: 13px;">ZeroMQ</a> <a href="/tags/coinhive/" style="font-size: 10px;">coinhive</a> <a href="/tags/compile/" style="font-size: 10px;">compile</a> <a href="/tags/fluffy%E5%8D%80%E5%A1%8A/" style="font-size: 11px;">fluffy區塊</a> <a href="/tags/libMoneroConsensus/" style="font-size: 10px;">libMoneroConsensus</a> <a href="/tags/msgpack/" style="font-size: 10px;">msgpack</a> <a href="/tags/mymonero/" style="font-size: 15px;">mymonero</a> <a href="/tags/open-source/" style="font-size: 10px;">open source</a> <a href="/tags/payment-id/" style="font-size: 10px;">payment id</a> <a href="/tags/randomJS/" style="font-size: 10px;">randomJS</a> <a href="/tags/reproducible-build/" style="font-size: 10px;">reproducible build</a> <a href="/tags/testnet/" style="font-size: 12px;">testnet</a> <a href="/tags/%E4%BB%98%E6%AC%BEID/" style="font-size: 12px;">付款ID</a> <a href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" style="font-size: 11px;">密碼學</a> <a href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" style="font-size: 10px;">心得介紹</a> <a href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" style="font-size: 14px;">手機錢包</a> <a href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" style="font-size: 11px;">手續費</a> <a href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" style="font-size: 10px;">整合型地址</a> <a href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" style="font-size: 10px;">核心開發團隊</a> <a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 12px;">漏洞</a> <a href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" style="font-size: 17px;">環狀簽名</a> <a href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" style="font-size: 10px;">環簽交易</a> <a href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" style="font-size: 20px;">硬分叉</a> <a href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" style="font-size: 18px;">硬體錢包</a> <a href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" style="font-size: 15px;">輕錢包</a> <a href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" style="font-size: 11px;">遠端節點</a> <a href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" style="font-size: 12px;">金鑰映像</a> <a href="/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/" style="font-size: 11px;">開發日誌</a> <a href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" style="font-size: 11px;">隱匿性地址</a>
+      <a href="/tags/ASIC/" style="font-size: 11px;">ASIC</a> <a href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" style="font-size: 10px;">ASIC礦機</a> <a href="/tags/Beryllium-Bullet/" style="font-size: 10px;">Beryllium Bullet</a> <a href="/tags/Boron-Butterfly/" style="font-size: 10px;">Boron Butterfly</a> <a href="/tags/Borromean-Signature-Speedup/" style="font-size: 10px;">Borromean Signature Speedup</a> <a href="/tags/BulletProofs/" style="font-size: 19px;">BulletProofs</a> <a href="/tags/Bytecoin/" style="font-size: 10px;">Bytecoin</a> <a href="/tags/CLSAG/" style="font-size: 12px;">CLSAG</a> <a href="/tags/Carbon-Chamaeleon/" style="font-size: 11px;">Carbon Chamaeleon</a> <a href="/tags/Community/" style="font-size: 12px;">Community</a> <a href="/tags/Core-team/" style="font-size: 10px;">Core team</a> <a href="/tags/CrptoNight/" style="font-size: 10px;">CrptoNight</a> <a href="/tags/CryptoNight/" style="font-size: 10px;">CryptoNight</a> <a href="/tags/CryptoNote/" style="font-size: 11px;">CryptoNote</a> <a href="/tags/FFS/" style="font-size: 11px;">FFS</a> <a href="/tags/Fluorine-Fermi/" style="font-size: 13px;">Fluorine Fermi</a> <a href="/tags/GUI/" style="font-size: 11px;">GUI</a> <a href="/tags/GUI%E9%8C%A2%E5%8C%85/" style="font-size: 20px;">GUI錢包</a> <a href="/tags/Gitlab/" style="font-size: 10px;">Gitlab</a> <a href="/tags/Helium-Hydra/" style="font-size: 12px;">Helium Hydra</a> <a href="/tags/Kovri/" style="font-size: 10px;">Kovri</a> <a href="/tags/LMDB/" style="font-size: 11px;">LMDB</a> <a href="/tags/Lithium-Luna/" style="font-size: 12px;">Lithium Luna</a> <a href="/tags/Mining/" style="font-size: 12px;">Mining</a> <a href="/tags/Monero-Research-Lab/" style="font-size: 17px;">Monero Research Lab</a> <a href="/tags/MultiSig/" style="font-size: 16px;">MultiSig</a> <a href="/tags/Nitrogen-Nebula/" style="font-size: 11px;">Nitrogen Nebula</a> <a href="/tags/OpenCart/" style="font-size: 10px;">OpenCart</a> <a href="/tags/Oxygen-Orion/" style="font-size: 15px;">Oxygen Orion</a> <a href="/tags/Proof-of-Work/" style="font-size: 11px;">Proof of Work</a> <a href="/tags/RandomX/" style="font-size: 11px;">RandomX</a> <a href="/tags/RingCT/" style="font-size: 17px;">RingCT</a> <a href="/tags/RingCT2-0/" style="font-size: 10px;">RingCT2.0</a> <a href="/tags/RuffCT/" style="font-size: 11px;">RuffCT</a> <a href="/tags/Subaddresses/" style="font-size: 16px;">Subaddresses</a> <a href="/tags/Tor/" style="font-size: 10px;">Tor</a> <a href="/tags/Trezor/" style="font-size: 11px;">Trezor</a> <a href="/tags/ZeroMQ/" style="font-size: 13px;">ZeroMQ</a> <a href="/tags/coinhive/" style="font-size: 10px;">coinhive</a> <a href="/tags/compile/" style="font-size: 10px;">compile</a> <a href="/tags/fluffy%E5%8D%80%E5%A1%8A/" style="font-size: 11px;">fluffy區塊</a> <a href="/tags/libMoneroConsensus/" style="font-size: 10px;">libMoneroConsensus</a> <a href="/tags/msgpack/" style="font-size: 10px;">msgpack</a> <a href="/tags/mymonero/" style="font-size: 15px;">mymonero</a> <a href="/tags/open-source/" style="font-size: 10px;">open source</a> <a href="/tags/payment-id/" style="font-size: 10px;">payment id</a> <a href="/tags/randomJS/" style="font-size: 10px;">randomJS</a> <a href="/tags/reproducible-build/" style="font-size: 10px;">reproducible build</a> <a href="/tags/testnet/" style="font-size: 12px;">testnet</a> <a href="/tags/%E4%BB%98%E6%AC%BEID/" style="font-size: 12px;">付款ID</a> <a href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" style="font-size: 11px;">密碼學</a> <a href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" style="font-size: 10px;">心得介紹</a> <a href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" style="font-size: 14px;">手機錢包</a> <a href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" style="font-size: 11px;">手續費</a> <a href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" style="font-size: 10px;">整合型地址</a> <a href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" style="font-size: 10px;">核心開發團隊</a> <a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 12px;">漏洞</a> <a href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" style="font-size: 17px;">環狀簽名</a> <a href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" style="font-size: 10px;">環簽交易</a> <a href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" style="font-size: 20px;">硬分叉</a> <a href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" style="font-size: 18px;">硬體錢包</a> <a href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" style="font-size: 15px;">輕錢包</a> <a href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" style="font-size: 11px;">遠端節點</a> <a href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" style="font-size: 12px;">金鑰映像</a> <a href="/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/" style="font-size: 11px;">開發日誌</a> <a href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" style="font-size: 11px;">隱匿性地址</a>
     </div>
   </div>
 
@@ -780,7 +780,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">彙整</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a></li></ul>
     </div>
   </div>
 
@@ -793,6 +793,14 @@
       <ul>
         
           <li>
+            <a href="/2026/12/07/monero-GUI-0-18-5-5-released/">Monero GUI 錢包發布新版本 v0.18.5.5（代號：氟費米）</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/07/monero-0-18-5-5-released/">Monero 發布新版本 v0.18.5.5（代號：氟費米）</a>
+          </li>
+        
+          <li>
             <a href="/2023/10/07/monero-0-18-3-1-release/">Monero 發布新版本 v0.18.3.1（代號：氟費米）</a>
           </li>
         
@@ -802,14 +810,6 @@
         
           <li>
             <a href="/2021/12/04/monero-0-17-3-0-released/">Monero 發布新版本 v0.17.3.0（代號：氧氣獵戶座）</a>
-          </li>
-        
-          <li>
-            <a href="/2021/04/24/this-year-in-monero/">Monero 的 2021 年概況</a>
-          </li>
-        
-          <li>
-            <a href="/2021/04/14/monero-GUI-0-17-2-1-released/">Monero GUI 錢包發布新版本 v0.17.2.1（代號：氧氣獵戶座）</a>
           </li>
         
       </ul>
