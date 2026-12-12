@@ -118,7 +118,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/06/30/monero-stealth-addresses/" data-id="cmxjt6ms6000i25m2czecg6ta" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/06/30/monero-stealth-addresses/" data-id="cmxjtwxnk000g27m29drn9hlp" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RingCT/" rel="tag">RingCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" rel="tag">隱匿性地址</a></li></ul>
@@ -162,76 +162,188 @@
 
   
     <div class="widget-wrap">
-    <h3 class="widget-title">桌面版錢包/節點下載</h3>
-    <div class="widget">
-        <a href="https://web.getmonero.org/zh-tw/downloads/index.html" target="_blank" rel="noopener">
-            <img style="max-width:100%;max-height:100%;" src="/images/site/officiallinkwallet.png"/></a>
+  <h3 class="widget-title">XMR 網路狀態與手續費</h3>
+  <div class="widget xmr-eta-widget" id="xmr-eta-widget" data-api="https://eta.xmr-tw.org/api/v1/status">
+    <div class="xmr-eta-live" data-role="live" hidden>
+      <div class="xmr-eta-top">
+        <span class="xmr-eta-pill is-smooth" data-role="pill">
+          <span class="xmr-eta-dot"></span>
+          <span data-role="status-text">鏈上通暢</span>
+        </span>
+        <span class="xmr-eta-height" data-role="height"></span>
+      </div>
+
+      <div class="xmr-eta-hero">
+        <div class="xmr-eta-hero-label">
+          <span>建議手續費</span>
+          <strong data-role="rec-tier">標準</strong>
+        </div>
+        <div class="xmr-eta-hero-val" data-role="eta-main">--</div>
+        <div class="xmr-eta-hero-sub" data-role="eta-sub"></div>
+      </div>
+
+      <div class="xmr-eta-grid">
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">區塊負載</span>
+          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+        </div>
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">待確認交易</span>
+          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
+        </div>
+      </div>
     </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">行動版錢包</h3>
-    <div class="widget">
-        <ul>
-            <dt>Monerujo Wallet</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.m2049r.xmrwallet" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://github.com/m2049r/xmrwallet/releases" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://f-droid.monerujo.io/" target="_blank" rel="noopener">Android 系統 - F-Droid</a></dd>
-            <dt>Cake Wallet</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.cakewallet.cake_wallet" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://github.com/cake-tech/cake_wallet/releases" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/cake-wallet-for-xmr-monero/id1334702542" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-            <dt>MyMonero</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.mymonero.official_android_application" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/mymonero-send-money-privately/id1372508199" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-            <dd><a href="https://mymonero.com/" target="_blank" rel="noopener">網頁版</a></dd>
-            <dt>Edge</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=co.edgesecure.app" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://apk.edge.app/?af=getmonero-org" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/edge-bitcoin-wallet/id1344400091" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-        </ul>
+
+    <div class="xmr-eta-fallback" data-role="fallback">
+      <p>即時查看 Monero 交易網路負載、建議手續費等級與預估確認時間。</p>
     </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">試用好專案支持本站</h3>
-    <div class="widget">
-        <a href="https://brave.com/xmr204" target="_blank" rel="noopener">
-            <img style="max-width:100%;max-height:100%;" src="/images/site/brave.png"/></a>
-            <p>經由本連結下載試用Brave瀏覽器一個月，就可以讓本站獲得些許獎勵，而你可以獲得更快更安全的上網體驗，這是雙贏！</p>
-    </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">加入臉書社團掌握最新資訊</h3>
-    <div class="widget">
-    	<div id="fb-root"></div>
-        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v3.2&appId=348572471919049"></script>
-        <div class="fb-page" data-href="https://www.facebook.com/MoneroTaiwan/" data-width="250" data-small-header="true" data-adapt-container-width="true" data-hide-cover="true" data-show-facepile="true"><blockquote cite="https://www.facebook.com/MoneroTaiwan/" class="fb-xfbml-parse-ignore"><a target="_blank" rel="noopener" href="https://www.facebook.com/MoneroTaiwan/">Monero-台灣社群</a></blockquote></div>
-        <div class="fb-group" data-href="https://www.facebook.com/groups/MoneroTaiwan/" data-width="250" data-show-social-context="false" data-show-metadata="false"></div>
-    </div>
+
+    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與動態 →</a>
+  </div>
 </div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-eta-widget");
+  if (!root || typeof window.fetch !== "function") return;
+  var apiUrl = root.getAttribute("data-api");
+  if (!apiUrl) return;
+
+  function q(role) {
+    return root.querySelector('[data-role="' + role + '"]');
+  }
+
+  var liveBox = q("live");
+  var fallbackBox = q("fallback");
+  var pillEl = q("pill");
+  var statusEl = q("status-text");
+  var heightEl = q("height");
+  var recTierEl = q("rec-tier");
+  var etaMainEl = q("eta-main");
+  var etaSubEl = q("eta-sub");
+  var loadEl = q("load");
+  var mempoolEl = q("mempool");
+
+  var statusMap = {
+    smooth: { cls: "is-smooth", text: "鏈上通暢" },
+    busy: { cls: "is-busy", text: "鏈上忙碌" },
+    congested: { cls: "is-congested", text: "鏈上擁塞" }
+  };
+  var tierMap = {
+    slow: "低速",
+    normal: "標準",
+    fast: "快速",
+    fastest: "極速"
+  };
+
+  function formatMinutes(min) {
+    if (!isFinite(min) || min < 0) return "--";
+    if (min < 1) return "< 1 分鐘";
+    if (min < 60) {
+      return (min < 10 ? min.toFixed(1).replace(/\.0$/, "") : Math.round(min)) + " 分鐘";
+    }
+    var h = Math.floor(min / 60);
+    var m = Math.round(min % 60);
+    return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
+  }
+
+  function render(payload) {
+    var data = payload && payload.data;
+    if (!data) return;
+
+    var level = statusMap[data.status_level] || statusMap.smooth;
+    pillEl.className = "xmr-eta-pill " + level.cls;
+    statusEl.textContent = level.text;
+
+    if (isFinite(Number(data.height))) {
+      heightEl.textContent = "#" + Number(data.height).toLocaleString("en-US");
+    }
+
+    var rec = data.recommendation || { tier: "normal" };
+    var tiers = (data.fees && data.fees.tiers) || {};
+    var recTier = tiers[rec.tier] || tiers.normal;
+    recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
+
+    if (recTier) {
+      var p50Str = formatMinutes(Number(recTier.p50_min));
+      etaMainEl.textContent = (recTier.capped ? "超過 " : "約 ") + p50Str;
+      var parts = [];
+      if (isFinite(Number(recTier.p90_min))) {
+        parts.push("90% 於 " + formatMinutes(Number(recTier.p90_min)) + "內");
+      }
+      var feeXmr = Number(recTier.typical_fee_xmr);
+      var twdRate = payload.price && Number(payload.price.twd);
+      if (isFinite(feeXmr) && feeXmr > 0) {
+        if (isFinite(twdRate) && twdRate > 0) {
+          var feeTwd = feeXmr * twdRate;
+          parts.push("手續費約 NT$" + (feeTwd < 1 ? feeTwd.toFixed(2) : feeTwd.toFixed(1)));
+        } else {
+          parts.push("約 " + feeXmr.toFixed(5) + " XMR");
+        }
+      }
+      etaSubEl.textContent = parts.join(" · ");
+    }
+
+    if (data.blocks && isFinite(Number(data.blocks.usage_pct))) {
+      loadEl.textContent = Number(data.blocks.usage_pct).toFixed(1) + "%";
+    }
+    if (data.mempool && isFinite(Number(data.mempool.txs))) {
+      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
+    }
+
+    liveBox.hidden = false;
+    fallbackBox.hidden = true;
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) { if (json) render(json); })
+      .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
   
     <div class="widget-wrap">
-    <h3 class="widget-title">即時價格</h3>
-    <div class="widget">
-        <iframe src="https://www.monero.how/widget" style="width:210px; height:130px;" allowTransparency="true" border="0" hideFocus="true" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameBorder="no"></iframe>
+  <h3 class="widget-title">官方錢包與節點下載</h3>
+  <div class="widget">
+    <a href="https://www.getmonero.org/zh-tw/downloads/" target="_blank" rel="noopener">
+      <img style="max-width:100%;max-height:100%;" src="/images/site/officiallinkwallet.png" alt="Monero 官方網站錢包下載連結"/>
+    </a>
+    <p class="widget-note">含桌面版（GUI / CLI）、行動／輕錢包與硬體錢包官方清單。</p>
+  </div>
 </div>
-</div>
+
   
     <div class="widget-wrap">
-    <h3 class="widget-title">XMR常用連結</h3>
-    <div class="widget">
-        <ul>
-        	<dt>區塊瀏覽器</dt>
-            <dd><a href="https://community.xmr.to/explorer/mainnet/" target="_blank" rel="noopener">XMR.to 區塊瀏覽器</a></dd>
-            <dd><a href="https://xmrchain.net/" target="_blank" rel="noopener">XMRchain 區塊瀏覽器</a></dd>
-            <dd><a href="https://monerohash.com/explorer/" target="_blank" rel="noopener">Monerohash 區塊瀏覽器</a></dd>
-            <dt>兌換服務</dt>
-            <dd><a href="https://www.morphtoken.com/" target="_blank" rel="noopener">MorphToken </a> - 多種加密幣快速兌換</dd>
-            <dd><a href="https://localmonero.co/" target="_blank" rel="noopener">LocalMonero </a> - 當地XMR交易媒合</dd>
-            <dt>視覺化資料</dt>
-            <dd><a href="https://monerohash.com/#network" target="_blank" rel="noopener">礦池算力分佈</a></dd>
-            <dd><a href="https://monerohash.com/nodes-distribution.html" target="_blank" rel="noopener">全球節點分佈</a></dd>
-        </ul>
-    </div>
+  <h3 class="widget-title">加入臉書社群掌握最新資訊</h3>
+  <div class="widget">
+    <ul class="sidebar-links">
+      <li><a href="https://www.facebook.com/MoneroTaiwan/" target="_blank" rel="noopener">Monero 台灣社群（粉絲專頁）</a></li>
+      <li><a href="https://www.facebook.com/groups/MoneroTaiwan/" target="_blank" rel="noopener">Monero Taiwan（臉書討論社團）</a></li>
+    </ul>
+  </div>
+</div>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">XMR 常用連結</h3>
+  <div class="widget">
+    <dl class="sidebar-dl">
+      <dt>區塊瀏覽器</dt>
+      <dd><a href="https://xmrchain.net/" target="_blank" rel="noopener">XMRchain 區塊瀏覽器</a></dd>
+      <dd><a href="https://monerohash.com/explorer/" target="_blank" rel="noopener">MoneroHash 區塊瀏覽器</a></dd>
+      <dt>網路與官方資源</dt>
+      <dd><a href="https://www.getmonero.org/zh-tw/" target="_blank" rel="noopener">Monero 官方網站</a></dd>
+      <dd><a href="https://monerohash.com/nodes-distribution.html" target="_blank" rel="noopener">全球節點分佈</a></dd>
+    </dl>
+  </div>
+</div>
+
   
     
   <div class="widget-wrap">

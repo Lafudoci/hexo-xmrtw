@@ -105,12 +105,12 @@
 以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/article/devmeeting_2018-07-01">https://monerobase.com/article/devmeeting_2018-07-01</a> </li>
 </ul>
 <p>完整會議紀錄：</p>
-<p>1:00 PM rehrar&gt; alright you dev types<br>1:00 PM rehrar&gt; it’s time to have a meeting<br>1:00 PM rehrar&gt; everyone has been prepinged, but if I missed someone please ping them<br>1:00 PM rehrar&gt; 1. Greetings<br>1:01 PM — needmoney90 yawns<br>1:02 PM rbrunner&gt; Hi<br>1:02 PM ⇐ TinusMars quit (5740c9b5@gateway/web/freenode/ip.87.64.201.181) Ping timeout: 260 seconds<br>1:03 PM pigeons&gt; hi<br>1:03 PM rehrar&gt; lul, if we don’t get more people, it may not be worth having a meeting today<br>1:03 PM +moneromooo&gt; I’m here fwiw.<br>1:03 PM erciccione_[m]&gt; hello<br>1:03 PM rehrar&gt; if that’s the case, we can skip to a couple weeks from now or next week, whatever is most appropriate<br>1:03 PM rehrar&gt; Well, let’s continue all the same.<br>1:03 PM endogenic&gt; you only need one<br>1:03 PM rehrar&gt; 2. What’s been done since the previous meeting?<br>1:03 PM needmoney90&gt; I need money<br>1:03 PM needmoney90&gt; Oh<br>1:03 PM needmoney90&gt; Dev on Merkato is progressing well<br>1:04 PM needmoney90&gt; Though we may be coding more bugs than actual code<br>1:04 PM needmoney90&gt; So it goes<br>1:04 PM — endogenic runs the lawn sprinklers from the testnet faucet for needmoney90<br>1:06 PM needmoney90&gt; Endogenic I have some extra of the tokenized fluffypony rare Pepe, maybe we could give them out for free if you attend 4 consecutive Dev meetings<br>1:06 PM needmoney90&gt; Lol<br>1:06 PM needmoney90&gt; Just trying to think of how to get people to show up<br>1:06 PM needmoney90&gt; I was actually looking forward to being awake for this one<br>1:07 PM rbrunner&gt; Holiday season already in full swing then?<br>1:07 PM needmoney90&gt; Seems it<br>1:07 PM rehrar&gt; 3. Next meeting time? :d<br>1:07 PM → TinusMars joined (3eebe0a9@gateway/web/freenode/ip.62.235.224.169)<br>1:07 PM endogenic&gt; needmoney90: what would a milk cow do with a rare pepe?<br>1:08 PM rbrunner&gt; Anybody heard anything from Fluffy about that, I nearly am afraid to ask, GUI 0.12.2.0?<br>1:08 PM rehrar&gt; 3. Any additional meeting items<br>1:08 PM rehrar&gt; rbrunner: good question<br>1:09 PM rbrunner&gt; That’s southern hemnisphere, so no holiday season for Fluffy yet, no?<br>1:09 PM endogenic&gt; it’s winter there<br>1:09 PM erciccione_[m]&gt; i PMd him today rbrunner, he told me he is working on it today, also dEBRUYNE heard from him few days ago and the linux and mac os x builds are done, only need to be updated<br>1:09 PM rbrunner&gt; Good to hear!<br>1:10 PM endogenic&gt; nice erciccione_[m]<br>1:10 PM endogenic&gt; erciccione_[m] wdyt of my idea for design from last time?<br>1:10 PM endogenic&gt; not sure if you saw it<br>1:10 PM rehrar&gt; Yay!<br>1:10 PM endogenic&gt; i know one person liked it at least<br>1:10 PM rbrunner&gt; What was that again?<br>1:10 PM → xmrscott joined (<del><a href="mailto:&#120;&#109;&#114;&#x73;&#x63;&#111;&#x74;&#x74;&#64;&#x39;&#55;&#x2e;&#x31;&#50;&#x34;&#x2e;&#50;&#50;&#x32;&#x2e;&#49;&#x38;&#55;">&#120;&#109;&#114;&#x73;&#x63;&#111;&#x74;&#x74;&#64;&#x39;&#55;&#x2e;&#x31;&#50;&#x34;&#x2e;&#50;&#50;&#x32;&#x2e;&#49;&#x38;&#55;</a>)<br>1:11 PM erciccione_[m]&gt; endogenic: i think i missed it<br>1:11 PM endogenic&gt; so the idea is that design on the GUI should follow a more consistent principle where data is shown based on its more implicit or mathematical form instead of in a stylized UI<br>1:11 PM endogenic&gt; a basic example is a spreadsheet<br>1:11 PM endogenic&gt; so the idea is that you can take the UI from the CLI<br>1:11 PM endogenic&gt; and translate it directly to GUI<br>1:11 PM endogenic&gt; that really simplifies dev IMO<br>1:11 PM rehrar&gt; target audience?<br>1:12 PM endogenic&gt; cause it helps people work in the same direction instead of own directions<br>1:12 PM endogenic&gt; i mean, in terms of design<br>1:12 PM endogenic&gt; target audience? everyone<br>1:12 PM endogenic&gt; you can expose things to power users<br>1:12 PM endogenic&gt; that’s good design<br>1:12 PM rbrunner&gt; Hmmm … not sure I understand … maybe mock-up some screenshot or two how that could look?<br>1:13 PM endogenic&gt; argh wish i had time<br>1:13 PM endogenic&gt; maybe i can in a few wks<br>1:13 PM rbrunner&gt; :)<br>1:13 PM endogenic&gt; the CLI has all the data though<br>1:13 PM endogenic&gt; see what i mean?<br>1:13 PM endogenic&gt; the biggest hurdle is just opening a command line prompt and running the binary<br>1:13 PM rbrunner&gt; Output from the CLI, but not command line to input commands, but interactively?<br>1:13 PM endogenic&gt; for ordinary ppl<br>1:14 PM endogenic&gt; rbrunner: so that’s an interesting idea for sure.. i mean, it could be a first step<br>1:14 PM endogenic&gt; it’s similar to what i mean<br>1:14 PM endogenic&gt; i mean we need a more flexible design principle<br>1:15 PM endogenic&gt; then things can be fit into it<br>1:15 PM xmrmatterbridge&gt; erciccione&gt; endogenic: Sounds cool, but who would work on it?<br>1:15 PM endogenic&gt; that allows the base to be built very simple and stably instead of repeatedly<br>1:15 PM rbrunner&gt; Anyway, the GUI is scarily behind right now in functionality: no accounts, no multisig<br>1:15 PM endogenic&gt; erciccione_[m]: doesn’t matter<br>1:15 PM endogenic&gt; i mean it’s important for that to be decided<br>1:15 PM rbrunner&gt; Maybe your idea would help here?<br>1:15 PM endogenic&gt; but eventually people have to decide for themselves<br>1:15 PM endogenic&gt; rbrunner: exactly<br>1:16 PM endogenic&gt; efficiency is a thing<br>1:16 PM rbrunner&gt; One can dream, right :)<br>1:16 PM endogenic&gt; well we have to bake it into our architecture<br>1:16 PM endogenic&gt; and design<br>1:16 PM endogenic&gt; we have to design for simplicity<br>1:16 PM endogenic&gt; i know it sounds abstract now<br>1:17 PM endogenic&gt; but someone could supplant the GUI fairly easily by the method you suggested<br>1:17 PM rehrar&gt; so reduce the GUI to this foundational base, and if other people want they can fork and stylize<br>1:17 PM endogenic&gt; funny enough, a goal of GUI dev can be to not have to spend time on GUI dev<br>1:17 PM endogenic&gt; no not fork<br>1:17 PM endogenic&gt; there’s no need at all<br>1:17 PM endogenic&gt; why not make a plugin architecture?<br>1:17 PM endogenic&gt; i mean it doesn’t have to be a huge plugin system<br>1:18 PM rehrar&gt; Yes, this is something I’ve been planning on for a project I’m working on.<br>1:18 PM endogenic&gt; it doesn’t even have to exist at first<br>1:18 PM rehrar&gt; Plugin/Extensions<br>1:18 PM rehrar&gt; People can build the GUI that they want<br>1:18 PM rehrar&gt; but I disagree that this CLI/GUI hybrid is a be all end all. It will not fly with the average person.<br>1:19 PM rehrar&gt; The problems do not just start and end with opening up the CLI. People are used to buttons. People like guidance in the apps, etc.<br>1:19 PM endogenic&gt; i think we have a slight misunderstanding<br>1:19 PM endogenic&gt; you need buttons but what guideline decides where you place them?<br>1:19 PM endogenic&gt; or what the buttons are?<br>1:19 PM endogenic&gt; right now, there isn’t specific functional parity btwn the cli and the gui<br>1:20 PM endogenic&gt; what i’m saying is, what if we start with that just as a basis<br>1:20 PM endogenic&gt; like, at least that.<br>1:20 PM endogenic&gt; that should be a low target<br>1:20 PM endogenic&gt; to expand on that is super easy<br>1:20 PM endogenic&gt; whereever the app GUI code is asking for the class name for a given view, you extract that out into a single function<br>1:20 PM endogenic&gt; then you let that function be overridden by a plugin system<br>1:21 PM endogenic&gt; then anyone can replace that view<br>1:21 PM endogenic&gt; there are other ways to do it<br>1:21 PM endogenic&gt; so what i’m saying is, no need to fork, really<br>1:21 PM rehrar&gt; Ok, I think I get it a bit better now. :)<br>1:21 PM ⇐ xmrscott quit (</del><a href="mailto:&#120;&#109;&#114;&#x73;&#99;&#111;&#x74;&#116;&#64;&#x39;&#x37;&#x2e;&#49;&#x32;&#52;&#46;&#x32;&#50;&#x32;&#46;&#x31;&#56;&#55;">&#120;&#109;&#114;&#x73;&#99;&#111;&#x74;&#116;&#64;&#x39;&#x37;&#x2e;&#49;&#x32;&#52;&#46;&#x32;&#50;&#x32;&#46;&#x31;&#56;&#55;</a>) Quit: Leaving<br>1:21 PM rbrunner&gt; Anyway, and slightly off-topic: I got them impression that many people that now shy away from the CLI would be perfectly capable to operate it - if they tried<br>1:21 PM rehrar&gt; rbrunner: this is true, it’s not hard<br>1:21 PM rbrunner&gt; Psychology in action<br>1:22 PM rbrunner&gt; Maybe rename to “it’s not hard, honest, wallet” :)<br>1:22 PM pigeons&gt; its simpler, you can explain exactly what to do to get the result, which can be a little more variable with a gui<br>1:22 PM rehrar&gt; but time spent convincing people to use something they are uncomfortable with is time not spent using an app that already adheres to existing expectations<br>1:23 PM rbrunner&gt; Yeah<br>1:23 PM rehrar&gt; either way, any further discussion on this stuff?<br>1:23 PM rehrar&gt; Neat idea, for sure.<br>1:24 PM endogenic&gt; rehrar: imho an app never adheres to expectations .. nor should it need to.. but it should strive to be untuitive<br>1:24 PM endogenic&gt; intuitive lol<br>1:24 PM KnifeOfPi&gt; nobody tagged me :(<br>1:24 PM rehrar&gt; poor choice of words on my part, because I agree with you<br>1:24 PM rbrunner&gt; Hu, that’s one big can of worms, that with “intuitive”<br>1:24 PM rehrar&gt; intuitiveness is everything<br>1:24 PM endogenic&gt; like, if the monero gui were really intuitive<br>1:24 PM endogenic&gt; it’d be closer to physical bearer bonds<br>1:25 PM rehrar&gt; intuitive has a very simple definition in regards to UX imo rbrunner<br>1:25 PM rehrar&gt; trial and error of ONE time to achieve your goal<br>1:25 PM rbrunner&gt; But nearly as many opinions as people what it is :)<br>1:25 PM rbrunner&gt; Interesting definition<br>1:26 PM rehrar&gt; It’s a fairly standard one held in many UX circles<br>1:26 PM rehrar&gt; Brand new interface, never seen it before, don’t know what’s up or down. Have to figure it out through trial and error maybe. But an intuitive interface my first trial is successful, on every single goal I have for the application.<br>1:27 PM rehrar&gt; Because it is designed in such a way that even though it is new to me, I still know what to do<br>1:28 PM rehrar&gt; Alright, well, unless there’s any further discussion or meeting items, we can see about meeting in a couple weeks?<br>1:28 PM rehrar&gt; I’ll give a couple minutes for some other stuff to come up though. :)<br>1:28 PM endogenic&gt; rehrar: my point is not realy about making the GUI intuitive though<br>1:29 PM rbrunner&gt; Some nice words for untagged KnifeOpPi, maybe :)<br>1:29 PM endogenic&gt; i’m saying there’s a way to make dev much more efficient<br>1:29 PM rbrunner&gt; KnifeOfPi*<br>1:30 PM KnifeOfPi&gt; what I can say is that we have some nice plans at cake for a more intuitive UX. :D<br>1:30 PM rbrunner&gt; endogenic: Yes, understood. But maybe it would get more intuitive as well on the way<br>1:30 PM endogenic&gt; in the GUI system i’m talking about, where the problem is will be much clearer<br>1:30 PM endogenic&gt; rbrunner: i hope so<br>1:31 PM rbrunner&gt; Anyway, “intuitive” multisig in any gui will be quite a challenge, if you ask me<br>1:31 PM rbrunner&gt; and a lot of work<br>1:31 PM endogenic&gt; rbrunner: i think that will come to representing the actual use cases concretely<br>1:33 PM rbrunner&gt; Well, yes, why not?<br>1:34 PM rehrar&gt; alrighty guys, 15th at 17:00 UTC?<br>1:34 PM rbrunner&gt; Ok<br>1:34 PM rehrar&gt; thanks for everyone who came!<br>1:34 PM rbrunner&gt; Thank you for moderation</p>
+<p>1:00 PM rehrar&gt; alright you dev types<br>1:00 PM rehrar&gt; it’s time to have a meeting<br>1:00 PM rehrar&gt; everyone has been prepinged, but if I missed someone please ping them<br>1:00 PM rehrar&gt; 1. Greetings<br>1:01 PM — needmoney90 yawns<br>1:02 PM rbrunner&gt; Hi<br>1:02 PM ⇐ TinusMars quit (5740c9b5@gateway/web/freenode/ip.87.64.201.181) Ping timeout: 260 seconds<br>1:03 PM pigeons&gt; hi<br>1:03 PM rehrar&gt; lul, if we don’t get more people, it may not be worth having a meeting today<br>1:03 PM +moneromooo&gt; I’m here fwiw.<br>1:03 PM erciccione_[m]&gt; hello<br>1:03 PM rehrar&gt; if that’s the case, we can skip to a couple weeks from now or next week, whatever is most appropriate<br>1:03 PM rehrar&gt; Well, let’s continue all the same.<br>1:03 PM endogenic&gt; you only need one<br>1:03 PM rehrar&gt; 2. What’s been done since the previous meeting?<br>1:03 PM needmoney90&gt; I need money<br>1:03 PM needmoney90&gt; Oh<br>1:03 PM needmoney90&gt; Dev on Merkato is progressing well<br>1:04 PM needmoney90&gt; Though we may be coding more bugs than actual code<br>1:04 PM needmoney90&gt; So it goes<br>1:04 PM — endogenic runs the lawn sprinklers from the testnet faucet for needmoney90<br>1:06 PM needmoney90&gt; Endogenic I have some extra of the tokenized fluffypony rare Pepe, maybe we could give them out for free if you attend 4 consecutive Dev meetings<br>1:06 PM needmoney90&gt; Lol<br>1:06 PM needmoney90&gt; Just trying to think of how to get people to show up<br>1:06 PM needmoney90&gt; I was actually looking forward to being awake for this one<br>1:07 PM rbrunner&gt; Holiday season already in full swing then?<br>1:07 PM needmoney90&gt; Seems it<br>1:07 PM rehrar&gt; 3. Next meeting time? :d<br>1:07 PM → TinusMars joined (3eebe0a9@gateway/web/freenode/ip.62.235.224.169)<br>1:07 PM endogenic&gt; needmoney90: what would a milk cow do with a rare pepe?<br>1:08 PM rbrunner&gt; Anybody heard anything from Fluffy about that, I nearly am afraid to ask, GUI 0.12.2.0?<br>1:08 PM rehrar&gt; 3. Any additional meeting items<br>1:08 PM rehrar&gt; rbrunner: good question<br>1:09 PM rbrunner&gt; That’s southern hemnisphere, so no holiday season for Fluffy yet, no?<br>1:09 PM endogenic&gt; it’s winter there<br>1:09 PM erciccione_[m]&gt; i PMd him today rbrunner, he told me he is working on it today, also dEBRUYNE heard from him few days ago and the linux and mac os x builds are done, only need to be updated<br>1:09 PM rbrunner&gt; Good to hear!<br>1:10 PM endogenic&gt; nice erciccione_[m]<br>1:10 PM endogenic&gt; erciccione_[m] wdyt of my idea for design from last time?<br>1:10 PM endogenic&gt; not sure if you saw it<br>1:10 PM rehrar&gt; Yay!<br>1:10 PM endogenic&gt; i know one person liked it at least<br>1:10 PM rbrunner&gt; What was that again?<br>1:10 PM → xmrscott joined (<del><a href="mailto:&#x78;&#109;&#114;&#115;&#x63;&#111;&#116;&#116;&#64;&#x39;&#55;&#x2e;&#49;&#x32;&#52;&#x2e;&#50;&#x32;&#50;&#46;&#x31;&#56;&#55;">&#x78;&#109;&#114;&#115;&#x63;&#111;&#116;&#116;&#64;&#x39;&#55;&#x2e;&#49;&#x32;&#52;&#x2e;&#50;&#x32;&#50;&#46;&#x31;&#56;&#55;</a>)<br>1:11 PM erciccione_[m]&gt; endogenic: i think i missed it<br>1:11 PM endogenic&gt; so the idea is that design on the GUI should follow a more consistent principle where data is shown based on its more implicit or mathematical form instead of in a stylized UI<br>1:11 PM endogenic&gt; a basic example is a spreadsheet<br>1:11 PM endogenic&gt; so the idea is that you can take the UI from the CLI<br>1:11 PM endogenic&gt; and translate it directly to GUI<br>1:11 PM endogenic&gt; that really simplifies dev IMO<br>1:11 PM rehrar&gt; target audience?<br>1:12 PM endogenic&gt; cause it helps people work in the same direction instead of own directions<br>1:12 PM endogenic&gt; i mean, in terms of design<br>1:12 PM endogenic&gt; target audience? everyone<br>1:12 PM endogenic&gt; you can expose things to power users<br>1:12 PM endogenic&gt; that’s good design<br>1:12 PM rbrunner&gt; Hmmm … not sure I understand … maybe mock-up some screenshot or two how that could look?<br>1:13 PM endogenic&gt; argh wish i had time<br>1:13 PM endogenic&gt; maybe i can in a few wks<br>1:13 PM rbrunner&gt; :)<br>1:13 PM endogenic&gt; the CLI has all the data though<br>1:13 PM endogenic&gt; see what i mean?<br>1:13 PM endogenic&gt; the biggest hurdle is just opening a command line prompt and running the binary<br>1:13 PM rbrunner&gt; Output from the CLI, but not command line to input commands, but interactively?<br>1:13 PM endogenic&gt; for ordinary ppl<br>1:14 PM endogenic&gt; rbrunner: so that’s an interesting idea for sure.. i mean, it could be a first step<br>1:14 PM endogenic&gt; it’s similar to what i mean<br>1:14 PM endogenic&gt; i mean we need a more flexible design principle<br>1:15 PM endogenic&gt; then things can be fit into it<br>1:15 PM xmrmatterbridge&gt; erciccione&gt; endogenic: Sounds cool, but who would work on it?<br>1:15 PM endogenic&gt; that allows the base to be built very simple and stably instead of repeatedly<br>1:15 PM rbrunner&gt; Anyway, the GUI is scarily behind right now in functionality: no accounts, no multisig<br>1:15 PM endogenic&gt; erciccione_[m]: doesn’t matter<br>1:15 PM endogenic&gt; i mean it’s important for that to be decided<br>1:15 PM rbrunner&gt; Maybe your idea would help here?<br>1:15 PM endogenic&gt; but eventually people have to decide for themselves<br>1:15 PM endogenic&gt; rbrunner: exactly<br>1:16 PM endogenic&gt; efficiency is a thing<br>1:16 PM rbrunner&gt; One can dream, right :)<br>1:16 PM endogenic&gt; well we have to bake it into our architecture<br>1:16 PM endogenic&gt; and design<br>1:16 PM endogenic&gt; we have to design for simplicity<br>1:16 PM endogenic&gt; i know it sounds abstract now<br>1:17 PM endogenic&gt; but someone could supplant the GUI fairly easily by the method you suggested<br>1:17 PM rehrar&gt; so reduce the GUI to this foundational base, and if other people want they can fork and stylize<br>1:17 PM endogenic&gt; funny enough, a goal of GUI dev can be to not have to spend time on GUI dev<br>1:17 PM endogenic&gt; no not fork<br>1:17 PM endogenic&gt; there’s no need at all<br>1:17 PM endogenic&gt; why not make a plugin architecture?<br>1:17 PM endogenic&gt; i mean it doesn’t have to be a huge plugin system<br>1:18 PM rehrar&gt; Yes, this is something I’ve been planning on for a project I’m working on.<br>1:18 PM endogenic&gt; it doesn’t even have to exist at first<br>1:18 PM rehrar&gt; Plugin/Extensions<br>1:18 PM rehrar&gt; People can build the GUI that they want<br>1:18 PM rehrar&gt; but I disagree that this CLI/GUI hybrid is a be all end all. It will not fly with the average person.<br>1:19 PM rehrar&gt; The problems do not just start and end with opening up the CLI. People are used to buttons. People like guidance in the apps, etc.<br>1:19 PM endogenic&gt; i think we have a slight misunderstanding<br>1:19 PM endogenic&gt; you need buttons but what guideline decides where you place them?<br>1:19 PM endogenic&gt; or what the buttons are?<br>1:19 PM endogenic&gt; right now, there isn’t specific functional parity btwn the cli and the gui<br>1:20 PM endogenic&gt; what i’m saying is, what if we start with that just as a basis<br>1:20 PM endogenic&gt; like, at least that.<br>1:20 PM endogenic&gt; that should be a low target<br>1:20 PM endogenic&gt; to expand on that is super easy<br>1:20 PM endogenic&gt; whereever the app GUI code is asking for the class name for a given view, you extract that out into a single function<br>1:20 PM endogenic&gt; then you let that function be overridden by a plugin system<br>1:21 PM endogenic&gt; then anyone can replace that view<br>1:21 PM endogenic&gt; there are other ways to do it<br>1:21 PM endogenic&gt; so what i’m saying is, no need to fork, really<br>1:21 PM rehrar&gt; Ok, I think I get it a bit better now. :)<br>1:21 PM ⇐ xmrscott quit (</del><a href="mailto:&#120;&#x6d;&#114;&#115;&#x63;&#111;&#x74;&#116;&#64;&#57;&#55;&#x2e;&#x31;&#x32;&#x34;&#x2e;&#x32;&#50;&#50;&#46;&#49;&#x38;&#x37;">&#120;&#x6d;&#114;&#115;&#x63;&#111;&#x74;&#116;&#64;&#57;&#55;&#x2e;&#x31;&#x32;&#x34;&#x2e;&#x32;&#50;&#50;&#46;&#49;&#x38;&#x37;</a>) Quit: Leaving<br>1:21 PM rbrunner&gt; Anyway, and slightly off-topic: I got them impression that many people that now shy away from the CLI would be perfectly capable to operate it - if they tried<br>1:21 PM rehrar&gt; rbrunner: this is true, it’s not hard<br>1:21 PM rbrunner&gt; Psychology in action<br>1:22 PM rbrunner&gt; Maybe rename to “it’s not hard, honest, wallet” :)<br>1:22 PM pigeons&gt; its simpler, you can explain exactly what to do to get the result, which can be a little more variable with a gui<br>1:22 PM rehrar&gt; but time spent convincing people to use something they are uncomfortable with is time not spent using an app that already adheres to existing expectations<br>1:23 PM rbrunner&gt; Yeah<br>1:23 PM rehrar&gt; either way, any further discussion on this stuff?<br>1:23 PM rehrar&gt; Neat idea, for sure.<br>1:24 PM endogenic&gt; rehrar: imho an app never adheres to expectations .. nor should it need to.. but it should strive to be untuitive<br>1:24 PM endogenic&gt; intuitive lol<br>1:24 PM KnifeOfPi&gt; nobody tagged me :(<br>1:24 PM rehrar&gt; poor choice of words on my part, because I agree with you<br>1:24 PM rbrunner&gt; Hu, that’s one big can of worms, that with “intuitive”<br>1:24 PM rehrar&gt; intuitiveness is everything<br>1:24 PM endogenic&gt; like, if the monero gui were really intuitive<br>1:24 PM endogenic&gt; it’d be closer to physical bearer bonds<br>1:25 PM rehrar&gt; intuitive has a very simple definition in regards to UX imo rbrunner<br>1:25 PM rehrar&gt; trial and error of ONE time to achieve your goal<br>1:25 PM rbrunner&gt; But nearly as many opinions as people what it is :)<br>1:25 PM rbrunner&gt; Interesting definition<br>1:26 PM rehrar&gt; It’s a fairly standard one held in many UX circles<br>1:26 PM rehrar&gt; Brand new interface, never seen it before, don’t know what’s up or down. Have to figure it out through trial and error maybe. But an intuitive interface my first trial is successful, on every single goal I have for the application.<br>1:27 PM rehrar&gt; Because it is designed in such a way that even though it is new to me, I still know what to do<br>1:28 PM rehrar&gt; Alright, well, unless there’s any further discussion or meeting items, we can see about meeting in a couple weeks?<br>1:28 PM rehrar&gt; I’ll give a couple minutes for some other stuff to come up though. :)<br>1:28 PM endogenic&gt; rehrar: my point is not realy about making the GUI intuitive though<br>1:29 PM rbrunner&gt; Some nice words for untagged KnifeOpPi, maybe :)<br>1:29 PM endogenic&gt; i’m saying there’s a way to make dev much more efficient<br>1:29 PM rbrunner&gt; KnifeOfPi*<br>1:30 PM KnifeOfPi&gt; what I can say is that we have some nice plans at cake for a more intuitive UX. :D<br>1:30 PM rbrunner&gt; endogenic: Yes, understood. But maybe it would get more intuitive as well on the way<br>1:30 PM endogenic&gt; in the GUI system i’m talking about, where the problem is will be much clearer<br>1:30 PM endogenic&gt; rbrunner: i hope so<br>1:31 PM rbrunner&gt; Anyway, “intuitive” multisig in any gui will be quite a challenge, if you ask me<br>1:31 PM rbrunner&gt; and a lot of work<br>1:31 PM endogenic&gt; rbrunner: i think that will come to representing the actual use cases concretely<br>1:33 PM rbrunner&gt; Well, yes, why not?<br>1:34 PM rehrar&gt; alrighty guys, 15th at 17:00 UTC?<br>1:34 PM rbrunner&gt; Ok<br>1:34 PM rehrar&gt; thanks for everyone who came!<br>1:34 PM rbrunner&gt; Thank you for moderation</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/07/10/devmeeting-20180701/" data-id="cmxjt6msp003r25m2a96358mn" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/07/10/devmeeting-20180701/" data-id="cmxjtwxo2003t27m2e3kkgemc" class="article-share-link">Share</a>
       
       
     </footer>
@@ -152,76 +152,188 @@
 
   
     <div class="widget-wrap">
-    <h3 class="widget-title">桌面版錢包/節點下載</h3>
-    <div class="widget">
-        <a href="https://web.getmonero.org/zh-tw/downloads/index.html" target="_blank" rel="noopener">
-            <img style="max-width:100%;max-height:100%;" src="/images/site/officiallinkwallet.png"/></a>
+  <h3 class="widget-title">XMR 網路狀態與手續費</h3>
+  <div class="widget xmr-eta-widget" id="xmr-eta-widget" data-api="https://eta.xmr-tw.org/api/v1/status">
+    <div class="xmr-eta-live" data-role="live" hidden>
+      <div class="xmr-eta-top">
+        <span class="xmr-eta-pill is-smooth" data-role="pill">
+          <span class="xmr-eta-dot"></span>
+          <span data-role="status-text">鏈上通暢</span>
+        </span>
+        <span class="xmr-eta-height" data-role="height"></span>
+      </div>
+
+      <div class="xmr-eta-hero">
+        <div class="xmr-eta-hero-label">
+          <span>建議手續費</span>
+          <strong data-role="rec-tier">標準</strong>
+        </div>
+        <div class="xmr-eta-hero-val" data-role="eta-main">--</div>
+        <div class="xmr-eta-hero-sub" data-role="eta-sub"></div>
+      </div>
+
+      <div class="xmr-eta-grid">
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">區塊負載</span>
+          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+        </div>
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">待確認交易</span>
+          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
+        </div>
+      </div>
     </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">行動版錢包</h3>
-    <div class="widget">
-        <ul>
-            <dt>Monerujo Wallet</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.m2049r.xmrwallet" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://github.com/m2049r/xmrwallet/releases" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://f-droid.monerujo.io/" target="_blank" rel="noopener">Android 系統 - F-Droid</a></dd>
-            <dt>Cake Wallet</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.cakewallet.cake_wallet" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://github.com/cake-tech/cake_wallet/releases" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/cake-wallet-for-xmr-monero/id1334702542" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-            <dt>MyMonero</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.mymonero.official_android_application" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/mymonero-send-money-privately/id1372508199" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-            <dd><a href="https://mymonero.com/" target="_blank" rel="noopener">網頁版</a></dd>
-            <dt>Edge</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=co.edgesecure.app" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://apk.edge.app/?af=getmonero-org" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/edge-bitcoin-wallet/id1344400091" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-        </ul>
+
+    <div class="xmr-eta-fallback" data-role="fallback">
+      <p>即時查看 Monero 交易網路負載、建議手續費等級與預估確認時間。</p>
     </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">試用好專案支持本站</h3>
-    <div class="widget">
-        <a href="https://brave.com/xmr204" target="_blank" rel="noopener">
-            <img style="max-width:100%;max-height:100%;" src="/images/site/brave.png"/></a>
-            <p>經由本連結下載試用Brave瀏覽器一個月，就可以讓本站獲得些許獎勵，而你可以獲得更快更安全的上網體驗，這是雙贏！</p>
-    </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">加入臉書社團掌握最新資訊</h3>
-    <div class="widget">
-    	<div id="fb-root"></div>
-        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v3.2&appId=348572471919049"></script>
-        <div class="fb-page" data-href="https://www.facebook.com/MoneroTaiwan/" data-width="250" data-small-header="true" data-adapt-container-width="true" data-hide-cover="true" data-show-facepile="true"><blockquote cite="https://www.facebook.com/MoneroTaiwan/" class="fb-xfbml-parse-ignore"><a target="_blank" rel="noopener" href="https://www.facebook.com/MoneroTaiwan/">Monero-台灣社群</a></blockquote></div>
-        <div class="fb-group" data-href="https://www.facebook.com/groups/MoneroTaiwan/" data-width="250" data-show-social-context="false" data-show-metadata="false"></div>
-    </div>
+
+    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與動態 →</a>
+  </div>
 </div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-eta-widget");
+  if (!root || typeof window.fetch !== "function") return;
+  var apiUrl = root.getAttribute("data-api");
+  if (!apiUrl) return;
+
+  function q(role) {
+    return root.querySelector('[data-role="' + role + '"]');
+  }
+
+  var liveBox = q("live");
+  var fallbackBox = q("fallback");
+  var pillEl = q("pill");
+  var statusEl = q("status-text");
+  var heightEl = q("height");
+  var recTierEl = q("rec-tier");
+  var etaMainEl = q("eta-main");
+  var etaSubEl = q("eta-sub");
+  var loadEl = q("load");
+  var mempoolEl = q("mempool");
+
+  var statusMap = {
+    smooth: { cls: "is-smooth", text: "鏈上通暢" },
+    busy: { cls: "is-busy", text: "鏈上忙碌" },
+    congested: { cls: "is-congested", text: "鏈上擁塞" }
+  };
+  var tierMap = {
+    slow: "低速",
+    normal: "標準",
+    fast: "快速",
+    fastest: "極速"
+  };
+
+  function formatMinutes(min) {
+    if (!isFinite(min) || min < 0) return "--";
+    if (min < 1) return "< 1 分鐘";
+    if (min < 60) {
+      return (min < 10 ? min.toFixed(1).replace(/\.0$/, "") : Math.round(min)) + " 分鐘";
+    }
+    var h = Math.floor(min / 60);
+    var m = Math.round(min % 60);
+    return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
+  }
+
+  function render(payload) {
+    var data = payload && payload.data;
+    if (!data) return;
+
+    var level = statusMap[data.status_level] || statusMap.smooth;
+    pillEl.className = "xmr-eta-pill " + level.cls;
+    statusEl.textContent = level.text;
+
+    if (isFinite(Number(data.height))) {
+      heightEl.textContent = "#" + Number(data.height).toLocaleString("en-US");
+    }
+
+    var rec = data.recommendation || { tier: "normal" };
+    var tiers = (data.fees && data.fees.tiers) || {};
+    var recTier = tiers[rec.tier] || tiers.normal;
+    recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
+
+    if (recTier) {
+      var p50Str = formatMinutes(Number(recTier.p50_min));
+      etaMainEl.textContent = (recTier.capped ? "超過 " : "約 ") + p50Str;
+      var parts = [];
+      if (isFinite(Number(recTier.p90_min))) {
+        parts.push("90% 於 " + formatMinutes(Number(recTier.p90_min)) + "內");
+      }
+      var feeXmr = Number(recTier.typical_fee_xmr);
+      var twdRate = payload.price && Number(payload.price.twd);
+      if (isFinite(feeXmr) && feeXmr > 0) {
+        if (isFinite(twdRate) && twdRate > 0) {
+          var feeTwd = feeXmr * twdRate;
+          parts.push("手續費約 NT$" + (feeTwd < 1 ? feeTwd.toFixed(2) : feeTwd.toFixed(1)));
+        } else {
+          parts.push("約 " + feeXmr.toFixed(5) + " XMR");
+        }
+      }
+      etaSubEl.textContent = parts.join(" · ");
+    }
+
+    if (data.blocks && isFinite(Number(data.blocks.usage_pct))) {
+      loadEl.textContent = Number(data.blocks.usage_pct).toFixed(1) + "%";
+    }
+    if (data.mempool && isFinite(Number(data.mempool.txs))) {
+      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
+    }
+
+    liveBox.hidden = false;
+    fallbackBox.hidden = true;
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) { if (json) render(json); })
+      .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
   
     <div class="widget-wrap">
-    <h3 class="widget-title">即時價格</h3>
-    <div class="widget">
-        <iframe src="https://www.monero.how/widget" style="width:210px; height:130px;" allowTransparency="true" border="0" hideFocus="true" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameBorder="no"></iframe>
+  <h3 class="widget-title">官方錢包與節點下載</h3>
+  <div class="widget">
+    <a href="https://www.getmonero.org/zh-tw/downloads/" target="_blank" rel="noopener">
+      <img style="max-width:100%;max-height:100%;" src="/images/site/officiallinkwallet.png" alt="Monero 官方網站錢包下載連結"/>
+    </a>
+    <p class="widget-note">含桌面版（GUI / CLI）、行動／輕錢包與硬體錢包官方清單。</p>
+  </div>
 </div>
-</div>
+
   
     <div class="widget-wrap">
-    <h3 class="widget-title">XMR常用連結</h3>
-    <div class="widget">
-        <ul>
-        	<dt>區塊瀏覽器</dt>
-            <dd><a href="https://community.xmr.to/explorer/mainnet/" target="_blank" rel="noopener">XMR.to 區塊瀏覽器</a></dd>
-            <dd><a href="https://xmrchain.net/" target="_blank" rel="noopener">XMRchain 區塊瀏覽器</a></dd>
-            <dd><a href="https://monerohash.com/explorer/" target="_blank" rel="noopener">Monerohash 區塊瀏覽器</a></dd>
-            <dt>兌換服務</dt>
-            <dd><a href="https://www.morphtoken.com/" target="_blank" rel="noopener">MorphToken </a> - 多種加密幣快速兌換</dd>
-            <dd><a href="https://localmonero.co/" target="_blank" rel="noopener">LocalMonero </a> - 當地XMR交易媒合</dd>
-            <dt>視覺化資料</dt>
-            <dd><a href="https://monerohash.com/#network" target="_blank" rel="noopener">礦池算力分佈</a></dd>
-            <dd><a href="https://monerohash.com/nodes-distribution.html" target="_blank" rel="noopener">全球節點分佈</a></dd>
-        </ul>
-    </div>
+  <h3 class="widget-title">加入臉書社群掌握最新資訊</h3>
+  <div class="widget">
+    <ul class="sidebar-links">
+      <li><a href="https://www.facebook.com/MoneroTaiwan/" target="_blank" rel="noopener">Monero 台灣社群（粉絲專頁）</a></li>
+      <li><a href="https://www.facebook.com/groups/MoneroTaiwan/" target="_blank" rel="noopener">Monero Taiwan（臉書討論社團）</a></li>
+    </ul>
+  </div>
+</div>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">XMR 常用連結</h3>
+  <div class="widget">
+    <dl class="sidebar-dl">
+      <dt>區塊瀏覽器</dt>
+      <dd><a href="https://xmrchain.net/" target="_blank" rel="noopener">XMRchain 區塊瀏覽器</a></dd>
+      <dd><a href="https://monerohash.com/explorer/" target="_blank" rel="noopener">MoneroHash 區塊瀏覽器</a></dd>
+      <dt>網路與官方資源</dt>
+      <dd><a href="https://www.getmonero.org/zh-tw/" target="_blank" rel="noopener">Monero 官方網站</a></dd>
+      <dd><a href="https://monerohash.com/nodes-distribution.html" target="_blank" rel="noopener">全球節點分佈</a></dd>
+    </dl>
+  </div>
+</div>
+
   
     
   <div class="widget-wrap">

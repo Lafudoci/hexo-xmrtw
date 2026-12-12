@@ -119,12 +119,12 @@
 <span id="more"></span>
 <p>以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/article/monero_devmeeting_2018-09-09">https://monerobase.com/article/monero_devmeeting_2018-09-09</a> </p>
 <p>完整會議紀錄：</p>
-<p>rehrar&gt; Hello everyone. Dev meeting time.<br>rehrar&gt; 1. Greetings<br>rehrar&gt; anybody out there today?<br>vtnerd&gt; yes<br>rbrunner&gt; Hello!<br>oneiric_&gt; hi<br>jtgrassie&gt; hey<br>rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>rehrar&gt; What’s been happening?<br>rehrar&gt; lel<br>rbrunner&gt; The blockchain grew :)<br>rehrar&gt; Xeagu increases the blockchain size with his mass every week now<br>rehrar&gt; slow week then? :)<br>jtgrassie&gt; Kovri alpha yet?<br>rehrar&gt; Kovri has had an alpha release since just before Defcon<br>rbrunner&gt; Well, what did not happen is 0.12.4.0, and FluffyPony confirmed yesterday that it definitely won’t happen anymore<br>rbrunner&gt; Next ist 0.13.0.0<br>jtgrassie&gt; Makes sense<br>rehrar&gt; ok, so all of that stuff is just being rolled into 0.13.0.0?<br>rbrunner&gt; Looks like it<br>rehrar&gt; Was there anything critical there?<br>rehrar&gt; and did he happen to give any indication on the status of 0.13 when he spoke?<br>rbrunner&gt; No, just a short confirmation what we already suspected over in moneru-gui<br>rbrunner&gt; We have a hardfork date of October 18<br>rehrar&gt; so I hear<br>jtgrassie&gt; Latest PoW change still seems under discussion<br>rbrunner&gt; Well, a review would be nice, but hard to get by the necessary people with the knowledge …<br>jtgrassie&gt; I’d certainly welcome a vtnerd going over it<br>endogenic&gt; not necessarily<br>endogenic&gt; there are toonnnnss of c++ and hw devs in the world<br>endogenic&gt; we need better outreach to devs specifically<br>endogenic&gt; things like dev meetups for c++ people<br>endogenic&gt; i’ll start going and making announcements<br>jtgrassie&gt; agreed<br>endogenic&gt; “good opportunity to have your work recognized and make a big impact”<br>rehrar&gt; “Change the world: Monero”<br>jtgrassie&gt; we don’t really know if a change is even needed for next HF<br>pigeons&gt; let people building asics spend/waste a little more money first<br>endogenic&gt; or “dont change the world: it was better when money was backed by something” lol<br>jtgrassie&gt; I was refering to change of PoW, not the world - which yes needs changin!<br>rehrar&gt; Alright, well, anything else happen this past week?<br>rehrar&gt; Maybe not to be discussed in too much detail, but anonimal started the effort of moving off of Github<br>rehrar&gt; kovri is now on gitlab<br>vtnerd&gt; jtgrassie : yes I plan to scrub over it again, and have again somewhat now<br>rehrar&gt; I know there was discussion of doing that with Monero in general<br>rbrunner&gt; Which did not get very far, didn’t it?<br>vtnerd&gt; the sqrt stuff is the one iffy part where my eyes gloss over a bit<br>pigeons&gt; moneromooo is setting up a gitlab instance<br>+moneromooo&gt; Well, I was going to, but I didn’t know anonimal did too. I thought he moved it to gitlab.com.<br>+moneromooo&gt; Unless that’s what he actually did.<br>rehrar&gt; I think he is on gitlab.com, yes<br>pigeons&gt; Yes I think that’s what he did (move to gitlab.com)<br>+moneromooo&gt; OK, then I’ll do it.<br>jtgrassie&gt; vtnerd: cool. What I liked about your last April changes is they were clear and simple. This PR is big.<br>rehrar&gt; Monero doesn’t necessarily have to be in the same place as kovri though?<br>+moneromooo&gt; No. If he wants to move kovri there, he can. If not, not.<br>+moneromooo&gt; It’d probably be less confusing to have it all in the same place though.<br>jtgrassie&gt; I’d agree<br>rehrar&gt; Alright. Whatever you guys decide.<br>@ArticMine&gt; The question in my mind is how many developers and contributers to Monero support Microsoft<br>pigeons&gt; what do you mean by “support”?<br>oneiric_&gt; hopefully few<br>jtgrassie&gt; I’d guess very few<br>rbrunner&gt; With “support” you mean “would vote to stick with Microsoft”?<br>@ArticMine&gt; I mean would want to continue using a Microsoft platform<br>@ArticMine&gt; Yes<br>rehrar&gt; I don’t say this often<br>rehrar&gt; but Microsoft is not bae<br>@ArticMine&gt; So I suspect anonimal’s move is just the tip of the iceberg.<br>oneiric_&gt; I like that anonimal ripped off the bandage, and moved to gitlab<br>oneiric_&gt; gets the ball rolling<br>pigeons&gt; there does seem to be general rough anecodatal “consensus” among the more active contributors I see that they would prefer to move away<br>oneiric_&gt; even if not final solution<br>rbrunner&gt; Thankfully, technically, it does not matter much<br>rbrunner&gt; Just linking to earlier things will be hard of course …<br>pigeons&gt; there are decent import tools in gitlab recently improved<br>@ArticMine&gt; pigeons that is my read also<br>jtgrassie&gt; I like the idea of GitLab as the primary repository and GitHub a mirror<br>endogenic&gt; i thought it was already decided to do that<br>jtgrassie&gt; That means anything that cannot be imported still has the legacy links<br>jtgrassie&gt; endogenic: yes that was also my understanding<br>rbrunner&gt; May I say that we “decide” in confusing ways sometimes …<br>rehrar&gt; decide here means that everyone agrees it’s a good idea, and nobody gets it done<br>rehrar&gt; Monero has cool word definitions like that<br>@fluffypony&gt; I think the main thing is self-hosted GitLab vs gitlab.com<br>+moneromooo&gt; \o/<br>@fluffypony&gt; and we’re largely leaning towards self-hosted<br>@ArticMine&gt; Yes<br>rbrunner&gt; Makes sense, IMHO, if move then move right<br>rbrunner&gt; Right being self-hosted<br>jtgrassie&gt; but then someone has to maintain it and get called an ameteur when it goes down ;)<br>rehrar&gt; I’m guessing we don’t have an ETA on this though?<br>+moneromooo&gt; None.<br>rehrar&gt; purrrrfect<br>+moneromooo&gt; Since pony’s around, I want to talk about when to fork testnet whenever convenient.<br>oneiric_&gt; is there a way to fund the server with FFS and have a group of trusted people with admin creds?<br>rehrar&gt; take it away<br>oneiric_&gt; my bad<br>rbrunner&gt; take away what?<br>@fluffypony&gt; moneromooo: is there anything preventing us from doing it tomororw?<br>rehrar&gt; Oh, I thought moneromooo was going to ask some questions from pony<br>@fluffypony&gt; *tomorrow<br>rehrar&gt; that’s what I meant take it away (to moneromooo)<br>@fluffypony&gt; rehrar: he already did<br>rehrar&gt; oh<br>+moneromooo&gt; fluffypony: (1) merging the bulletproofs, and (2) maybe merging CNv2.<br>@fluffypony&gt; we’re getting dangerously close to when we should release 0.13<br>+moneromooo&gt; (2) being the annoying part here, since we can wait forever with no guarantee we’ll get a review :/<br>jtgrassie&gt; 2 seems premature<br>rbrunner&gt; Why only “maybe” for CNv2? Test the damn thing :)<br>@fluffypony&gt; jtgrassie: we’ve got a fork coming up in 5 weeks, I don’t think it’s premature<br>+moneromooo&gt; Because if it changes, we’ll need to reorg testnet again. maybe not too much of a bother I guess.<br>oneiric_&gt; looking forward to OhGodAGirl’s review<br>+moneromooo&gt; So I’d be fine merging 1 and 2 for now, and reorg on monday or tuesday if that’s alright ?<br>@fluffypony&gt; let’s do Monday, we can always re-reorg if we need to<br>jtgrassie&gt; fluffypony: fair enough, but we don’t even know if it’s needed really.<br>+moneromooo&gt; And btw for those who don’t know, it’d be *very* nice to have everyone running the release by the 11th, due to <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/issues/4287">https://github.com/monero-project/monero/issues/4287</a><br>+moneromooo&gt; OK, monday then. I’ll fixup the testnet reorg kludges.<br>@fluffypony&gt; ok cool<br>jtgrassie&gt; and by needed I just mean the CNv2 change<br>iDunk&gt; Just a reminder that the testnet will be rolled back to a height where nethash is <del>10 kH/s.<br>jtgrassie&gt; this CNv2 PR needs much more review given the amount of changes<br>+moneromooo&gt; Oh, yes, forgot this one ^<em>^<br>rbrunner&gt; jtgrassie: It’s only testnet :)<br>rbrunner&gt; And if it gets used maybe bugs will surface earlier<br>rehrar&gt; moneromooo when you say it’d be nice to have everyone running the release, do you mean devy people or everyone everyone?<br>jtgrassie&gt; true, I’m just paranoid with large changes!<br>+moneromooo&gt; Everyone.<br>+moneromooo&gt; (if they care about DNSSEC)<br>rehrar&gt; alright, I’ll see about coordinating something with the Community and Outreach workgroups<br>rehrar&gt; I think it’d be beneficial to do it anyways so we get as few “support” questions as possible<br>rehrar&gt; Alright, anything else?<br>pigeons&gt; luigi1111: fluffypony maybe look into merging <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/4342">https://github.com/monero-project/monero/pull/4342</a> which fixes windows build<br>rbrunner&gt; yeah, windows build working would be nice of course<br>iDunk&gt; And 4352 fixes linux builds.<br>rbrunner&gt; Anything that does not need fixing? :)<br>+moneromooo&gt; Bulletproofs hopefully.<br>rbrunner&gt; Is this the time and forum to make a final decision about the name of the release?<br>rehrar&gt; Alright, well, pending other topics of discussion, I think we can decide on next meeting date and adjourn.<br>endogenic&gt; do we want to review the bulletproofs changes since the audit?<br>endogenic&gt; i know ops are confirmed as constant time etc<br>+moneromooo&gt; Well actually they might not be constant time, interestingly.<br>oneiric</em>&gt; when will quarkslab report be released?<br>+moneromooo&gt; Oh, kinda forgot about that one.<br>+moneromooo&gt; After 0.13 I guess, they found a DoS which was supposed to go into 0.12.4.0.<br>oneiric_&gt; Ok, thanks moneromooo. When is 0.13 planned?<br>+moneromooo&gt; See above.<br>rbrunner&gt; About that release name…? Beryllium Bullet, Beryllium Bullet Cluster, or something else? Or not the time and place to decide this?<br>endogenic&gt; so…. bulletproofs…<br>oneiric_&gt; saw it being discussed, but no date. unless it was the “monday or tuesday”?<br>rehrar&gt; rbrunner: it was being discussed in the Monero forums, let me grab the link<br>+moneromooo&gt; That’s the testnet reorg.<br>rehrar&gt; <a target="_blank" rel="noopener" href="https://forum.getmonero.org/6/ideas/90722/release-name-for-oct-0-13-0-hard-fork">https://forum.getmonero.org/6/ideas/90722/release-name-for-oct-0-13-0-hard-fork</a><br>rbrunner&gt; rehrar: Yes, thanks, saw it there as well, but that’s again a question about deciding … right?<br>oneiric_&gt; so past oct 18 for a report on bulletproofs?<br>rbrunner&gt; Would be nice to have the name, to prepare docs, ReadMes, the installer, etc.<br>endogenic&gt; maybe we can discuss release name after we confirm if bulletproofs needs to be reviewed again<br>endogenic&gt; if not let’s just put it live on mainnet now. yolo<br>rehrar&gt; endogenic: because you want Berylium Bulletproofs?<br>rbrunner&gt; The review would be for the changes made since the reviews, right?<br>endogenic&gt; nah it’s for the name<br>endogenic&gt; just kidding, yes<br>oneiric_&gt; moneromooo: if quarkslab found a DoS in bulletproofs, why does that hold the release of paper until after they’re implemented?<br>+moneromooo&gt; It was not in BPs.<br>rehrar&gt; ah, so we waiting for get the next release out.<br>oneiric_&gt; understood. Is there anyway to remove that section, and release an amended version of the paper?<br>rehrar&gt; So if we’re not goign to decide the name now, and you want to be a part of the discussion, it’d probably be best to post on that forum. I think there was a reddit thread too. Otherwise keep an eagle eye on the IRC channels for when it will be discussed<br>+moneromooo&gt; stoffu: I’ve added 5 days’ worth of blocks to the testnet bodge in the BP PR if you want to OK again ^<em>^<br>endogenic&gt; rbrunner: my reply was to you fwiw<br>rbrunner&gt; Yes :)<br>+moneromooo&gt; oneiric</em>: maybe, notmy call though.<br>oneiric_&gt; no worries, thanks moneromooo<br>endogenic&gt; can we ask them?<br>endogenic&gt; i guess sarang is the point of contact<br>endogenic&gt; afk<br>oneiric_&gt; ok, I can ask during tomorrow’s MRL meeting<br>rehrar&gt; ye<br>rehrar&gt; alright guys, I guess that’s it.<br>rehrar&gt; September 23rd sound ok? Or as we approach release, should we have it every week?<br>endogenic&gt; not it<br>endogenic&gt; i will ask again about bp change review at mrl mtg tmw as well but same thing will happen<br>endogenic&gt; now afk<br>oneiric_&gt; thanks endogenic<br>rehrar&gt; I will tentatively set a meeting up for next week, and it can be canceled then. So the 16th. Unless there are any objections.<br>* Tom_Cruise (</del><a href="mailto:&#x54;&#111;&#x6d;&#x40;&#99;&#112;&#101;&#45;&#50;&#x34;&#45;&#x32;&#x34;&#x2d;&#49;&#x33;&#x33;&#x2d;&#50;&#x33;&#x38;&#46;&#x73;&#x6f;&#99;&#97;&#x6c;&#46;&#x72;&#101;&#115;&#46;&#114;&#114;&#46;&#99;&#111;&#109;">&#x54;&#111;&#x6d;&#x40;&#99;&#112;&#101;&#45;&#50;&#x34;&#45;&#x32;&#x34;&#x2d;&#49;&#x33;&#x33;&#x2d;&#50;&#x33;&#x38;&#46;&#x73;&#x6f;&#99;&#97;&#x6c;&#46;&#x72;&#101;&#115;&#46;&#114;&#114;&#46;&#99;&#111;&#109;</a>) Quit (Ping timeout: 252 seconds)<br>rehrar&gt; It can be super quick, just touching base on release stuff<br>rbrunner&gt; With a meta entry so people don’t forget …<br>rehrar&gt; indeed so!<br>rbrunner&gt; Nice :)<br>rehrar&gt; alright, that’s it then. Thanks for coming everyone</p>
+<p>rehrar&gt; Hello everyone. Dev meeting time.<br>rehrar&gt; 1. Greetings<br>rehrar&gt; anybody out there today?<br>vtnerd&gt; yes<br>rbrunner&gt; Hello!<br>oneiric_&gt; hi<br>jtgrassie&gt; hey<br>rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>rehrar&gt; What’s been happening?<br>rehrar&gt; lel<br>rbrunner&gt; The blockchain grew :)<br>rehrar&gt; Xeagu increases the blockchain size with his mass every week now<br>rehrar&gt; slow week then? :)<br>jtgrassie&gt; Kovri alpha yet?<br>rehrar&gt; Kovri has had an alpha release since just before Defcon<br>rbrunner&gt; Well, what did not happen is 0.12.4.0, and FluffyPony confirmed yesterday that it definitely won’t happen anymore<br>rbrunner&gt; Next ist 0.13.0.0<br>jtgrassie&gt; Makes sense<br>rehrar&gt; ok, so all of that stuff is just being rolled into 0.13.0.0?<br>rbrunner&gt; Looks like it<br>rehrar&gt; Was there anything critical there?<br>rehrar&gt; and did he happen to give any indication on the status of 0.13 when he spoke?<br>rbrunner&gt; No, just a short confirmation what we already suspected over in moneru-gui<br>rbrunner&gt; We have a hardfork date of October 18<br>rehrar&gt; so I hear<br>jtgrassie&gt; Latest PoW change still seems under discussion<br>rbrunner&gt; Well, a review would be nice, but hard to get by the necessary people with the knowledge …<br>jtgrassie&gt; I’d certainly welcome a vtnerd going over it<br>endogenic&gt; not necessarily<br>endogenic&gt; there are toonnnnss of c++ and hw devs in the world<br>endogenic&gt; we need better outreach to devs specifically<br>endogenic&gt; things like dev meetups for c++ people<br>endogenic&gt; i’ll start going and making announcements<br>jtgrassie&gt; agreed<br>endogenic&gt; “good opportunity to have your work recognized and make a big impact”<br>rehrar&gt; “Change the world: Monero”<br>jtgrassie&gt; we don’t really know if a change is even needed for next HF<br>pigeons&gt; let people building asics spend/waste a little more money first<br>endogenic&gt; or “dont change the world: it was better when money was backed by something” lol<br>jtgrassie&gt; I was refering to change of PoW, not the world - which yes needs changin!<br>rehrar&gt; Alright, well, anything else happen this past week?<br>rehrar&gt; Maybe not to be discussed in too much detail, but anonimal started the effort of moving off of Github<br>rehrar&gt; kovri is now on gitlab<br>vtnerd&gt; jtgrassie : yes I plan to scrub over it again, and have again somewhat now<br>rehrar&gt; I know there was discussion of doing that with Monero in general<br>rbrunner&gt; Which did not get very far, didn’t it?<br>vtnerd&gt; the sqrt stuff is the one iffy part where my eyes gloss over a bit<br>pigeons&gt; moneromooo is setting up a gitlab instance<br>+moneromooo&gt; Well, I was going to, but I didn’t know anonimal did too. I thought he moved it to gitlab.com.<br>+moneromooo&gt; Unless that’s what he actually did.<br>rehrar&gt; I think he is on gitlab.com, yes<br>pigeons&gt; Yes I think that’s what he did (move to gitlab.com)<br>+moneromooo&gt; OK, then I’ll do it.<br>jtgrassie&gt; vtnerd: cool. What I liked about your last April changes is they were clear and simple. This PR is big.<br>rehrar&gt; Monero doesn’t necessarily have to be in the same place as kovri though?<br>+moneromooo&gt; No. If he wants to move kovri there, he can. If not, not.<br>+moneromooo&gt; It’d probably be less confusing to have it all in the same place though.<br>jtgrassie&gt; I’d agree<br>rehrar&gt; Alright. Whatever you guys decide.<br>@ArticMine&gt; The question in my mind is how many developers and contributers to Monero support Microsoft<br>pigeons&gt; what do you mean by “support”?<br>oneiric_&gt; hopefully few<br>jtgrassie&gt; I’d guess very few<br>rbrunner&gt; With “support” you mean “would vote to stick with Microsoft”?<br>@ArticMine&gt; I mean would want to continue using a Microsoft platform<br>@ArticMine&gt; Yes<br>rehrar&gt; I don’t say this often<br>rehrar&gt; but Microsoft is not bae<br>@ArticMine&gt; So I suspect anonimal’s move is just the tip of the iceberg.<br>oneiric_&gt; I like that anonimal ripped off the bandage, and moved to gitlab<br>oneiric_&gt; gets the ball rolling<br>pigeons&gt; there does seem to be general rough anecodatal “consensus” among the more active contributors I see that they would prefer to move away<br>oneiric_&gt; even if not final solution<br>rbrunner&gt; Thankfully, technically, it does not matter much<br>rbrunner&gt; Just linking to earlier things will be hard of course …<br>pigeons&gt; there are decent import tools in gitlab recently improved<br>@ArticMine&gt; pigeons that is my read also<br>jtgrassie&gt; I like the idea of GitLab as the primary repository and GitHub a mirror<br>endogenic&gt; i thought it was already decided to do that<br>jtgrassie&gt; That means anything that cannot be imported still has the legacy links<br>jtgrassie&gt; endogenic: yes that was also my understanding<br>rbrunner&gt; May I say that we “decide” in confusing ways sometimes …<br>rehrar&gt; decide here means that everyone agrees it’s a good idea, and nobody gets it done<br>rehrar&gt; Monero has cool word definitions like that<br>@fluffypony&gt; I think the main thing is self-hosted GitLab vs gitlab.com<br>+moneromooo&gt; \o/<br>@fluffypony&gt; and we’re largely leaning towards self-hosted<br>@ArticMine&gt; Yes<br>rbrunner&gt; Makes sense, IMHO, if move then move right<br>rbrunner&gt; Right being self-hosted<br>jtgrassie&gt; but then someone has to maintain it and get called an ameteur when it goes down ;)<br>rehrar&gt; I’m guessing we don’t have an ETA on this though?<br>+moneromooo&gt; None.<br>rehrar&gt; purrrrfect<br>+moneromooo&gt; Since pony’s around, I want to talk about when to fork testnet whenever convenient.<br>oneiric_&gt; is there a way to fund the server with FFS and have a group of trusted people with admin creds?<br>rehrar&gt; take it away<br>oneiric_&gt; my bad<br>rbrunner&gt; take away what?<br>@fluffypony&gt; moneromooo: is there anything preventing us from doing it tomororw?<br>rehrar&gt; Oh, I thought moneromooo was going to ask some questions from pony<br>@fluffypony&gt; *tomorrow<br>rehrar&gt; that’s what I meant take it away (to moneromooo)<br>@fluffypony&gt; rehrar: he already did<br>rehrar&gt; oh<br>+moneromooo&gt; fluffypony: (1) merging the bulletproofs, and (2) maybe merging CNv2.<br>@fluffypony&gt; we’re getting dangerously close to when we should release 0.13<br>+moneromooo&gt; (2) being the annoying part here, since we can wait forever with no guarantee we’ll get a review :/<br>jtgrassie&gt; 2 seems premature<br>rbrunner&gt; Why only “maybe” for CNv2? Test the damn thing :)<br>@fluffypony&gt; jtgrassie: we’ve got a fork coming up in 5 weeks, I don’t think it’s premature<br>+moneromooo&gt; Because if it changes, we’ll need to reorg testnet again. maybe not too much of a bother I guess.<br>oneiric_&gt; looking forward to OhGodAGirl’s review<br>+moneromooo&gt; So I’d be fine merging 1 and 2 for now, and reorg on monday or tuesday if that’s alright ?<br>@fluffypony&gt; let’s do Monday, we can always re-reorg if we need to<br>jtgrassie&gt; fluffypony: fair enough, but we don’t even know if it’s needed really.<br>+moneromooo&gt; And btw for those who don’t know, it’d be *very* nice to have everyone running the release by the 11th, due to <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/issues/4287">https://github.com/monero-project/monero/issues/4287</a><br>+moneromooo&gt; OK, monday then. I’ll fixup the testnet reorg kludges.<br>@fluffypony&gt; ok cool<br>jtgrassie&gt; and by needed I just mean the CNv2 change<br>iDunk&gt; Just a reminder that the testnet will be rolled back to a height where nethash is <del>10 kH/s.<br>jtgrassie&gt; this CNv2 PR needs much more review given the amount of changes<br>+moneromooo&gt; Oh, yes, forgot this one ^<em>^<br>rbrunner&gt; jtgrassie: It’s only testnet :)<br>rbrunner&gt; And if it gets used maybe bugs will surface earlier<br>rehrar&gt; moneromooo when you say it’d be nice to have everyone running the release, do you mean devy people or everyone everyone?<br>jtgrassie&gt; true, I’m just paranoid with large changes!<br>+moneromooo&gt; Everyone.<br>+moneromooo&gt; (if they care about DNSSEC)<br>rehrar&gt; alright, I’ll see about coordinating something with the Community and Outreach workgroups<br>rehrar&gt; I think it’d be beneficial to do it anyways so we get as few “support” questions as possible<br>rehrar&gt; Alright, anything else?<br>pigeons&gt; luigi1111: fluffypony maybe look into merging <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/4342">https://github.com/monero-project/monero/pull/4342</a> which fixes windows build<br>rbrunner&gt; yeah, windows build working would be nice of course<br>iDunk&gt; And 4352 fixes linux builds.<br>rbrunner&gt; Anything that does not need fixing? :)<br>+moneromooo&gt; Bulletproofs hopefully.<br>rbrunner&gt; Is this the time and forum to make a final decision about the name of the release?<br>rehrar&gt; Alright, well, pending other topics of discussion, I think we can decide on next meeting date and adjourn.<br>endogenic&gt; do we want to review the bulletproofs changes since the audit?<br>endogenic&gt; i know ops are confirmed as constant time etc<br>+moneromooo&gt; Well actually they might not be constant time, interestingly.<br>oneiric</em>&gt; when will quarkslab report be released?<br>+moneromooo&gt; Oh, kinda forgot about that one.<br>+moneromooo&gt; After 0.13 I guess, they found a DoS which was supposed to go into 0.12.4.0.<br>oneiric_&gt; Ok, thanks moneromooo. When is 0.13 planned?<br>+moneromooo&gt; See above.<br>rbrunner&gt; About that release name…? Beryllium Bullet, Beryllium Bullet Cluster, or something else? Or not the time and place to decide this?<br>endogenic&gt; so…. bulletproofs…<br>oneiric_&gt; saw it being discussed, but no date. unless it was the “monday or tuesday”?<br>rehrar&gt; rbrunner: it was being discussed in the Monero forums, let me grab the link<br>+moneromooo&gt; That’s the testnet reorg.<br>rehrar&gt; <a target="_blank" rel="noopener" href="https://forum.getmonero.org/6/ideas/90722/release-name-for-oct-0-13-0-hard-fork">https://forum.getmonero.org/6/ideas/90722/release-name-for-oct-0-13-0-hard-fork</a><br>rbrunner&gt; rehrar: Yes, thanks, saw it there as well, but that’s again a question about deciding … right?<br>oneiric_&gt; so past oct 18 for a report on bulletproofs?<br>rbrunner&gt; Would be nice to have the name, to prepare docs, ReadMes, the installer, etc.<br>endogenic&gt; maybe we can discuss release name after we confirm if bulletproofs needs to be reviewed again<br>endogenic&gt; if not let’s just put it live on mainnet now. yolo<br>rehrar&gt; endogenic: because you want Berylium Bulletproofs?<br>rbrunner&gt; The review would be for the changes made since the reviews, right?<br>endogenic&gt; nah it’s for the name<br>endogenic&gt; just kidding, yes<br>oneiric_&gt; moneromooo: if quarkslab found a DoS in bulletproofs, why does that hold the release of paper until after they’re implemented?<br>+moneromooo&gt; It was not in BPs.<br>rehrar&gt; ah, so we waiting for get the next release out.<br>oneiric_&gt; understood. Is there anyway to remove that section, and release an amended version of the paper?<br>rehrar&gt; So if we’re not goign to decide the name now, and you want to be a part of the discussion, it’d probably be best to post on that forum. I think there was a reddit thread too. Otherwise keep an eagle eye on the IRC channels for when it will be discussed<br>+moneromooo&gt; stoffu: I’ve added 5 days’ worth of blocks to the testnet bodge in the BP PR if you want to OK again ^<em>^<br>endogenic&gt; rbrunner: my reply was to you fwiw<br>rbrunner&gt; Yes :)<br>+moneromooo&gt; oneiric</em>: maybe, notmy call though.<br>oneiric_&gt; no worries, thanks moneromooo<br>endogenic&gt; can we ask them?<br>endogenic&gt; i guess sarang is the point of contact<br>endogenic&gt; afk<br>oneiric_&gt; ok, I can ask during tomorrow’s MRL meeting<br>rehrar&gt; ye<br>rehrar&gt; alright guys, I guess that’s it.<br>rehrar&gt; September 23rd sound ok? Or as we approach release, should we have it every week?<br>endogenic&gt; not it<br>endogenic&gt; i will ask again about bp change review at mrl mtg tmw as well but same thing will happen<br>endogenic&gt; now afk<br>oneiric_&gt; thanks endogenic<br>rehrar&gt; I will tentatively set a meeting up for next week, and it can be canceled then. So the 16th. Unless there are any objections.<br>* Tom_Cruise (</del><a href="mailto:&#x54;&#111;&#109;&#x40;&#99;&#x70;&#x65;&#45;&#x32;&#52;&#x2d;&#50;&#52;&#x2d;&#x31;&#51;&#x33;&#x2d;&#x32;&#51;&#56;&#46;&#x73;&#111;&#99;&#97;&#x6c;&#x2e;&#x72;&#x65;&#x73;&#x2e;&#114;&#114;&#46;&#x63;&#111;&#109;">&#x54;&#111;&#109;&#x40;&#99;&#x70;&#x65;&#45;&#x32;&#52;&#x2d;&#50;&#52;&#x2d;&#x31;&#51;&#x33;&#x2d;&#x32;&#51;&#56;&#46;&#x73;&#111;&#99;&#97;&#x6c;&#x2e;&#x72;&#x65;&#x73;&#x2e;&#114;&#114;&#46;&#x63;&#111;&#109;</a>) Quit (Ping timeout: 252 seconds)<br>rehrar&gt; It can be super quick, just touching base on release stuff<br>rbrunner&gt; With a meta entry so people don’t forget …<br>rehrar&gt; indeed so!<br>rbrunner&gt; Nice :)<br>rehrar&gt; alright, that’s it then. Thanks for coming everyone</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/09/15/devmeeting-20180909/" data-id="cmxjt6msr004925m22o1q07jy" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/09/15/devmeeting-20180909/" data-id="cmxjtwxo4004b27m2apnh2x8n" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/CryptoNight/" rel="tag">CryptoNight</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Gitlab/" rel="tag">Gitlab</a></li></ul>
@@ -168,76 +168,188 @@
 
   
     <div class="widget-wrap">
-    <h3 class="widget-title">桌面版錢包/節點下載</h3>
-    <div class="widget">
-        <a href="https://web.getmonero.org/zh-tw/downloads/index.html" target="_blank" rel="noopener">
-            <img style="max-width:100%;max-height:100%;" src="/images/site/officiallinkwallet.png"/></a>
+  <h3 class="widget-title">XMR 網路狀態與手續費</h3>
+  <div class="widget xmr-eta-widget" id="xmr-eta-widget" data-api="https://eta.xmr-tw.org/api/v1/status">
+    <div class="xmr-eta-live" data-role="live" hidden>
+      <div class="xmr-eta-top">
+        <span class="xmr-eta-pill is-smooth" data-role="pill">
+          <span class="xmr-eta-dot"></span>
+          <span data-role="status-text">鏈上通暢</span>
+        </span>
+        <span class="xmr-eta-height" data-role="height"></span>
+      </div>
+
+      <div class="xmr-eta-hero">
+        <div class="xmr-eta-hero-label">
+          <span>建議手續費</span>
+          <strong data-role="rec-tier">標準</strong>
+        </div>
+        <div class="xmr-eta-hero-val" data-role="eta-main">--</div>
+        <div class="xmr-eta-hero-sub" data-role="eta-sub"></div>
+      </div>
+
+      <div class="xmr-eta-grid">
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">區塊負載</span>
+          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+        </div>
+        <div class="xmr-eta-stat">
+          <span class="xmr-eta-stat-label">待確認交易</span>
+          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
+        </div>
+      </div>
     </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">行動版錢包</h3>
-    <div class="widget">
-        <ul>
-            <dt>Monerujo Wallet</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.m2049r.xmrwallet" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://github.com/m2049r/xmrwallet/releases" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://f-droid.monerujo.io/" target="_blank" rel="noopener">Android 系統 - F-Droid</a></dd>
-            <dt>Cake Wallet</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.cakewallet.cake_wallet" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://github.com/cake-tech/cake_wallet/releases" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/cake-wallet-for-xmr-monero/id1334702542" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-            <dt>MyMonero</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=com.mymonero.official_android_application" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/mymonero-send-money-privately/id1372508199" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-            <dd><a href="https://mymonero.com/" target="_blank" rel="noopener">網頁版</a></dd>
-            <dt>Edge</dt>
-            <dd><a href="https://play.google.com/store/apps/details?id=co.edgesecure.app" target="_blank" rel="noopener">Android 系統 - Google Play</a></dd>
-            <dd><a href="https://apk.edge.app/?af=getmonero-org" target="_blank" rel="noopener">Android 系統 - APK 下載</a></dd>
-            <dd><a href="https://apps.apple.com/tw/app/edge-bitcoin-wallet/id1344400091" target="_blank" rel="noopener">iOS 系統 - App Store</a></dd>
-        </ul>
+
+    <div class="xmr-eta-fallback" data-role="fallback">
+      <p>即時查看 Monero 交易網路負載、建議手續費等級與預估確認時間。</p>
     </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">試用好專案支持本站</h3>
-    <div class="widget">
-        <a href="https://brave.com/xmr204" target="_blank" rel="noopener">
-            <img style="max-width:100%;max-height:100%;" src="/images/site/brave.png"/></a>
-            <p>經由本連結下載試用Brave瀏覽器一個月，就可以讓本站獲得些許獎勵，而你可以獲得更快更安全的上網體驗，這是雙贏！</p>
-    </div>
-  
-    <div class="widget-wrap">
-    <h3 class="widget-title">加入臉書社團掌握最新資訊</h3>
-    <div class="widget">
-    	<div id="fb-root"></div>
-        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v3.2&appId=348572471919049"></script>
-        <div class="fb-page" data-href="https://www.facebook.com/MoneroTaiwan/" data-width="250" data-small-header="true" data-adapt-container-width="true" data-hide-cover="true" data-show-facepile="true"><blockquote cite="https://www.facebook.com/MoneroTaiwan/" class="fb-xfbml-parse-ignore"><a target="_blank" rel="noopener" href="https://www.facebook.com/MoneroTaiwan/">Monero-台灣社群</a></blockquote></div>
-        <div class="fb-group" data-href="https://www.facebook.com/groups/MoneroTaiwan/" data-width="250" data-show-social-context="false" data-show-metadata="false"></div>
-    </div>
+
+    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與動態 →</a>
+  </div>
 </div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-eta-widget");
+  if (!root || typeof window.fetch !== "function") return;
+  var apiUrl = root.getAttribute("data-api");
+  if (!apiUrl) return;
+
+  function q(role) {
+    return root.querySelector('[data-role="' + role + '"]');
+  }
+
+  var liveBox = q("live");
+  var fallbackBox = q("fallback");
+  var pillEl = q("pill");
+  var statusEl = q("status-text");
+  var heightEl = q("height");
+  var recTierEl = q("rec-tier");
+  var etaMainEl = q("eta-main");
+  var etaSubEl = q("eta-sub");
+  var loadEl = q("load");
+  var mempoolEl = q("mempool");
+
+  var statusMap = {
+    smooth: { cls: "is-smooth", text: "鏈上通暢" },
+    busy: { cls: "is-busy", text: "鏈上忙碌" },
+    congested: { cls: "is-congested", text: "鏈上擁塞" }
+  };
+  var tierMap = {
+    slow: "低速",
+    normal: "標準",
+    fast: "快速",
+    fastest: "極速"
+  };
+
+  function formatMinutes(min) {
+    if (!isFinite(min) || min < 0) return "--";
+    if (min < 1) return "< 1 分鐘";
+    if (min < 60) {
+      return (min < 10 ? min.toFixed(1).replace(/\.0$/, "") : Math.round(min)) + " 分鐘";
+    }
+    var h = Math.floor(min / 60);
+    var m = Math.round(min % 60);
+    return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
+  }
+
+  function render(payload) {
+    var data = payload && payload.data;
+    if (!data) return;
+
+    var level = statusMap[data.status_level] || statusMap.smooth;
+    pillEl.className = "xmr-eta-pill " + level.cls;
+    statusEl.textContent = level.text;
+
+    if (isFinite(Number(data.height))) {
+      heightEl.textContent = "#" + Number(data.height).toLocaleString("en-US");
+    }
+
+    var rec = data.recommendation || { tier: "normal" };
+    var tiers = (data.fees && data.fees.tiers) || {};
+    var recTier = tiers[rec.tier] || tiers.normal;
+    recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
+
+    if (recTier) {
+      var p50Str = formatMinutes(Number(recTier.p50_min));
+      etaMainEl.textContent = (recTier.capped ? "超過 " : "約 ") + p50Str;
+      var parts = [];
+      if (isFinite(Number(recTier.p90_min))) {
+        parts.push("90% 於 " + formatMinutes(Number(recTier.p90_min)) + "內");
+      }
+      var feeXmr = Number(recTier.typical_fee_xmr);
+      var twdRate = payload.price && Number(payload.price.twd);
+      if (isFinite(feeXmr) && feeXmr > 0) {
+        if (isFinite(twdRate) && twdRate > 0) {
+          var feeTwd = feeXmr * twdRate;
+          parts.push("手續費約 NT$" + (feeTwd < 1 ? feeTwd.toFixed(2) : feeTwd.toFixed(1)));
+        } else {
+          parts.push("約 " + feeXmr.toFixed(5) + " XMR");
+        }
+      }
+      etaSubEl.textContent = parts.join(" · ");
+    }
+
+    if (data.blocks && isFinite(Number(data.blocks.usage_pct))) {
+      loadEl.textContent = Number(data.blocks.usage_pct).toFixed(1) + "%";
+    }
+    if (data.mempool && isFinite(Number(data.mempool.txs))) {
+      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
+    }
+
+    liveBox.hidden = false;
+    fallbackBox.hidden = true;
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) { if (json) render(json); })
+      .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
   
     <div class="widget-wrap">
-    <h3 class="widget-title">即時價格</h3>
-    <div class="widget">
-        <iframe src="https://www.monero.how/widget" style="width:210px; height:130px;" allowTransparency="true" border="0" hideFocus="true" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameBorder="no"></iframe>
+  <h3 class="widget-title">官方錢包與節點下載</h3>
+  <div class="widget">
+    <a href="https://www.getmonero.org/zh-tw/downloads/" target="_blank" rel="noopener">
+      <img style="max-width:100%;max-height:100%;" src="/images/site/officiallinkwallet.png" alt="Monero 官方網站錢包下載連結"/>
+    </a>
+    <p class="widget-note">含桌面版（GUI / CLI）、行動／輕錢包與硬體錢包官方清單。</p>
+  </div>
 </div>
-</div>
+
   
     <div class="widget-wrap">
-    <h3 class="widget-title">XMR常用連結</h3>
-    <div class="widget">
-        <ul>
-        	<dt>區塊瀏覽器</dt>
-            <dd><a href="https://community.xmr.to/explorer/mainnet/" target="_blank" rel="noopener">XMR.to 區塊瀏覽器</a></dd>
-            <dd><a href="https://xmrchain.net/" target="_blank" rel="noopener">XMRchain 區塊瀏覽器</a></dd>
-            <dd><a href="https://monerohash.com/explorer/" target="_blank" rel="noopener">Monerohash 區塊瀏覽器</a></dd>
-            <dt>兌換服務</dt>
-            <dd><a href="https://www.morphtoken.com/" target="_blank" rel="noopener">MorphToken </a> - 多種加密幣快速兌換</dd>
-            <dd><a href="https://localmonero.co/" target="_blank" rel="noopener">LocalMonero </a> - 當地XMR交易媒合</dd>
-            <dt>視覺化資料</dt>
-            <dd><a href="https://monerohash.com/#network" target="_blank" rel="noopener">礦池算力分佈</a></dd>
-            <dd><a href="https://monerohash.com/nodes-distribution.html" target="_blank" rel="noopener">全球節點分佈</a></dd>
-        </ul>
-    </div>
+  <h3 class="widget-title">加入臉書社群掌握最新資訊</h3>
+  <div class="widget">
+    <ul class="sidebar-links">
+      <li><a href="https://www.facebook.com/MoneroTaiwan/" target="_blank" rel="noopener">Monero 台灣社群（粉絲專頁）</a></li>
+      <li><a href="https://www.facebook.com/groups/MoneroTaiwan/" target="_blank" rel="noopener">Monero Taiwan（臉書討論社團）</a></li>
+    </ul>
+  </div>
+</div>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">XMR 常用連結</h3>
+  <div class="widget">
+    <dl class="sidebar-dl">
+      <dt>區塊瀏覽器</dt>
+      <dd><a href="https://xmrchain.net/" target="_blank" rel="noopener">XMRchain 區塊瀏覽器</a></dd>
+      <dd><a href="https://monerohash.com/explorer/" target="_blank" rel="noopener">MoneroHash 區塊瀏覽器</a></dd>
+      <dt>網路與官方資源</dt>
+      <dd><a href="https://www.getmonero.org/zh-tw/" target="_blank" rel="noopener">Monero 官方網站</a></dd>
+      <dd><a href="https://monerohash.com/nodes-distribution.html" target="_blank" rel="noopener">全球節點分佈</a></dd>
+    </dl>
+  </div>
+</div>
+
   
     
   <div class="widget-wrap">
