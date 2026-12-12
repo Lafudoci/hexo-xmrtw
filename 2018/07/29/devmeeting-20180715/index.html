@@ -36,7 +36,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-2">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-4">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -126,12 +126,12 @@
 以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/article/devmeeting_2018-07-15">https://monerobase.com/article/devmeeting_2018-07-15</a> </li>
 </ul>
 <p>完整會議紀錄： </p>
-<p>12:59 PM rehrar&gt; Agenda here: <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/259">https://github.com/monero-project/meta/issues/259</a><br>1:00 PM rehrar&gt; Nothing outside the ordinary.<br>1:00 PM rehrar&gt; 1. Greetings<br>1:00 PM rbrunner&gt; Hi<br>1:00 PM ErCiccione&gt; Hello<br>1:00 PM oneiric_&gt; hi<br>1:00 PM pigeons&gt; hi<br>1:01 PM rehrar&gt; I know everyone is either celebrating or mourning France’s victory, but we’ll have to pull ourselves together somehow.<br>1:01 PM rehrar&gt; Hopefully some people can trickle in. :)<br>1:01 PM rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:01 PM ⇐ tactful quit (<del><a href="mailto:&#x74;&#97;&#99;&#116;&#102;&#117;&#x6c;&#64;&#x69;&#112;&#55;&#x30;&#45;&#x31;&#55;&#51;&#45;&#50;&#x32;&#x31;&#x2d;&#x36;&#56;&#46;&#x6c;&#x76;&#46;&#x6c;&#118;&#x2e;&#x63;&#x6f;&#120;&#x2e;&#110;&#101;&#116;">&#x74;&#97;&#99;&#116;&#102;&#117;&#x6c;&#64;&#x69;&#112;&#55;&#x30;&#45;&#x31;&#55;&#51;&#45;&#50;&#x32;&#x31;&#x2d;&#x36;&#56;&#46;&#x6c;&#x76;&#46;&#x6c;&#118;&#x2e;&#x63;&#x6f;&#120;&#x2e;&#110;&#101;&#116;</a>) Ping timeout: 244 seconds<br>1:02 PM rehrar&gt; Anyone have any updates on stuff they been working on?<br>1:02 PM vtnerd&gt; hello<br>1:02 PM rbrunner&gt; I made a “work in progress” PR for my Monero Messaging System (about 3/4 completed) so that people can see what I am up to: <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/4134">https://github.com/monero-project/monero/pull/4134</a><br>1:03 PM rbrunner&gt; Feedback very welcome of course<br>1:03 PM rbrunner&gt; It’s my first larger work in C++ after all …<br>1:04 PM endogenic&gt; oof wallet holds messaging?<br>1:04 PM endogenic&gt; have heard some critiques of the concept itself<br>1:04 PM endogenic&gt; curious to see what happens<br>1:04 PM rbrunner&gt; Me too :)<br>1:04 PM rbrunner&gt; Worst case it will be neglected to death, but me learned tons of things<br>1:04 PM endogenic&gt; one thing i’ve noticed recently is kovri could be used for this sort of thing<br>1:04 PM endogenic&gt; man i bet you did<br>1:05 PM endogenic&gt; i was like 😳 when i saw the PR<br>1:05 PM rbrunner&gt; I can’t read the emoji .. what is it ?<br>1:05 PM rehrar&gt; not all IRC clients show the emoticons. So I am clueless as to endogenic’s expression<br>1:05 PM rehrar&gt; ^ :D<br>1:05 PM endogenic&gt; O_O<br>1:06 PM rbrunner&gt; So, in old boring english: Surprise?<br>1:06 PM endogenic&gt; fwiw rbrunner we have a similar concept<br>1:06 PM endogenic&gt; it will be proposed for the server<br>1:06 PM endogenic&gt; different application though<br>1:07 PM endogenic&gt; how about having a messaging controller for a wallet instance<br>1:07 PM endogenic&gt; then a wallet can decide to implement it or not<br>1:07 PM endogenic&gt; or any other way of extracting this code from wallet<br>1:07 PM → floam412 joined (</del>floam412@unaffiliated/floam412)<br>1:07 PM endogenic&gt; for starters, the actual functional implementations<br>1:07 PM endogenic&gt; how’s kovri going and what can we do for kovri<br>1:07 PM rbrunner&gt; I will happily discuss anything “architecure” with anybody willing<br>1:08 PM endogenic&gt; not sure why people don’t talk about this<br>1:08 PM oneiric_&gt; Kovri is still making progress toward alpha release<br>1:08 PM rbrunner&gt; I thought about using Kovri, by the way, but either I am grossly mistaken what it is, or it is not suitable here<br>1:08 PM vtnerd&gt; endogenic is discussing this right now<br>1:08 PM rehrar&gt; oneiric_, you wanna give a quick update as best you know?<br>1:09 PM endogenic&gt; rbrunner: if your goal was to implement a specific design then you wouldn’t be able to use kovri for that specific design<br>1:09 PM oneiric_&gt; rehrar: sure, a lot of progress is being made improving SSU (encrypted UDP) implementation<br>1:09 PM rbrunner&gt; Did you check the architecture description of the whole thing on the Taiga site? May be a good preparation for discussion<br>1:10 PM endogenic&gt; oneiric_: would you say there’s anything that’s been implemented for kovri so far that is not part of its “minimum viable functional subset”, and is there anything missing from that ‘mvfs’ that must be in there before it can be integrated/consumed by an application?<br>1:11 PM rbrunner&gt; By the way, I am making noises, writing the Taiga site, making reddit posts, making videos, about “my” MMS, but still people manage to be surprised. Funny :)<br>1:11 PM vtnerd&gt; rbrunner : one thing endogenic is pointing out is that the functions need to be outside of simple wallet, so theres some hope of other wallets leveraging the code instead of making a defacto new standard that everyone has to reimplement<br>1:11 PM endogenic&gt; lol vtnerd it’s for our kids to deal with i gues<br>1:11 PM endogenic&gt; collective our<br>1:12 PM oneiric_&gt; endogenic: I’m not sure of what all goes into the mvfs, but the focus has been to get the core necessary functionality working well before anything “extra” is implemented<br>1:12 PM rbrunner&gt; No, the code is “not in simplewallet”. The code is in wallet2, of course. But any wallet using the MMS needs new commands for that<br>1:12 PM rbrunner&gt; That’s why there is new code in simplewallet<br>1:12 PM vtnerd&gt; same thing<br>1:13 PM rbrunner&gt; What do you mean with “same thing”?<br>1:13 PM vtnerd&gt; I’d have to go through this, maybe it was abstracted well enough (just scanning the files), but wallet2 is really hard to use unless you want to handle your keys and do all of the scanning<br>1:14 PM endogenic&gt; wdym unless you handle keys and do all scanning?<br>1:14 PM vtnerd&gt; wallet2 is simplewallet. there is no distinction between them<br>1:14 PM endogenic&gt; seems hard to use unless you want to take on all its contracts<br>1:14 PM endogenic&gt; vtnerd: not exact;y<br>1:14 PM endogenic&gt; wallet2 and simplewallet functional domains are basically overlapping now<br>1:14 PM vtnerd&gt; it must be a trivial distinction ?<br>1:14 PM endogenic&gt; shouldn’t be though<br>1:14 PM endogenic&gt; simplewallet is like the CLI<br>1:14 PM vtnerd&gt; well yeah, but the current state is that there is no distinction<br>1:15 PM endogenic&gt; well, there’s no concrete criteria for distinction laid out yet in precedent i guess<br>1:15 PM vtnerd&gt; ah ok I will give it that then.<br>1:15 PM endogenic&gt; there can be though<br>1:15 PM endogenic&gt; i misspoke<br>1:15 PM endogenic&gt; there are some precedents ofc<br>1:15 PM vtnerd&gt; just as an example rbrunner - imagine trying to multiple non-sub addresses with that<br>1:16 PM rbrunner&gt; What use case would that be?<br>1:16 PM endogenic&gt; wallet2 isn’t about use cases<br>1:17 PM rehrar&gt; Anyone else? :)<br>1:17 PM endogenic&gt; still talking rehrar<br>1:17 PM rehrar&gt; oh, I see. Apologies.<br>1:18 PM rbrunner&gt; With all due respect, as they use to say, I propose that you have a look at the code. You may see how much is in wallet2 for example, and check the message_store class.<br>1:18 PM endogenic&gt; rbrunner: basically people are bound to call it in unexpected conditions<br>1:18 PM endogenic&gt; cool thx<br>1:18 PM rbrunner&gt; And after that we will certainly have interesting discussions about architecture, uses cases, etc.<br>1:19 PM endogenic&gt; yeah this isn’t exactly the venue :P<br>1:19 PM rbrunner&gt; You will also see that the code is quite small. Worst case: lessons learned, throw away, start anew better<br>1:20 PM rbrunner&gt; But you also know what can happen to projects that want to do <em>everything</em>, and <em>perfectly</em>. They never finish and go into production …<br>1:20 PM vtnerd&gt; yes, much of the code appears to be in message store<br>1:20 PM rbrunner&gt; Most of it is not code, it’s “structure”, so to speak.<br>1:20 PM endogenic&gt; the thing is the implicit inclusion of the member var and dep<br>1:20 PM endogenic&gt; anyway we chat later<br>1:20 PM rbrunner&gt; Certainly :)<br>1:21 PM — rehrar timidly raises finger<br>1:21 PM endogenic&gt; rehrar<br>1:21 PM rehrar&gt; :D yay<br>1:21 PM rbrunner&gt; Devs get passionate if they see code :)<br>1:21 PM rehrar&gt; Alright anyone else with stuff that’s been done?<br>1:21 PM endogenic&gt; vtnerd: has an update<br>1:21 PM rehrar&gt; great!<br>1:22 PM endogenic&gt; he’s probably making coffee<br>1:22 PM endogenic&gt; anyway keep eyes peeled for update, pushing it soon<br>1:23 PM endogenic&gt; i have an update too. i’ve gotten monero src transpiling to JS<br>1:23 PM rbrunner&gt; What “Monero source”?<br>1:23 PM endogenic&gt; will push probably after a certain PR on emscripten gets merged<br>1:23 PM endogenic&gt; well including boost, so<br>1:24 PM oneiric_&gt; whoa! is that using asm.js endogenic?<br>1:24 PM endogenic&gt; wasm<br>1:24 PM ⇐ LSDog_ quit (<del>LSDog@unaffiliated/lsdog) Ping timeout: 248 seconds<br>1:25 PM endogenic&gt; so cold wallet generating html can get updated<br>1:25 PM vtnerd&gt; yes the light wallet server will be PRed today. the initial PR will be the placeholder as I work through smaller PRs so this doesn’t get tewinget’ed<br>1:25 PM endogenic&gt; #tewinget’d<br>1:25 PM endogenic&gt; yeah we have to push this in stages<br>1:26 PM rbrunner&gt; I guess that about tewinget is an insider joke<br>1:26 PM vtnerd&gt; one of the biggies that needs to be considered is the yet-another serialization thing (unfornately). the goal is to replace/update the one that tewinget wrote for ZMQ and move from there<br>1:26 PM endogenic&gt; rbrunner: nah talkin about zmq being expansive<br>1:26 PM endogenic&gt; touched lots of things, hard to coordinate, etc<br>1:26 PM rbrunner&gt; Ok :)<br>1:27 PM vtnerd&gt; the message store that Im looking at it could make use of it - that way there is an official format for communication instead of “cryptonote special”<br>1:27 PM endogenic&gt; ^<br>1:27 PM endogenic&gt; vtnerd pls<br>1:27 PM vtnerd&gt; I didn’t touch too much, its just that the update is pretty large because its an entirely new process<br>1:29 PM vtnerd&gt; Im not sure whether Im supposed to say something or give the floor … ?<br>1:29 PM endogenic&gt; nah rehrar<br>1:29 PM rehrar&gt; no it’s ok<br>1:29 PM rehrar&gt; thanks for the update!<br>1:29 PM rehrar&gt; alright, well if nobody else, then let’s go ahead and move on<br>1:29 PM vtnerd&gt; oh I meant “vtnerd pls” .. ?<br>1:29 PM rehrar&gt; oh… :D Did you have more then?<br>1:29 PM endogenic&gt; no i mean pls grace us with that enhancement<br>1:29 PM endogenic&gt; have pity on us plebs<br>1:30 PM endogenic&gt; anyway rehrar :P<br>1:30 PM rehrar&gt; sure.<br>1:30 PM vtnerd&gt; yes it will be in its own PR with docs describing the whys, and the community can decide from there<br>1:30 PM rehrar&gt; I didn’t expect to keep this on here, but 3. Point release items (GUI)<br>1:31 PM rehrar&gt; We have another point release for the CLI. I’m assuming the corresponding GUI one is being worked on or…?<br>1:31 PM endogenic&gt; oh i have one more question about kovri for later<br>1:31 PM endogenic&gt; rehrar when it’s a good time<br>1:31 PM rehrar&gt; dsc_ Jaquee medusa_<br>1:31 PM rehrar&gt; sure, endogenic<br>1:32 PM rehrar&gt; if nobody is here to rep the GUI or core team, then we probably can’t talk a whole lot about this point<br>1:32 PM ErCiccione&gt; rehrar: GUI 0.12.3 has been tagged already  <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero-gui/releases/tag/v0.12.3.0">https://github.com/monero-project/monero-gui/releases/tag/v0.12.3.0</a><br>1:32 PM ErCiccione&gt; it only needs to be built by the pony<br>1:32 PM rehrar&gt; Ok ErCiccione. And this is the one with native Ledger support?<br>1:32 PM ErCiccione&gt; yep<br>1:33 PM rehrar&gt; cool deal<br>1:33 PM → tevador joined (c371196e@gateway/web/freenode/ip.195.113.25.110)<br>1:33 PM rehrar&gt; alright, so if nothing else we can go to 4. Code + ticket discussion / Q &amp; A<br>1:33 PM dEBRUYNE&gt; I can provide a brief update on the GUI if you want<br>1:33 PM rehrar&gt; oh, please do<br>1:33 PM ⇐ nssy quit (</del><a href="mailto:&#x6e;&#115;&#x73;&#x79;&#64;&#49;&#x39;&#x37;&#46;&#50;&#x33;&#55;&#x2e;&#49;&#x31;&#x30;&#x2e;&#x32;&#x31;&#x37;">&#x6e;&#115;&#x73;&#x79;&#64;&#49;&#x39;&#x37;&#46;&#50;&#x33;&#55;&#x2e;&#49;&#x31;&#x30;&#x2e;&#x32;&#x31;&#x37;</a>) Remote host closed the connection<br>1:33 PM dEBRUYNE&gt; So 0.12.3.0 has been tagged and pony is in the process of building it<br>1:34 PM dEBRUYNE&gt; It’s a minor release that predominantly includes some bug fixes + direct Ledger support<br>1:34 PM dEBRUYNE&gt; Thereafter, the GUI crew will work on revamping the settings page, introducing a white theme, revamping the wizard, and probably implementing a version of this proposal -&gt; <a target="_blank" rel="noopener" href="https://www.reddit.com/r/Monero/comments/8rra06/proposal_make_the_gui_plugandplay_by_default_and/">https://www.reddit.com/r/Monero/comments/8rra06/proposal_make_the_gui_plugandplay_by_default_and/</a><br>1:35 PM dEBRUYNE&gt; Oh and bug fixes of course!<br>1:35 PM dEBRUYNE&gt; Note that not all aforementioned new features may make it into GUI v0.13<br>1:35 PM dEBRUYNE&gt; But eventually they should be implemented<br>1:35 PM rehrar&gt; Legit. Thanks for all the work that you guys do!<br>1:35 PM dEBRUYNE&gt; Also, we’ll probably start working towards android and ios versions in the future<br>1:36 PM dEBRUYNE&gt; But I guess we have to find some devs who are interested in packaging etc.<br>1:36 PM endogenic&gt; lol “cryptogirlHODL: since good developers are notoriously bad at designing user-friendly interfaces” uhhhhh<br>1:37 PM endogenic&gt; i think simplewallet is pretty good :P<br>1:38 PM rehrar&gt; Thanks for the update dEBRUYNE. Trying to stop stepping on toes so I’ll ask. Anything else?<br>1:38 PM rehrar&gt; from you, I mean.<br>1:38 PM ⇐ floam412 quit (<del>floam412@unaffiliated/floam412) Ping timeout: 276 seconds<br>1:39 PM rehrar&gt; The weaknesses of IRC. Is the person gone or typing? Blerg. Oh well.<br>1:39 PM rehrar&gt; We can pop back to 4. Code stuff<br>1:40 PM dEBRUYNE&gt; That’s it. I guess if there’s enthusiastic ios and/or android devs that are interested in working on the mobile release(s) of the GUI they can contact me here or on Reddit<br>1:40 PM endogenic&gt; rehrar: totally agree<br>1:40 PM rehrar&gt; case in point ^<br>1:41 PM rehrar&gt; I don’t know if moneromooo is here or not, or if anyone has questions about anything right now.<br>1:41 PM endogenic&gt; dEBRUYNE: would be happy to lend my help if you need it - am sure you’ll get replies<br>1:41 PM +moneromooo&gt; I am here, and I can answer questions.<br>1:41 PM endogenic&gt; this might be a good time for my question<br>1:41 PM dEBRUYNE&gt; endogenic: thanks!<br>1:41 PM rehrar&gt; sure, go for it endogenic<br>1:42 PM endogenic&gt; so oneiric_ moneromooo vtnerd what i’m wondering is, can we integrate kovri in its present state for many of the things we want ssl or other newly introduced systems of encryption to handle for us?<br>1:42 PM endogenic&gt; then gradually increase integration?<br>1:43 PM +moneromooo&gt; My understanding is that at some point, anonimal will add a simple API that looks roughly like the socket API, so we can plug it into the existing P2P code.<br>1:43 PM +moneromooo&gt; For RPC, not sure how that’ll work, but possibly similarly.<br>1:44 PM +moneromooo&gt; That’s been dormant for a good while though, so I don’t know when that’ll appear. anonimal recently said after defcon.<br>1:44 PM endogenic&gt; how about a subset of functionality ?<br>1:44 PM +moneromooo&gt; You’d have to ask anonimal for this, I don’t know.<br>1:44 PM endogenic&gt; thx<br>1:44 PM endogenic&gt; saw that exchange btw<br>1:46 PM ⇐ TheoStorm quit (</del><a href="mailto:&#x64;&#110;&#97;&#108;&#101;&#111;&#x72;&#x40;&#104;&#111;&#115;&#x74;&#x2d;&#x6c;&#x7a;&#113;&#x75;&#119;&#113;&#106;&#x2e;&#x63;&#98;&#110;&#49;&#46;&#122;&#x65;&#x65;&#108;&#97;&#110;&#x64;&#110;&#x65;&#116;&#x2e;&#x6e;&#x6c;">&#x64;&#110;&#97;&#108;&#101;&#111;&#x72;&#x40;&#104;&#111;&#115;&#x74;&#x2d;&#x6c;&#x7a;&#113;&#x75;&#119;&#113;&#106;&#x2e;&#x63;&#98;&#110;&#49;&#46;&#122;&#x65;&#x65;&#108;&#97;&#110;&#x64;&#110;&#x65;&#116;&#x2e;&#x6e;&#x6c;</a>) Quit: Leaving<br>1:46 PM rehrar&gt; I’ll give another minute for further discussion and then we can move on.<br>1:47 PM rehrar&gt; Ok. 5. Any additional meeting items<br>1:48 PM rehrar&gt; Alrighty then.<br>1:48 PM rehrar&gt; 6. Confirm next meeting date/time<br>1:48 PM +moneromooo&gt; Guess that’s a good time to point to 4130, which is a (wrong) fix for a random crash.<br>1:48 PM rehrar&gt; every. time.<br>1:48 PM rehrar&gt; :D<br>1:48 PM +moneromooo&gt; So there might be another release, maybe, at some point.<br>1:48 PM +moneromooo&gt; Just so people know ^<em>^<br>1:48 PM rbrunner&gt; There always is :)<br>1:49 PM rbrunner&gt; We won’t run out of releases soon, right? :)<br>1:49 PM +moneromooo&gt; Also it’d be nice once I have a better fix, if people can apply it on monerod and run it for a while ^_^<br>1:50 PM oneiric</em>&gt; moneromooo: are there conditions/test input we could throw at it to trigger the bug?<br>1:50 PM +moneromooo&gt; Not that I know of, it’s a race.<br>1:51 PM oneiric_&gt; Ok, so just let it run for a bit?<br>1:51 PM +moneromooo&gt; Yes. Which is what I’m doing atm.<br>1:51 PM msvb-lab&gt; I have a additional meeting item, in case anyone is interested.<br>1:51 PM +moneromooo&gt; I’ll say here when I have a fix reayd.<br>1:51 PM — +moneromooo done<br>1:52 PM oneiric_&gt; very cool, thanks :)<br>1:52 PM endogenic&gt; msvb-lab: pls<br>1:52 PM msvb-lab&gt; Our Monero hardware badges (which will debut in Defcon but appear in other conferences as well) run on a Atmel MCU and custom Monero firmware.<br>1:52 PM msvb-lab&gt; Whoever is interested in learning to develop on embedded hardware, this is a very good opportunity.<br>1:53 PM endogenic&gt; sweet<br>1:53 PM — +moneromooo might if monero wasn’t taking so much time…<br>1:53 PM msvb-lab&gt; …because badges are neither critical (are forgiving of security holes and errors) and they have very little program storage so the applications remain mini small.<br>1:53 PM endogenic&gt; moneromooo: get a disciple<br>1:53 PM msvb-lab&gt; Contact me if you want a one hour mentor assisted programming task that is much more than a hello world but only an hour long.<br>1:54 PM msvb-lab&gt; The sources are not online yet, but I’ll provide you with hardware and all you need to get started.<br>1:54 PM msvb-lab&gt; That’s all for my meeting contribution, thanks!<br>1:54 PM endogenic&gt; inb4skynet<br>1:54 PM oneiric_&gt; lol<br>1:54 PM msvb-lab&gt; endogenic: We’re coding the firmware for skynet, yes.<br>1:54 PM rehrar&gt; Thanks msvb-lab<br>1:55 PM endogenic&gt; excellent. all is proceeding as planned<br>1:55 PM rehrar&gt; Alright. :) 6. Confirm next meeting date/time<br>1:55 PM rehrar&gt; 29th. July. 17 UTC.<br>1:55 PM rehrar&gt; Any objections?<br>1:56 PM rehrar&gt; If not, meeting adjourned. Thanks for coming in.</p>
+<p>12:59 PM rehrar&gt; Agenda here: <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/259">https://github.com/monero-project/meta/issues/259</a><br>1:00 PM rehrar&gt; Nothing outside the ordinary.<br>1:00 PM rehrar&gt; 1. Greetings<br>1:00 PM rbrunner&gt; Hi<br>1:00 PM ErCiccione&gt; Hello<br>1:00 PM oneiric_&gt; hi<br>1:00 PM pigeons&gt; hi<br>1:01 PM rehrar&gt; I know everyone is either celebrating or mourning France’s victory, but we’ll have to pull ourselves together somehow.<br>1:01 PM rehrar&gt; Hopefully some people can trickle in. :)<br>1:01 PM rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:01 PM ⇐ tactful quit (<del><a href="mailto:&#116;&#97;&#x63;&#116;&#102;&#117;&#x6c;&#x40;&#x69;&#x70;&#x37;&#48;&#45;&#x31;&#55;&#51;&#45;&#x32;&#50;&#x31;&#45;&#x36;&#56;&#x2e;&#108;&#118;&#46;&#108;&#118;&#46;&#99;&#x6f;&#x78;&#46;&#x6e;&#101;&#116;">&#116;&#97;&#x63;&#116;&#102;&#117;&#x6c;&#x40;&#x69;&#x70;&#x37;&#48;&#45;&#x31;&#55;&#51;&#45;&#x32;&#50;&#x31;&#45;&#x36;&#56;&#x2e;&#108;&#118;&#46;&#108;&#118;&#46;&#99;&#x6f;&#x78;&#46;&#x6e;&#101;&#116;</a>) Ping timeout: 244 seconds<br>1:02 PM rehrar&gt; Anyone have any updates on stuff they been working on?<br>1:02 PM vtnerd&gt; hello<br>1:02 PM rbrunner&gt; I made a “work in progress” PR for my Monero Messaging System (about 3/4 completed) so that people can see what I am up to: <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/4134">https://github.com/monero-project/monero/pull/4134</a><br>1:03 PM rbrunner&gt; Feedback very welcome of course<br>1:03 PM rbrunner&gt; It’s my first larger work in C++ after all …<br>1:04 PM endogenic&gt; oof wallet holds messaging?<br>1:04 PM endogenic&gt; have heard some critiques of the concept itself<br>1:04 PM endogenic&gt; curious to see what happens<br>1:04 PM rbrunner&gt; Me too :)<br>1:04 PM rbrunner&gt; Worst case it will be neglected to death, but me learned tons of things<br>1:04 PM endogenic&gt; one thing i’ve noticed recently is kovri could be used for this sort of thing<br>1:04 PM endogenic&gt; man i bet you did<br>1:05 PM endogenic&gt; i was like 😳 when i saw the PR<br>1:05 PM rbrunner&gt; I can’t read the emoji .. what is it ?<br>1:05 PM rehrar&gt; not all IRC clients show the emoticons. So I am clueless as to endogenic’s expression<br>1:05 PM rehrar&gt; ^ :D<br>1:05 PM endogenic&gt; O_O<br>1:06 PM rbrunner&gt; So, in old boring english: Surprise?<br>1:06 PM endogenic&gt; fwiw rbrunner we have a similar concept<br>1:06 PM endogenic&gt; it will be proposed for the server<br>1:06 PM endogenic&gt; different application though<br>1:07 PM endogenic&gt; how about having a messaging controller for a wallet instance<br>1:07 PM endogenic&gt; then a wallet can decide to implement it or not<br>1:07 PM endogenic&gt; or any other way of extracting this code from wallet<br>1:07 PM → floam412 joined (</del>floam412@unaffiliated/floam412)<br>1:07 PM endogenic&gt; for starters, the actual functional implementations<br>1:07 PM endogenic&gt; how’s kovri going and what can we do for kovri<br>1:07 PM rbrunner&gt; I will happily discuss anything “architecure” with anybody willing<br>1:08 PM endogenic&gt; not sure why people don’t talk about this<br>1:08 PM oneiric_&gt; Kovri is still making progress toward alpha release<br>1:08 PM rbrunner&gt; I thought about using Kovri, by the way, but either I am grossly mistaken what it is, or it is not suitable here<br>1:08 PM vtnerd&gt; endogenic is discussing this right now<br>1:08 PM rehrar&gt; oneiric_, you wanna give a quick update as best you know?<br>1:09 PM endogenic&gt; rbrunner: if your goal was to implement a specific design then you wouldn’t be able to use kovri for that specific design<br>1:09 PM oneiric_&gt; rehrar: sure, a lot of progress is being made improving SSU (encrypted UDP) implementation<br>1:09 PM rbrunner&gt; Did you check the architecture description of the whole thing on the Taiga site? May be a good preparation for discussion<br>1:10 PM endogenic&gt; oneiric_: would you say there’s anything that’s been implemented for kovri so far that is not part of its “minimum viable functional subset”, and is there anything missing from that ‘mvfs’ that must be in there before it can be integrated/consumed by an application?<br>1:11 PM rbrunner&gt; By the way, I am making noises, writing the Taiga site, making reddit posts, making videos, about “my” MMS, but still people manage to be surprised. Funny :)<br>1:11 PM vtnerd&gt; rbrunner : one thing endogenic is pointing out is that the functions need to be outside of simple wallet, so theres some hope of other wallets leveraging the code instead of making a defacto new standard that everyone has to reimplement<br>1:11 PM endogenic&gt; lol vtnerd it’s for our kids to deal with i gues<br>1:11 PM endogenic&gt; collective our<br>1:12 PM oneiric_&gt; endogenic: I’m not sure of what all goes into the mvfs, but the focus has been to get the core necessary functionality working well before anything “extra” is implemented<br>1:12 PM rbrunner&gt; No, the code is “not in simplewallet”. The code is in wallet2, of course. But any wallet using the MMS needs new commands for that<br>1:12 PM rbrunner&gt; That’s why there is new code in simplewallet<br>1:12 PM vtnerd&gt; same thing<br>1:13 PM rbrunner&gt; What do you mean with “same thing”?<br>1:13 PM vtnerd&gt; I’d have to go through this, maybe it was abstracted well enough (just scanning the files), but wallet2 is really hard to use unless you want to handle your keys and do all of the scanning<br>1:14 PM endogenic&gt; wdym unless you handle keys and do all scanning?<br>1:14 PM vtnerd&gt; wallet2 is simplewallet. there is no distinction between them<br>1:14 PM endogenic&gt; seems hard to use unless you want to take on all its contracts<br>1:14 PM endogenic&gt; vtnerd: not exact;y<br>1:14 PM endogenic&gt; wallet2 and simplewallet functional domains are basically overlapping now<br>1:14 PM vtnerd&gt; it must be a trivial distinction ?<br>1:14 PM endogenic&gt; shouldn’t be though<br>1:14 PM endogenic&gt; simplewallet is like the CLI<br>1:14 PM vtnerd&gt; well yeah, but the current state is that there is no distinction<br>1:15 PM endogenic&gt; well, there’s no concrete criteria for distinction laid out yet in precedent i guess<br>1:15 PM vtnerd&gt; ah ok I will give it that then.<br>1:15 PM endogenic&gt; there can be though<br>1:15 PM endogenic&gt; i misspoke<br>1:15 PM endogenic&gt; there are some precedents ofc<br>1:15 PM vtnerd&gt; just as an example rbrunner - imagine trying to multiple non-sub addresses with that<br>1:16 PM rbrunner&gt; What use case would that be?<br>1:16 PM endogenic&gt; wallet2 isn’t about use cases<br>1:17 PM rehrar&gt; Anyone else? :)<br>1:17 PM endogenic&gt; still talking rehrar<br>1:17 PM rehrar&gt; oh, I see. Apologies.<br>1:18 PM rbrunner&gt; With all due respect, as they use to say, I propose that you have a look at the code. You may see how much is in wallet2 for example, and check the message_store class.<br>1:18 PM endogenic&gt; rbrunner: basically people are bound to call it in unexpected conditions<br>1:18 PM endogenic&gt; cool thx<br>1:18 PM rbrunner&gt; And after that we will certainly have interesting discussions about architecture, uses cases, etc.<br>1:19 PM endogenic&gt; yeah this isn’t exactly the venue :P<br>1:19 PM rbrunner&gt; You will also see that the code is quite small. Worst case: lessons learned, throw away, start anew better<br>1:20 PM rbrunner&gt; But you also know what can happen to projects that want to do <em>everything</em>, and <em>perfectly</em>. They never finish and go into production …<br>1:20 PM vtnerd&gt; yes, much of the code appears to be in message store<br>1:20 PM rbrunner&gt; Most of it is not code, it’s “structure”, so to speak.<br>1:20 PM endogenic&gt; the thing is the implicit inclusion of the member var and dep<br>1:20 PM endogenic&gt; anyway we chat later<br>1:20 PM rbrunner&gt; Certainly :)<br>1:21 PM — rehrar timidly raises finger<br>1:21 PM endogenic&gt; rehrar<br>1:21 PM rehrar&gt; :D yay<br>1:21 PM rbrunner&gt; Devs get passionate if they see code :)<br>1:21 PM rehrar&gt; Alright anyone else with stuff that’s been done?<br>1:21 PM endogenic&gt; vtnerd: has an update<br>1:21 PM rehrar&gt; great!<br>1:22 PM endogenic&gt; he’s probably making coffee<br>1:22 PM endogenic&gt; anyway keep eyes peeled for update, pushing it soon<br>1:23 PM endogenic&gt; i have an update too. i’ve gotten monero src transpiling to JS<br>1:23 PM rbrunner&gt; What “Monero source”?<br>1:23 PM endogenic&gt; will push probably after a certain PR on emscripten gets merged<br>1:23 PM endogenic&gt; well including boost, so<br>1:24 PM oneiric_&gt; whoa! is that using asm.js endogenic?<br>1:24 PM endogenic&gt; wasm<br>1:24 PM ⇐ LSDog_ quit (<del>LSDog@unaffiliated/lsdog) Ping timeout: 248 seconds<br>1:25 PM endogenic&gt; so cold wallet generating html can get updated<br>1:25 PM vtnerd&gt; yes the light wallet server will be PRed today. the initial PR will be the placeholder as I work through smaller PRs so this doesn’t get tewinget’ed<br>1:25 PM endogenic&gt; #tewinget’d<br>1:25 PM endogenic&gt; yeah we have to push this in stages<br>1:26 PM rbrunner&gt; I guess that about tewinget is an insider joke<br>1:26 PM vtnerd&gt; one of the biggies that needs to be considered is the yet-another serialization thing (unfornately). the goal is to replace/update the one that tewinget wrote for ZMQ and move from there<br>1:26 PM endogenic&gt; rbrunner: nah talkin about zmq being expansive<br>1:26 PM endogenic&gt; touched lots of things, hard to coordinate, etc<br>1:26 PM rbrunner&gt; Ok :)<br>1:27 PM vtnerd&gt; the message store that Im looking at it could make use of it - that way there is an official format for communication instead of “cryptonote special”<br>1:27 PM endogenic&gt; ^<br>1:27 PM endogenic&gt; vtnerd pls<br>1:27 PM vtnerd&gt; I didn’t touch too much, its just that the update is pretty large because its an entirely new process<br>1:29 PM vtnerd&gt; Im not sure whether Im supposed to say something or give the floor … ?<br>1:29 PM endogenic&gt; nah rehrar<br>1:29 PM rehrar&gt; no it’s ok<br>1:29 PM rehrar&gt; thanks for the update!<br>1:29 PM rehrar&gt; alright, well if nobody else, then let’s go ahead and move on<br>1:29 PM vtnerd&gt; oh I meant “vtnerd pls” .. ?<br>1:29 PM rehrar&gt; oh… :D Did you have more then?<br>1:29 PM endogenic&gt; no i mean pls grace us with that enhancement<br>1:29 PM endogenic&gt; have pity on us plebs<br>1:30 PM endogenic&gt; anyway rehrar :P<br>1:30 PM rehrar&gt; sure.<br>1:30 PM vtnerd&gt; yes it will be in its own PR with docs describing the whys, and the community can decide from there<br>1:30 PM rehrar&gt; I didn’t expect to keep this on here, but 3. Point release items (GUI)<br>1:31 PM rehrar&gt; We have another point release for the CLI. I’m assuming the corresponding GUI one is being worked on or…?<br>1:31 PM endogenic&gt; oh i have one more question about kovri for later<br>1:31 PM endogenic&gt; rehrar when it’s a good time<br>1:31 PM rehrar&gt; dsc_ Jaquee medusa_<br>1:31 PM rehrar&gt; sure, endogenic<br>1:32 PM rehrar&gt; if nobody is here to rep the GUI or core team, then we probably can’t talk a whole lot about this point<br>1:32 PM ErCiccione&gt; rehrar: GUI 0.12.3 has been tagged already  <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero-gui/releases/tag/v0.12.3.0">https://github.com/monero-project/monero-gui/releases/tag/v0.12.3.0</a><br>1:32 PM ErCiccione&gt; it only needs to be built by the pony<br>1:32 PM rehrar&gt; Ok ErCiccione. And this is the one with native Ledger support?<br>1:32 PM ErCiccione&gt; yep<br>1:33 PM rehrar&gt; cool deal<br>1:33 PM → tevador joined (c371196e@gateway/web/freenode/ip.195.113.25.110)<br>1:33 PM rehrar&gt; alright, so if nothing else we can go to 4. Code + ticket discussion / Q &amp; A<br>1:33 PM dEBRUYNE&gt; I can provide a brief update on the GUI if you want<br>1:33 PM rehrar&gt; oh, please do<br>1:33 PM ⇐ nssy quit (</del><a href="mailto:&#110;&#x73;&#115;&#121;&#x40;&#49;&#57;&#x37;&#x2e;&#50;&#51;&#55;&#46;&#x31;&#x31;&#x30;&#46;&#x32;&#49;&#x37;">&#110;&#x73;&#115;&#121;&#x40;&#49;&#57;&#x37;&#x2e;&#50;&#51;&#55;&#46;&#x31;&#x31;&#x30;&#46;&#x32;&#49;&#x37;</a>) Remote host closed the connection<br>1:33 PM dEBRUYNE&gt; So 0.12.3.0 has been tagged and pony is in the process of building it<br>1:34 PM dEBRUYNE&gt; It’s a minor release that predominantly includes some bug fixes + direct Ledger support<br>1:34 PM dEBRUYNE&gt; Thereafter, the GUI crew will work on revamping the settings page, introducing a white theme, revamping the wizard, and probably implementing a version of this proposal -&gt; <a target="_blank" rel="noopener" href="https://www.reddit.com/r/Monero/comments/8rra06/proposal_make_the_gui_plugandplay_by_default_and/">https://www.reddit.com/r/Monero/comments/8rra06/proposal_make_the_gui_plugandplay_by_default_and/</a><br>1:35 PM dEBRUYNE&gt; Oh and bug fixes of course!<br>1:35 PM dEBRUYNE&gt; Note that not all aforementioned new features may make it into GUI v0.13<br>1:35 PM dEBRUYNE&gt; But eventually they should be implemented<br>1:35 PM rehrar&gt; Legit. Thanks for all the work that you guys do!<br>1:35 PM dEBRUYNE&gt; Also, we’ll probably start working towards android and ios versions in the future<br>1:36 PM dEBRUYNE&gt; But I guess we have to find some devs who are interested in packaging etc.<br>1:36 PM endogenic&gt; lol “cryptogirlHODL: since good developers are notoriously bad at designing user-friendly interfaces” uhhhhh<br>1:37 PM endogenic&gt; i think simplewallet is pretty good :P<br>1:38 PM rehrar&gt; Thanks for the update dEBRUYNE. Trying to stop stepping on toes so I’ll ask. Anything else?<br>1:38 PM rehrar&gt; from you, I mean.<br>1:38 PM ⇐ floam412 quit (<del>floam412@unaffiliated/floam412) Ping timeout: 276 seconds<br>1:39 PM rehrar&gt; The weaknesses of IRC. Is the person gone or typing? Blerg. Oh well.<br>1:39 PM rehrar&gt; We can pop back to 4. Code stuff<br>1:40 PM dEBRUYNE&gt; That’s it. I guess if there’s enthusiastic ios and/or android devs that are interested in working on the mobile release(s) of the GUI they can contact me here or on Reddit<br>1:40 PM endogenic&gt; rehrar: totally agree<br>1:40 PM rehrar&gt; case in point ^<br>1:41 PM rehrar&gt; I don’t know if moneromooo is here or not, or if anyone has questions about anything right now.<br>1:41 PM endogenic&gt; dEBRUYNE: would be happy to lend my help if you need it - am sure you’ll get replies<br>1:41 PM +moneromooo&gt; I am here, and I can answer questions.<br>1:41 PM endogenic&gt; this might be a good time for my question<br>1:41 PM dEBRUYNE&gt; endogenic: thanks!<br>1:41 PM rehrar&gt; sure, go for it endogenic<br>1:42 PM endogenic&gt; so oneiric_ moneromooo vtnerd what i’m wondering is, can we integrate kovri in its present state for many of the things we want ssl or other newly introduced systems of encryption to handle for us?<br>1:42 PM endogenic&gt; then gradually increase integration?<br>1:43 PM +moneromooo&gt; My understanding is that at some point, anonimal will add a simple API that looks roughly like the socket API, so we can plug it into the existing P2P code.<br>1:43 PM +moneromooo&gt; For RPC, not sure how that’ll work, but possibly similarly.<br>1:44 PM +moneromooo&gt; That’s been dormant for a good while though, so I don’t know when that’ll appear. anonimal recently said after defcon.<br>1:44 PM endogenic&gt; how about a subset of functionality ?<br>1:44 PM +moneromooo&gt; You’d have to ask anonimal for this, I don’t know.<br>1:44 PM endogenic&gt; thx<br>1:44 PM endogenic&gt; saw that exchange btw<br>1:46 PM ⇐ TheoStorm quit (</del><a href="mailto:&#x64;&#110;&#97;&#x6c;&#101;&#x6f;&#x72;&#x40;&#x68;&#111;&#115;&#x74;&#x2d;&#x6c;&#122;&#113;&#117;&#x77;&#x71;&#x6a;&#46;&#x63;&#x62;&#x6e;&#49;&#46;&#122;&#101;&#x65;&#108;&#x61;&#110;&#x64;&#110;&#x65;&#x74;&#x2e;&#x6e;&#108;">&#x64;&#110;&#97;&#x6c;&#101;&#x6f;&#x72;&#x40;&#x68;&#111;&#115;&#x74;&#x2d;&#x6c;&#122;&#113;&#117;&#x77;&#x71;&#x6a;&#46;&#x63;&#x62;&#x6e;&#49;&#46;&#122;&#101;&#x65;&#108;&#x61;&#110;&#x64;&#110;&#x65;&#x74;&#x2e;&#x6e;&#108;</a>) Quit: Leaving<br>1:46 PM rehrar&gt; I’ll give another minute for further discussion and then we can move on.<br>1:47 PM rehrar&gt; Ok. 5. Any additional meeting items<br>1:48 PM rehrar&gt; Alrighty then.<br>1:48 PM rehrar&gt; 6. Confirm next meeting date/time<br>1:48 PM +moneromooo&gt; Guess that’s a good time to point to 4130, which is a (wrong) fix for a random crash.<br>1:48 PM rehrar&gt; every. time.<br>1:48 PM rehrar&gt; :D<br>1:48 PM +moneromooo&gt; So there might be another release, maybe, at some point.<br>1:48 PM +moneromooo&gt; Just so people know ^<em>^<br>1:48 PM rbrunner&gt; There always is :)<br>1:49 PM rbrunner&gt; We won’t run out of releases soon, right? :)<br>1:49 PM +moneromooo&gt; Also it’d be nice once I have a better fix, if people can apply it on monerod and run it for a while ^_^<br>1:50 PM oneiric</em>&gt; moneromooo: are there conditions/test input we could throw at it to trigger the bug?<br>1:50 PM +moneromooo&gt; Not that I know of, it’s a race.<br>1:51 PM oneiric_&gt; Ok, so just let it run for a bit?<br>1:51 PM +moneromooo&gt; Yes. Which is what I’m doing atm.<br>1:51 PM msvb-lab&gt; I have a additional meeting item, in case anyone is interested.<br>1:51 PM +moneromooo&gt; I’ll say here when I have a fix reayd.<br>1:51 PM — +moneromooo done<br>1:52 PM oneiric_&gt; very cool, thanks :)<br>1:52 PM endogenic&gt; msvb-lab: pls<br>1:52 PM msvb-lab&gt; Our Monero hardware badges (which will debut in Defcon but appear in other conferences as well) run on a Atmel MCU and custom Monero firmware.<br>1:52 PM msvb-lab&gt; Whoever is interested in learning to develop on embedded hardware, this is a very good opportunity.<br>1:53 PM endogenic&gt; sweet<br>1:53 PM — +moneromooo might if monero wasn’t taking so much time…<br>1:53 PM msvb-lab&gt; …because badges are neither critical (are forgiving of security holes and errors) and they have very little program storage so the applications remain mini small.<br>1:53 PM endogenic&gt; moneromooo: get a disciple<br>1:53 PM msvb-lab&gt; Contact me if you want a one hour mentor assisted programming task that is much more than a hello world but only an hour long.<br>1:54 PM msvb-lab&gt; The sources are not online yet, but I’ll provide you with hardware and all you need to get started.<br>1:54 PM msvb-lab&gt; That’s all for my meeting contribution, thanks!<br>1:54 PM endogenic&gt; inb4skynet<br>1:54 PM oneiric_&gt; lol<br>1:54 PM msvb-lab&gt; endogenic: We’re coding the firmware for skynet, yes.<br>1:54 PM rehrar&gt; Thanks msvb-lab<br>1:55 PM endogenic&gt; excellent. all is proceeding as planned<br>1:55 PM rehrar&gt; Alright. :) 6. Confirm next meeting date/time<br>1:55 PM rehrar&gt; 29th. July. 17 UTC.<br>1:55 PM rehrar&gt; Any objections?<br>1:56 PM rehrar&gt; If not, meeting adjourned. Thanks for coming in.</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/07/29/devmeeting-20180715/" data-id="cmxju7gau003u25m2cmpn87k4" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/07/29/devmeeting-20180715/" data-id="cmxk3enuj003u29m2h9rv4egk" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Kovri/" rel="tag">Kovri</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" rel="tag">輕錢包</a></li></ul>
@@ -256,15 +256,22 @@
     return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
   }
 
-  function formatEtaRange(p50, p90, capped) {
-    if (!isFinite(p50) || p50 < 0) return "--";
+  function formatEtaMinutes(min) {
+    if (min >= 60) return formatHourMin(min);
+    var val = min < 10 ? min.toFixed(1) : String(Math.round(min));
+    return val + " 分鐘";
+  }
+
+  function formatEtaRange(lowMin, highMin, capped) {
+    if (!isFinite(lowMin) || lowMin < 0) return "--";
     if (capped) {
-      return "超過 " + (p50 >= 60 ? formatHourMin(p50) : Math.round(p50) + " 分鐘");
+      return "超過 " + formatEtaMinutes(Math.round(lowMin));
     }
-    var low = Math.max(1, Math.round(p50));
-    var high = isFinite(p90) ? Math.max(low, Math.ceil(p90)) : low;
+    var low = Math.max(1, Math.round(lowMin));
+    var high = isFinite(highMin) ? Math.max(low, Math.round(highMin)) : low;
     if (high >= 60) {
-      return "約 " + formatHourMin(p50) + " 確認";
+      if (low === high) return "約 " + formatEtaMinutes(low) + "確認";
+      return "約 " + formatEtaMinutes(low) + " – " + formatEtaMinutes(high) + "確認";
     }
     if (low === high) {
       return "約 " + low + " 分鐘確認";
@@ -286,13 +293,14 @@
     recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
 
     if (recTier) {
-      etaMainEl.textContent = formatEtaRange(Number(recTier.p50_min), Number(recTier.p90_min), Boolean(recTier.capped));
+      var recLow = Number(recTier.mean_min) || Number(recTier.p50_min);
+      etaMainEl.textContent = formatEtaRange(recLow, Number(recTier.p90_min), Boolean(recTier.capped));
       var feeXmr = Number(recTier.typical_fee_xmr);
       var twdRate = payload.price && Number(payload.price.twd);
       if (isFinite(feeXmr) && feeXmr > 0) {
         if (isFinite(twdRate) && twdRate > 0) {
           var feeTwd = feeXmr * twdRate;
-          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 1 ? "NT$" + feeTwd.toFixed(2) : "NT$" + feeTwd.toFixed(1);
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 10 ? "NT$" + feeTwd.toFixed(1) : "NT$" + Math.round(feeTwd).toLocaleString("en-US");
           etaSubEl.textContent = "預估單筆手續費約 " + twdText;
         } else {
           etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
@@ -323,6 +331,196 @@
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (json) { if (json) render(json); })
       .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">公共節點狀態</h3>
+  <div class="widget xmr-nodes-widget" id="xmr-nodes-widget" data-api="https://eta.xmr-tw.org/api/v1/nodes">
+    <ul class="xmr-nodes-list" data-role="list">
+      <li class="xmr-node-item is-checking" data-node-id="node1">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 1</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node1.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node1.xmr-tw.org:18081" aria-label="複製 Node 1 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="node2">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 2</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node2.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node2.xmr-tw.org:18081" aria-label="複製 Node 2 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="opennode">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>OpenNode</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">opennode.xmr-tw.org:18089</code>
+          <button type="button" class="xmr-node-copy" data-copy="opennode.xmr-tw.org:18089" aria-label="複製 OpenNode 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="testnet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Testnet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">testnet.xmr-tw.org:28081</code>
+          <button type="button" class="xmr-node-copy" data-copy="testnet.xmr-tw.org:28081" aria-label="複製 Testnet 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="stagenet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Stagenet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">stagenet.xmr-tw.org:38081</code>
+          <button type="button" class="xmr-node-copy" data-copy="stagenet.xmr-tw.org:38081" aria-label="複製 Stagenet 位址">複製</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="xmr-nodes-note" data-role="note" hidden></div>
+    <a class="xmr-eta-more" href="/nodes/">查看節點連線說明 →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-nodes-widget");
+  if (!root) return;
+
+  var apiUrl = root.getAttribute("data-api");
+
+  var noteEl = root.querySelector('[data-role="note"]');
+
+  function copyText(text, btn) {
+    function done() {
+      var orig = btn.textContent;
+      btn.textContent = "已複製";
+      btn.classList.add("is-copied");
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("is-copied");
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  root.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".xmr-node-copy") : null;
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy");
+    if (val) copyText(val, btn);
+  });
+
+  if (typeof window.fetch !== "function" || !apiUrl) return;
+
+  function setItemState(li, node) {
+    var state = node.status || "offline";
+    var isTest = node.network && node.network !== "mainnet";
+    li.className = "xmr-node-item is-" + state + (isTest ? " is-test" : "");
+
+    var stateEl = li.querySelector('[data-role="state"]');
+    var addrEl = li.querySelector('[data-role="addr"]');
+    var copyBtn = li.querySelector(".xmr-node-copy");
+
+    if (addrEl && node.address) {
+      addrEl.textContent = node.address;
+    }
+    if (copyBtn && node.address) {
+      copyBtn.setAttribute("data-copy", node.address);
+    }
+
+    if (!stateEl) return;
+    if (state === "online") {
+      stateEl.textContent = node.height ? "#" + Number(node.height).toLocaleString("en-US") : "在線";
+      var tip = "正常同步";
+      if (isFinite(Number(node.latency_ms)) && node.latency_ms !== null) {
+        tip += " · " + node.latency_ms + " ms";
+      }
+      stateEl.title = tip;
+    } else if (state === "syncing") {
+      stateEl.textContent = node.height_lag > 0 ? "落後 " + node.height_lag + " 塊" : "同步中";
+      stateEl.title = "節點同步中";
+    } else if (state === "checking") {
+      stateEl.textContent = "檢查中";
+      stateEl.title = "";
+    } else {
+      stateEl.textContent = "離線";
+      stateEl.title = "無法連線至節點 RPC";
+    }
+  }
+
+  function render(payload) {
+    var nodes = payload && payload.nodes;
+    if (!Array.isArray(nodes)) return;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var li = root.querySelector('[data-node-id="' + node.id + '"]');
+      if (li) setItemState(li, node);
+    }
+
+    if (noteEl) {
+      noteEl.hidden = true;
+      noteEl.textContent = "";
+    }
+  }
+
+  function showUnavailable() {
+    var items = root.querySelectorAll(".xmr-node-item");
+    for (var i = 0; i < items.length; i++) {
+      var isTest = items[i].classList.contains("is-test");
+      items[i].className = "xmr-node-item is-checking" + (isTest ? " is-test" : "");
+      var st = items[i].querySelector('[data-role="state"]');
+      if (st) st.textContent = "未知";
+    }
+    if (noteEl) {
+      noteEl.textContent = "暫時無法連線至狀態 API，節點可能維護中。";
+      noteEl.hidden = false;
+    }
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) {
+        if (json) render(json);
+        else showUnavailable();
+      })
+      .catch(function () {
+        showUnavailable();
+      });
   }
 
   load();

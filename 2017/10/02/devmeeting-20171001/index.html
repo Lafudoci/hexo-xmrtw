@@ -36,7 +36,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-2">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-4">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -135,12 +135,12 @@
 </ul>
 <span id="more"></span>
 <p>以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/wiki/DevMeeting_2017-10-01">https://monerobase.com/wiki/DevMeeting_2017-10-01</a> </p>
-<p>完整會議紀錄：<br>rehrar&gt; Here’s the agenda for today: <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/122">https://github.com/monero-project/meta/issues/122</a><br>endogenic&gt; to get you present<br>rehrar&gt; 1. Greetings<br>DaveyJones&gt; vtnerd it’s just so people that might be interested don’t miss it on a lazy sunday ^ ^<br>vtnerd&gt; yeah, ok thats what I thought, so ahead of the game then<br>parasew[m]&gt; hi all!<br>rehrar&gt; heyo everyone!<br>endogenic&gt; naturally<br>tewinget&gt; I’m here-ish, but the only input I have is that the thing that’s been taking up most of my time is finished now. &gt;<em>&gt;<br>msvb-lab&gt; Hello.<br>_Slack&gt;<br>serhack&gt; hey<br>_Slack&gt;<br>serhack&gt; Hi<br>rehrar&gt; Bit of a small crowd today, but that’s fine.<br>rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>rehrar&gt; Anyone care to give an update? * moneo</em> (6dc9867e@gateway/web/freenode/ip.109.201.134.126) has joined<br>parasew[m]&gt; haxx0r put a ruby-library online, its at <a target="_blank" rel="noopener" href="https://github.com/krtschmr/monero">https://github.com/krtschmr/monero</a> ( i am helping also)<br>surae&gt; howdy<br>rehrar&gt; I don’t see tons of activity in the repos, it could be that everyone is working on super secret projects?<br>john_alan&gt; The MRL has been busy from the updates I read<br>john_alan&gt; impressive stuff<br>john_alan&gt; Any update there?<br>moneo_&gt; hey guys, I started developing a small monero client, and stumbled upon a problem: trying to manually fetch some jobs with the _getjob_ method, I only get empty jobs as a respond<br>surae&gt; MRL put out our 2nd quarter roadmap, Sarang and I are working in person together for the next few days. we are nearing completion on multisig paper, subaddress paper<br>surae&gt; sarang has been working on a new format for the MRL bulletin<br>moneo_&gt; I’m querying xmrpool.net, an implementation from Snipa * ErCiccione (<del><a href="mailto:&#x45;&#x72;&#x43;&#105;&#x63;&#99;&#105;&#111;&#110;&#64;&#x31;&#48;&#x39;&#x2e;&#49;&#54;&#x33;&#x2e;&#x32;&#51;&#52;&#46;&#49;&#x34;&#x32;">&#x45;&#x72;&#x43;&#105;&#x63;&#99;&#105;&#111;&#110;&#64;&#x31;&#48;&#x39;&#x2e;&#49;&#54;&#x33;&#x2e;&#x32;&#51;&#52;&#46;&#49;&#x34;&#x32;</a>) has joined<br>rehrar&gt; moneo_ we’re in a dev meeting right now man, you’re welcome to join. It ends in about an hour. * eyejay_3 has quit (Quit: Connection closed for inactivity) * bigreddmachine (</del>bigreddma@2601:281:8000:db60:5c32:1920:b458:c88d) has joined<br>john_alan&gt; @surae sounds impressive, is that ruffCT multisig?<br>_Slack&gt;<br>serhack&gt; monero integrations are going well :slightly_smiling_face:<br>rehrar&gt; sarang if you need help with formatting, shoot me a message. I’m down to get involved<br>sarang&gt; rehrar I’ll definitely do that<br>sarang&gt; It’s basically down to proper author/affiliation format * noswap-BNC (<del><a href="mailto:&#x6e;&#x6f;&#115;&#x77;&#97;&#112;&#64;&#x31;&#48;&#x33;&#46;&#x32;&#x31;&#55;&#46;&#49;&#53;&#x32;&#46;&#x32;&#48;">&#x6e;&#x6f;&#115;&#x77;&#97;&#112;&#64;&#x31;&#48;&#x33;&#46;&#x32;&#x31;&#55;&#46;&#49;&#53;&#x32;&#46;&#x32;&#48;</a>) has joined<br>ferretinjapan&gt; rehrar, o/<br>vtnerd&gt; I posted this in #monero-research-lab yesterday -&gt; <a target="_blank" rel="noopener" href="https://gist.github.com/vtnerd/0337f7daf71b33d945a984171c478bca">https://gist.github.com/vtnerd/0337f7daf71b33d945a984171c478bca</a> * TinusMars has quit (Ping timeout: 260 seconds)<br>vtnerd&gt; its a utility for comparing various wallet-scanning performance improvement techniques and crypto libs<br>moneo_&gt; sorry rehrar, will ask later in that case.<br>vtnerd&gt; it was part for mymonero stuff, part for MRL info on using curve25519<br>surae&gt; vtnerd, you are absolutely awesome<br>bigreddmachine&gt; moneo_ - try #monero-pools<br>rehrar&gt; no problem moneo_, thanks for understanding<br>vtnerd&gt; the most interesting result is trying to get spend-public decompression into mainline - it should improve wallet performance without any crypto lib changes<br>vtnerd&gt; amd64-51-30k (crypto lib not in mainline) improves by ~12%, I will know shortly how much ref10 (monero mainline) improves with this technique<br>vtnerd&gt; unfortunately this would require a re-arrangement of code in src/crypto, but the changes should be easy to audit<br>vtnerd&gt; (the amd64-51-30k variant requires not changes to src/crypto)<br>surae&gt; what’s interesting about that, is there is a non-linear trade-off in verification time and blockchain space<br>vtnerd&gt; and thats probabyl the end of relevant material for this meeting …<br>surae&gt; that 12% improvement might allow us some non-trivial ring size boosts<br>vtnerd&gt; well the point de-compression is separate from curve25519<br>vtnerd&gt; so we could actually do _both_<br>surae&gt; yeesh<br>bigreddmachine&gt; vtnerd, I thought amd64-51-30k is built into both supercop and nacl, and that Monero uses supercop?<br>vtnerd&gt; basically for _every_ output we currently decompress (y, xbit) into -&gt;(x,y,z,t)<br>vtnerd&gt; that only needs to be done once * braveh4rt has quit (Quit: <a target="_blank" rel="noopener" href="http://www.kiwiirc.com/">http://www.kiwiirc.com/</a> - A hand crafted IRC client)<br>vtnerd&gt; monero does not use supercop, its all embedded. its some re-arranged version of ref10 from supercop<br>bigreddmachine&gt; ahhh okay.<br>bigreddmachine&gt; so it selected pieces from supercop. makes sense.<br>vtnerd&gt; I have a PR which uses two amd64 variants from supercop with minimal changes (to work with position independent binaries)<br>vtnerd&gt; fluffypony created a separate repo for this to track changes to the crypto separate from our usage<br>bigreddmachine&gt; i see, thanks.<br>vtnerd&gt; so that PR needs updating to reflect that, plus this benchmark utility (with the curve25519 removed) will get rolled into that so users can determine which is faster on their machine easily<br>vtnerd&gt; oh! and curve25519 has neon implementations for arm … so theres that too! probably just for hyc though haha<br>msvb-lab&gt; vtner: We’re interested in MCU hardware implementations of dh25519 and curve25519 in case you come across any.<br>msvb-lab&gt; Fat chance though.<br>rehrar&gt; Thanks vtnerd! Anyone else have anything to report of the last couple of weeks? * dnaleor has quit (Quit: Leaving) * bule (</del>bule@gateway/tor-sasl/bule) has joined<br>sarang&gt; I put out my monthly report (less of a dev thing, more of a research update), and plan to post the subaddress paper today w/ surae once we have the formatting all purdy<br>sarang&gt; Also researching new developments in aggregate signatures<br>surae&gt; oh, sarang and I are experiencing trouble with the forums still<br>bigreddmachine&gt; Not something I did, but the Monerujo Android Wallet left beta. Anyone know if anyone’s audited the codebase?<br>sarang&gt; Yes, true. After posting a comment to my original FFS post, it no longer works<br>surae&gt; makes it hard for funding posts, etc… and we were hoping that MRL could get a suite of e-mail addresses or something<br>endogenic&gt; hm i wonder if it’s related to what just happened<br>parasew[m]&gt; surae: sarang - why not post to MRL github and then link it in /r/monero for now?<br>sarang&gt; I put the direct text into r/monero just now due to the FFS failure<br>parasew[m]&gt; the good thing about putting it into the github would be that people can subscribe and get research updates<br>sarang&gt; That’s a good point<br>sarang&gt; surae ran his in r/monero in the same way<br>parasew[m]&gt; also there was a forum-update (or remake) planned, no?<br>rehrar&gt; Forum to be scrapped<br>rehrar&gt; FFS is going to be integrated into the site proper<br>rehrar&gt; you can get a preview at getmonero.org/forum-funding-system for how it’s going to look * TinusMars (54c0d41e@gateway/web/freenode/ip.84.192.212.30) has joined<br>surae&gt; ok, we’ll just keep pestering rehrar behidn the scenes<br>rehrar&gt; Serhack and I will be looking at getting that finished up hopefully in the next month<br>parasew[m]&gt; although it’s technically not ‘forum funding’ anymore :) * Hfiiejdgjurirhfa (b84bd43e@gateway/web/freenode/ip.184.75.212.62) has joined<br>rehrar&gt; Forum still works I think, based off the definition<br>msvb-lab&gt; Was down for a bit this week wasn’t it?<br>sarang&gt; rehrar that new update looks extremely legit<br>_Slack&gt;<br>serhack&gt; rehrar yeah!<br>parasew[m]&gt; austria monero workgroup can also help w site updates (@serhack, @rehrar)<br>sarang&gt; I just creamed my design pants looking at it =p<br>_Slack&gt;<br>serhack&gt; great parasew[m]<br>rehrar&gt; I’ll contact you parasew[m]<br>_Slack&gt;<br>serhack&gt; I come to austria every year :slightly_smiling_face:<br>sarang&gt; Maybe rename it something like “community funding system” to stress the group nature of it<br>rehrar&gt; Alright, can we move on to the next point? It may not take super long because of the absences, but we’ll see. We’<br>parasew[m]&gt; sarang: very good idea imho, also points more to community efforts<br>rehrar&gt; Oops.<br>ArticMine&gt; I have an item <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/85">https://github.com/monero-project/meta/issues/85</a><br>ArticMine&gt; Project licensing. This needs input from devs and the community * dnaleor (<del><a href="mailto:&#100;&#x6e;&#x61;&#108;&#x65;&#111;&#114;&#64;&#55;&#56;&#45;&#x32;&#51;&#x2d;&#x37;&#x34;&#x2d;&#55;&#56;&#x2e;&#97;&#99;&#99;&#x65;&#x73;&#115;&#46;&#116;&#x65;&#x6c;&#101;&#x6e;&#x65;&#x74;&#x2e;&#x62;&#x65;">&#100;&#x6e;&#x61;&#108;&#x65;&#111;&#114;&#64;&#55;&#56;&#45;&#x32;&#51;&#x2d;&#x37;&#x34;&#x2d;&#55;&#56;&#x2e;&#97;&#99;&#99;&#x65;&#x73;&#115;&#46;&#116;&#x65;&#x6c;&#101;&#x6e;&#x65;&#x74;&#x2e;&#x62;&#x65;</a>) has joined<br>parasew[m]&gt; wow, this is a rather huge topic<br>ArticMine&gt; It is about informing So the conversation can take place in GitHub<br>rehrar&gt; Thanks ArticMine. Super important for sure.<br>sarang&gt; fluffypony brings up a good point about relicensing and the work it takes to contact contributors<br>ArticMine&gt; That is one of the issues<br>moneromooo&gt; There is no relicensing AFAIK.<br>moneromooo&gt; LMDB itself is relicensing. Not monero.<br>ArticMine&gt; But it impact Monero<br>moneromooo&gt; And monero can use the same licence as it used before.<br>rehrar&gt; Right, so the conversation has since turned into a couple different questions:<br>rehrar&gt; 1. Should Monero relicense to a dual license?<br>rehrar&gt; 2. Should Monero have dependencies that are not completely permissive<br>sarang&gt; ah ok<br>rehrar&gt; as is my understanding anyway<br>moneromooo&gt; 2 is leading.<br>sarang&gt; So the LMDB switch would _not_ require contacting contribs? * spedex (</del><a href="mailto:&#75;&#x61;&#x6b;&#x65;&#64;&#x64;&#x73;&#x6c;&#45;&#104;&#x6b;&#105;&#x62;&#110;&#103;&#x32;&#50;&#x2d;&#53;&#x34;&#x66;&#97;&#97;&#x37;&#x2d;&#51;&#52;&#46;&#x64;&#104;&#x63;&#112;&#x2e;&#105;&#x6e;&#101;&#x74;&#46;&#x66;&#105;">&#75;&#x61;&#x6b;&#x65;&#64;&#x64;&#x73;&#x6c;&#45;&#104;&#x6b;&#105;&#x62;&#110;&#103;&#x32;&#50;&#x2d;&#53;&#x34;&#x66;&#97;&#97;&#x37;&#x2d;&#51;&#52;&#46;&#x64;&#104;&#x63;&#112;&#x2e;&#105;&#x6e;&#101;&#x74;&#46;&#x66;&#105;</a>) has joined<br>ArticMine&gt; It is more complex than that, if the dependencies affect consensus code<br>rehrar&gt; ah yes. Good clarification ArticMine. Sorry about that.<br>ArticMine&gt; This is a critcal part of smooth’s concerns<br>ArticMine&gt; Way to complex to deal with here<br>rehrar&gt; Right, so give it a read if you haven’t already and make your opinion known. :)<br>rehrar&gt; Let’s move on to: Code + ticket discussion / Q &amp; A<br>ArticMine&gt; exactly<br>rehrar&gt; Again, with not so many people around, this may not be a huge topic of discussion, but it’s there if someone wants to discuss something. * dnaleor has quit (Quit: Leaving)<br>rehrar&gt; No? Alright. Then we can move on to the next point: Purism integration<br>rehrar&gt; This is something that’s happened recently that’s very exciting that I wanted to share with you all and get dev opinions on. * Tom_Cruise (<del><a href="mailto:&#x54;&#111;&#x6d;&#x40;&#54;&#x39;&#46;&#49;&#x32;&#x2e;&#56;&#48;&#46;&#49;&#52;&#x37;&#46;&#x61;&#100;&#x73;&#108;&#46;&#x69;&#x6e;&#x65;&#x74;&#x2d;&#116;&#101;&#x6c;&#101;&#x63;&#111;&#x6d;&#46;&#111;&#114;&#103;">&#x54;&#111;&#x6d;&#x40;&#54;&#x39;&#46;&#49;&#x32;&#x2e;&#56;&#48;&#46;&#49;&#52;&#x37;&#46;&#x61;&#100;&#x73;&#108;&#46;&#x69;&#x6e;&#x65;&#x74;&#x2d;&#116;&#101;&#x6c;&#101;&#x63;&#111;&#x6d;&#46;&#111;&#114;&#103;</a>) has joined<br>rehrar&gt; for those who don’t know, <a target="_blank" rel="noopener" href="https://puri.sm/">https://puri.sm</a> is a company that sells open source laptops (hardware and software) and is currently doing a crowdfunding campaign for mobile phones also<br>rehrar&gt; a member of the Reddit community contacted them asking if they would accept Monero for their goods (they accept BTC now) * bule has quit (Ping timeout: 248 seconds)<br>rehrar&gt; and they were pretty enthusiastic about the idea. I followed up with them, and spoke with the founder and CEO, Todd, and had a video conference with him<br>xmrmatterbridge&gt;<br>sgp&gt; Awesome!<br>rehrar&gt; he is not only interested in accepting Monero for their laptops and phones, but also integrating Monero into their Debian based operating system (PureOS) by default<br>endogenic&gt; nice<br>rehrar&gt; we spoke at length about different cryptos, and he believes that Monero aligns the closest with Purism beliefs of digital privacy rights<br>parasew[m]&gt; very nice!<br>rehrar&gt; He also says that many of his devs also push to Debian, so he had discussed with me that if they integate Monero into PureOS, they would see about trying to push into Debian as well<br>ArticMine&gt; This is excellent. The one thing to watch is that Monero as a software dependency can become stale real fast<br>ArticMine&gt; So we have to work very closely with out downstream on this<br>endogenic&gt; that’s a great point<br>ferretinjapan&gt; sweet!<br>rehrar&gt; Yes, I’ve spoken with ArticMine about these things, and have since emailed Todd about the concerns. Waiting to hear back from him.<br>rehrar&gt; Sometime soon he is hoping to make a Purism press release about the Monero integration. I’ll be helping with that, so be looking out for it.<br>rehrar&gt; It would be helpful from anyone in the community with PureOS to test the Monero GUI on it and see if there’s any issues.<br>rehrar&gt; <a target="_blank" rel="noopener" href="https://pureos.net/">https://pureos.net/</a><br>ArticMine&gt; Unfortunately I have to leave early today<br>sarang&gt; This is a great development<br>rehrar&gt; Bye ArticMine! Thanks.<br>bigreddmachine&gt; rehrar, i’ll try to spin up a VM with pureos this week and let you know how it goes.<br>rehrar&gt; Thanks bigreddmachine!<br>rehrar&gt; Their mobile offering is still more than half a year away (it’s being crowdfunded right now)<br>rehrar&gt; but atm our GUI is (As far as I understand it) functional on mobile phones, but not optimized for it.<br>rehrar&gt; But that’s for Android, right? * timothy (</del>tredaelli@redhat/timothy) has joined<br>rehrar&gt; (their phones will also have PureOS)<br>moneromooo&gt; That answers why they didn’t use Qubes…<br>rehrar&gt; Qubes is ‘partnered’ with them and guaranteed to work on their systems<br>rehrar&gt; <a target="_blank" rel="noopener" href="https://www.qubes-os.org/news/2015/12/09/purism-partnership/">https://www.qubes-os.org/news/2015/12/09/purism-partnership/</a><br>unknownids&gt; if you order from them you can choose a USB with qubes on it<br>rehrar&gt; well, one of their systems anyways<br>timothy&gt; qubes is “strange”<br>timothy&gt; it stil uses xen<br>rehrar&gt; Well, that’s all from me about that. If anyone has any other things to say about it, we can discuss it after. Let’s wrap up. :)<br>rehrar&gt; 5. Any additional meeting items<br>rehrar&gt; I’ll leave this open for a couple of minutes.<br>bigreddmachine&gt; anyone know how many eyes have looked at monerujo? wondering if it’s been audited or anything, as I’ve seen people start recommending it * Tom_Cruise has quit (Ping timeout: 240 seconds)<br>moneromooo&gt; Probably an even number.<br>parasew[m]&gt; just as a final note: 2 events in december - “Monero Month” in Vienna with the preparations of ccc and monero meetup, monero vienna workgroup ( seperately discussed in #monero-ccc )<br>bigreddmachine&gt; :)<br>parasew[m]&gt; and CCC itself: we need a prototype programm for the 34C3, planned is to create a joint larger meta-assemby with bitcoin-assembly and riat-assembly.<br>parasew[m]&gt; if anyone cares to help plan, etc. also in #monero-ccc<br>moneromooo&gt; If anyone want to test the multisig stuff, feel free. It’s about a half dozen PRs from the earliest one on github.<br>moneromooo&gt; Or review.<br>msvb-lab&gt; bigreddmachine: Monerujo is available on the Google Play Store, since this week I think.<br>bigreddmachine&gt; msvb-lab, yes, I know<br>msvb-lab&gt; That’s probably why you’re asking. I have the same curiosity in any case.<br>xmrmatterbridge&gt;<br>sgp&gt; Can we have all the IRC channels relayed to Mattermost? Only a handful are<br>rehrar&gt; What other channels do you want?<br>dEBRUYNE&gt;<br>rehrar&gt; But that’s for Android, right?<br>= iOS too and we can probably make it work with other operating systems.<br>rehrar&gt; Awesome dEBRUYNE! Thanks. :)<br>rehrar&gt; Alright we need to wrap up.<br>rehrar&gt; 6. Confirm next meeting date/time<br>xmrmatterbridge&gt;<br>sgp&gt; @rehrar I made a list on Taiga. Can’t remember on the top of my head<br>rehrar&gt; October 15th, same time?<br>rehrar&gt; ok, thanks sgp<br>rehrar&gt; Ok. That’s it guys. Thanks so much! :) Have a good weekend. No Kovri meeting (they’re moving to Fridays)</p>
+<p>完整會議紀錄：<br>rehrar&gt; Here’s the agenda for today: <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/122">https://github.com/monero-project/meta/issues/122</a><br>endogenic&gt; to get you present<br>rehrar&gt; 1. Greetings<br>DaveyJones&gt; vtnerd it’s just so people that might be interested don’t miss it on a lazy sunday ^ ^<br>vtnerd&gt; yeah, ok thats what I thought, so ahead of the game then<br>parasew[m]&gt; hi all!<br>rehrar&gt; heyo everyone!<br>endogenic&gt; naturally<br>tewinget&gt; I’m here-ish, but the only input I have is that the thing that’s been taking up most of my time is finished now. &gt;<em>&gt;<br>msvb-lab&gt; Hello.<br>_Slack&gt;<br>serhack&gt; hey<br>_Slack&gt;<br>serhack&gt; Hi<br>rehrar&gt; Bit of a small crowd today, but that’s fine.<br>rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>rehrar&gt; Anyone care to give an update? * moneo</em> (6dc9867e@gateway/web/freenode/ip.109.201.134.126) has joined<br>parasew[m]&gt; haxx0r put a ruby-library online, its at <a target="_blank" rel="noopener" href="https://github.com/krtschmr/monero">https://github.com/krtschmr/monero</a> ( i am helping also)<br>surae&gt; howdy<br>rehrar&gt; I don’t see tons of activity in the repos, it could be that everyone is working on super secret projects?<br>john_alan&gt; The MRL has been busy from the updates I read<br>john_alan&gt; impressive stuff<br>john_alan&gt; Any update there?<br>moneo_&gt; hey guys, I started developing a small monero client, and stumbled upon a problem: trying to manually fetch some jobs with the _getjob_ method, I only get empty jobs as a respond<br>surae&gt; MRL put out our 2nd quarter roadmap, Sarang and I are working in person together for the next few days. we are nearing completion on multisig paper, subaddress paper<br>surae&gt; sarang has been working on a new format for the MRL bulletin<br>moneo_&gt; I’m querying xmrpool.net, an implementation from Snipa * ErCiccione (<del><a href="mailto:&#69;&#x72;&#x43;&#x69;&#99;&#99;&#x69;&#111;&#x6e;&#64;&#49;&#x30;&#57;&#46;&#49;&#x36;&#51;&#x2e;&#50;&#51;&#52;&#46;&#x31;&#52;&#50;">&#69;&#x72;&#x43;&#x69;&#99;&#99;&#x69;&#111;&#x6e;&#64;&#49;&#x30;&#57;&#46;&#49;&#x36;&#51;&#x2e;&#50;&#51;&#52;&#46;&#x31;&#52;&#50;</a>) has joined<br>rehrar&gt; moneo_ we’re in a dev meeting right now man, you’re welcome to join. It ends in about an hour. * eyejay_3 has quit (Quit: Connection closed for inactivity) * bigreddmachine (</del>bigreddma@2601:281:8000:db60:5c32:1920:b458:c88d) has joined<br>john_alan&gt; @surae sounds impressive, is that ruffCT multisig?<br>_Slack&gt;<br>serhack&gt; monero integrations are going well :slightly_smiling_face:<br>rehrar&gt; sarang if you need help with formatting, shoot me a message. I’m down to get involved<br>sarang&gt; rehrar I’ll definitely do that<br>sarang&gt; It’s basically down to proper author/affiliation format * noswap-BNC (<del><a href="mailto:&#x6e;&#111;&#x73;&#119;&#x61;&#x70;&#x40;&#49;&#x30;&#x33;&#46;&#50;&#49;&#x37;&#x2e;&#49;&#x35;&#x32;&#x2e;&#50;&#x30;">&#x6e;&#111;&#x73;&#119;&#x61;&#x70;&#x40;&#49;&#x30;&#x33;&#46;&#50;&#49;&#x37;&#x2e;&#49;&#x35;&#x32;&#x2e;&#50;&#x30;</a>) has joined<br>ferretinjapan&gt; rehrar, o/<br>vtnerd&gt; I posted this in #monero-research-lab yesterday -&gt; <a target="_blank" rel="noopener" href="https://gist.github.com/vtnerd/0337f7daf71b33d945a984171c478bca">https://gist.github.com/vtnerd/0337f7daf71b33d945a984171c478bca</a> * TinusMars has quit (Ping timeout: 260 seconds)<br>vtnerd&gt; its a utility for comparing various wallet-scanning performance improvement techniques and crypto libs<br>moneo_&gt; sorry rehrar, will ask later in that case.<br>vtnerd&gt; it was part for mymonero stuff, part for MRL info on using curve25519<br>surae&gt; vtnerd, you are absolutely awesome<br>bigreddmachine&gt; moneo_ - try #monero-pools<br>rehrar&gt; no problem moneo_, thanks for understanding<br>vtnerd&gt; the most interesting result is trying to get spend-public decompression into mainline - it should improve wallet performance without any crypto lib changes<br>vtnerd&gt; amd64-51-30k (crypto lib not in mainline) improves by ~12%, I will know shortly how much ref10 (monero mainline) improves with this technique<br>vtnerd&gt; unfortunately this would require a re-arrangement of code in src/crypto, but the changes should be easy to audit<br>vtnerd&gt; (the amd64-51-30k variant requires not changes to src/crypto)<br>surae&gt; what’s interesting about that, is there is a non-linear trade-off in verification time and blockchain space<br>vtnerd&gt; and thats probabyl the end of relevant material for this meeting …<br>surae&gt; that 12% improvement might allow us some non-trivial ring size boosts<br>vtnerd&gt; well the point de-compression is separate from curve25519<br>vtnerd&gt; so we could actually do _both_<br>surae&gt; yeesh<br>bigreddmachine&gt; vtnerd, I thought amd64-51-30k is built into both supercop and nacl, and that Monero uses supercop?<br>vtnerd&gt; basically for _every_ output we currently decompress (y, xbit) into -&gt;(x,y,z,t)<br>vtnerd&gt; that only needs to be done once * braveh4rt has quit (Quit: <a target="_blank" rel="noopener" href="http://www.kiwiirc.com/">http://www.kiwiirc.com/</a> - A hand crafted IRC client)<br>vtnerd&gt; monero does not use supercop, its all embedded. its some re-arranged version of ref10 from supercop<br>bigreddmachine&gt; ahhh okay.<br>bigreddmachine&gt; so it selected pieces from supercop. makes sense.<br>vtnerd&gt; I have a PR which uses two amd64 variants from supercop with minimal changes (to work with position independent binaries)<br>vtnerd&gt; fluffypony created a separate repo for this to track changes to the crypto separate from our usage<br>bigreddmachine&gt; i see, thanks.<br>vtnerd&gt; so that PR needs updating to reflect that, plus this benchmark utility (with the curve25519 removed) will get rolled into that so users can determine which is faster on their machine easily<br>vtnerd&gt; oh! and curve25519 has neon implementations for arm … so theres that too! probably just for hyc though haha<br>msvb-lab&gt; vtner: We’re interested in MCU hardware implementations of dh25519 and curve25519 in case you come across any.<br>msvb-lab&gt; Fat chance though.<br>rehrar&gt; Thanks vtnerd! Anyone else have anything to report of the last couple of weeks? * dnaleor has quit (Quit: Leaving) * bule (</del>bule@gateway/tor-sasl/bule) has joined<br>sarang&gt; I put out my monthly report (less of a dev thing, more of a research update), and plan to post the subaddress paper today w/ surae once we have the formatting all purdy<br>sarang&gt; Also researching new developments in aggregate signatures<br>surae&gt; oh, sarang and I are experiencing trouble with the forums still<br>bigreddmachine&gt; Not something I did, but the Monerujo Android Wallet left beta. Anyone know if anyone’s audited the codebase?<br>sarang&gt; Yes, true. After posting a comment to my original FFS post, it no longer works<br>surae&gt; makes it hard for funding posts, etc… and we were hoping that MRL could get a suite of e-mail addresses or something<br>endogenic&gt; hm i wonder if it’s related to what just happened<br>parasew[m]&gt; surae: sarang - why not post to MRL github and then link it in /r/monero for now?<br>sarang&gt; I put the direct text into r/monero just now due to the FFS failure<br>parasew[m]&gt; the good thing about putting it into the github would be that people can subscribe and get research updates<br>sarang&gt; That’s a good point<br>sarang&gt; surae ran his in r/monero in the same way<br>parasew[m]&gt; also there was a forum-update (or remake) planned, no?<br>rehrar&gt; Forum to be scrapped<br>rehrar&gt; FFS is going to be integrated into the site proper<br>rehrar&gt; you can get a preview at getmonero.org/forum-funding-system for how it’s going to look * TinusMars (54c0d41e@gateway/web/freenode/ip.84.192.212.30) has joined<br>surae&gt; ok, we’ll just keep pestering rehrar behidn the scenes<br>rehrar&gt; Serhack and I will be looking at getting that finished up hopefully in the next month<br>parasew[m]&gt; although it’s technically not ‘forum funding’ anymore :) * Hfiiejdgjurirhfa (b84bd43e@gateway/web/freenode/ip.184.75.212.62) has joined<br>rehrar&gt; Forum still works I think, based off the definition<br>msvb-lab&gt; Was down for a bit this week wasn’t it?<br>sarang&gt; rehrar that new update looks extremely legit<br>_Slack&gt;<br>serhack&gt; rehrar yeah!<br>parasew[m]&gt; austria monero workgroup can also help w site updates (@serhack, @rehrar)<br>sarang&gt; I just creamed my design pants looking at it =p<br>_Slack&gt;<br>serhack&gt; great parasew[m]<br>rehrar&gt; I’ll contact you parasew[m]<br>_Slack&gt;<br>serhack&gt; I come to austria every year :slightly_smiling_face:<br>sarang&gt; Maybe rename it something like “community funding system” to stress the group nature of it<br>rehrar&gt; Alright, can we move on to the next point? It may not take super long because of the absences, but we’ll see. We’<br>parasew[m]&gt; sarang: very good idea imho, also points more to community efforts<br>rehrar&gt; Oops.<br>ArticMine&gt; I have an item <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/85">https://github.com/monero-project/meta/issues/85</a><br>ArticMine&gt; Project licensing. This needs input from devs and the community * dnaleor (<del><a href="mailto:&#100;&#x6e;&#97;&#x6c;&#x65;&#x6f;&#114;&#64;&#x37;&#56;&#45;&#x32;&#x33;&#x2d;&#55;&#52;&#45;&#55;&#x38;&#46;&#x61;&#99;&#99;&#x65;&#x73;&#115;&#46;&#x74;&#x65;&#x6c;&#101;&#x6e;&#101;&#116;&#46;&#x62;&#101;">&#100;&#x6e;&#97;&#x6c;&#x65;&#x6f;&#114;&#64;&#x37;&#56;&#45;&#x32;&#x33;&#x2d;&#55;&#52;&#45;&#55;&#x38;&#46;&#x61;&#99;&#99;&#x65;&#x73;&#115;&#46;&#x74;&#x65;&#x6c;&#101;&#x6e;&#101;&#116;&#46;&#x62;&#101;</a>) has joined<br>parasew[m]&gt; wow, this is a rather huge topic<br>ArticMine&gt; It is about informing So the conversation can take place in GitHub<br>rehrar&gt; Thanks ArticMine. Super important for sure.<br>sarang&gt; fluffypony brings up a good point about relicensing and the work it takes to contact contributors<br>ArticMine&gt; That is one of the issues<br>moneromooo&gt; There is no relicensing AFAIK.<br>moneromooo&gt; LMDB itself is relicensing. Not monero.<br>ArticMine&gt; But it impact Monero<br>moneromooo&gt; And monero can use the same licence as it used before.<br>rehrar&gt; Right, so the conversation has since turned into a couple different questions:<br>rehrar&gt; 1. Should Monero relicense to a dual license?<br>rehrar&gt; 2. Should Monero have dependencies that are not completely permissive<br>sarang&gt; ah ok<br>rehrar&gt; as is my understanding anyway<br>moneromooo&gt; 2 is leading.<br>sarang&gt; So the LMDB switch would _not_ require contacting contribs? * spedex (</del><a href="mailto:&#75;&#97;&#x6b;&#101;&#x40;&#100;&#x73;&#x6c;&#x2d;&#104;&#107;&#105;&#98;&#110;&#103;&#x32;&#50;&#x2d;&#x35;&#x34;&#102;&#97;&#x61;&#x37;&#45;&#51;&#52;&#x2e;&#x64;&#x68;&#99;&#112;&#46;&#x69;&#x6e;&#101;&#116;&#x2e;&#102;&#x69;">&#75;&#97;&#x6b;&#101;&#x40;&#100;&#x73;&#x6c;&#x2d;&#104;&#107;&#105;&#98;&#110;&#103;&#x32;&#50;&#x2d;&#x35;&#x34;&#102;&#97;&#x61;&#x37;&#45;&#51;&#52;&#x2e;&#x64;&#x68;&#99;&#112;&#46;&#x69;&#x6e;&#101;&#116;&#x2e;&#102;&#x69;</a>) has joined<br>ArticMine&gt; It is more complex than that, if the dependencies affect consensus code<br>rehrar&gt; ah yes. Good clarification ArticMine. Sorry about that.<br>ArticMine&gt; This is a critcal part of smooth’s concerns<br>ArticMine&gt; Way to complex to deal with here<br>rehrar&gt; Right, so give it a read if you haven’t already and make your opinion known. :)<br>rehrar&gt; Let’s move on to: Code + ticket discussion / Q &amp; A<br>ArticMine&gt; exactly<br>rehrar&gt; Again, with not so many people around, this may not be a huge topic of discussion, but it’s there if someone wants to discuss something. * dnaleor has quit (Quit: Leaving)<br>rehrar&gt; No? Alright. Then we can move on to the next point: Purism integration<br>rehrar&gt; This is something that’s happened recently that’s very exciting that I wanted to share with you all and get dev opinions on. * Tom_Cruise (<del><a href="mailto:&#x54;&#111;&#109;&#x40;&#54;&#57;&#x2e;&#x31;&#50;&#46;&#x38;&#x30;&#x2e;&#x31;&#52;&#x37;&#x2e;&#x61;&#100;&#115;&#108;&#46;&#105;&#110;&#x65;&#116;&#x2d;&#x74;&#101;&#108;&#101;&#99;&#111;&#109;&#46;&#111;&#x72;&#103;">&#x54;&#111;&#109;&#x40;&#54;&#57;&#x2e;&#x31;&#50;&#46;&#x38;&#x30;&#x2e;&#x31;&#52;&#x37;&#x2e;&#x61;&#100;&#115;&#108;&#46;&#105;&#110;&#x65;&#116;&#x2d;&#x74;&#101;&#108;&#101;&#99;&#111;&#109;&#46;&#111;&#x72;&#103;</a>) has joined<br>rehrar&gt; for those who don’t know, <a target="_blank" rel="noopener" href="https://puri.sm/">https://puri.sm</a> is a company that sells open source laptops (hardware and software) and is currently doing a crowdfunding campaign for mobile phones also<br>rehrar&gt; a member of the Reddit community contacted them asking if they would accept Monero for their goods (they accept BTC now) * bule has quit (Ping timeout: 248 seconds)<br>rehrar&gt; and they were pretty enthusiastic about the idea. I followed up with them, and spoke with the founder and CEO, Todd, and had a video conference with him<br>xmrmatterbridge&gt;<br>sgp&gt; Awesome!<br>rehrar&gt; he is not only interested in accepting Monero for their laptops and phones, but also integrating Monero into their Debian based operating system (PureOS) by default<br>endogenic&gt; nice<br>rehrar&gt; we spoke at length about different cryptos, and he believes that Monero aligns the closest with Purism beliefs of digital privacy rights<br>parasew[m]&gt; very nice!<br>rehrar&gt; He also says that many of his devs also push to Debian, so he had discussed with me that if they integate Monero into PureOS, they would see about trying to push into Debian as well<br>ArticMine&gt; This is excellent. The one thing to watch is that Monero as a software dependency can become stale real fast<br>ArticMine&gt; So we have to work very closely with out downstream on this<br>endogenic&gt; that’s a great point<br>ferretinjapan&gt; sweet!<br>rehrar&gt; Yes, I’ve spoken with ArticMine about these things, and have since emailed Todd about the concerns. Waiting to hear back from him.<br>rehrar&gt; Sometime soon he is hoping to make a Purism press release about the Monero integration. I’ll be helping with that, so be looking out for it.<br>rehrar&gt; It would be helpful from anyone in the community with PureOS to test the Monero GUI on it and see if there’s any issues.<br>rehrar&gt; <a target="_blank" rel="noopener" href="https://pureos.net/">https://pureos.net/</a><br>ArticMine&gt; Unfortunately I have to leave early today<br>sarang&gt; This is a great development<br>rehrar&gt; Bye ArticMine! Thanks.<br>bigreddmachine&gt; rehrar, i’ll try to spin up a VM with pureos this week and let you know how it goes.<br>rehrar&gt; Thanks bigreddmachine!<br>rehrar&gt; Their mobile offering is still more than half a year away (it’s being crowdfunded right now)<br>rehrar&gt; but atm our GUI is (As far as I understand it) functional on mobile phones, but not optimized for it.<br>rehrar&gt; But that’s for Android, right? * timothy (</del>tredaelli@redhat/timothy) has joined<br>rehrar&gt; (their phones will also have PureOS)<br>moneromooo&gt; That answers why they didn’t use Qubes…<br>rehrar&gt; Qubes is ‘partnered’ with them and guaranteed to work on their systems<br>rehrar&gt; <a target="_blank" rel="noopener" href="https://www.qubes-os.org/news/2015/12/09/purism-partnership/">https://www.qubes-os.org/news/2015/12/09/purism-partnership/</a><br>unknownids&gt; if you order from them you can choose a USB with qubes on it<br>rehrar&gt; well, one of their systems anyways<br>timothy&gt; qubes is “strange”<br>timothy&gt; it stil uses xen<br>rehrar&gt; Well, that’s all from me about that. If anyone has any other things to say about it, we can discuss it after. Let’s wrap up. :)<br>rehrar&gt; 5. Any additional meeting items<br>rehrar&gt; I’ll leave this open for a couple of minutes.<br>bigreddmachine&gt; anyone know how many eyes have looked at monerujo? wondering if it’s been audited or anything, as I’ve seen people start recommending it * Tom_Cruise has quit (Ping timeout: 240 seconds)<br>moneromooo&gt; Probably an even number.<br>parasew[m]&gt; just as a final note: 2 events in december - “Monero Month” in Vienna with the preparations of ccc and monero meetup, monero vienna workgroup ( seperately discussed in #monero-ccc )<br>bigreddmachine&gt; :)<br>parasew[m]&gt; and CCC itself: we need a prototype programm for the 34C3, planned is to create a joint larger meta-assemby with bitcoin-assembly and riat-assembly.<br>parasew[m]&gt; if anyone cares to help plan, etc. also in #monero-ccc<br>moneromooo&gt; If anyone want to test the multisig stuff, feel free. It’s about a half dozen PRs from the earliest one on github.<br>moneromooo&gt; Or review.<br>msvb-lab&gt; bigreddmachine: Monerujo is available on the Google Play Store, since this week I think.<br>bigreddmachine&gt; msvb-lab, yes, I know<br>msvb-lab&gt; That’s probably why you’re asking. I have the same curiosity in any case.<br>xmrmatterbridge&gt;<br>sgp&gt; Can we have all the IRC channels relayed to Mattermost? Only a handful are<br>rehrar&gt; What other channels do you want?<br>dEBRUYNE&gt;<br>rehrar&gt; But that’s for Android, right?<br>= iOS too and we can probably make it work with other operating systems.<br>rehrar&gt; Awesome dEBRUYNE! Thanks. :)<br>rehrar&gt; Alright we need to wrap up.<br>rehrar&gt; 6. Confirm next meeting date/time<br>xmrmatterbridge&gt;<br>sgp&gt; @rehrar I made a list on Taiga. Can’t remember on the top of my head<br>rehrar&gt; October 15th, same time?<br>rehrar&gt; ok, thanks sgp<br>rehrar&gt; Ok. That’s it guys. Thanks so much! :) Have a good weekend. No Kovri meeting (they’re moving to Fridays)</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/10/02/devmeeting-20171001/" data-id="cmxju7gak001v25m2eqe1f08p" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/10/02/devmeeting-20171001/" data-id="cmxk3enu8001v29m28g2rh2ji" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/FFS/" rel="tag">FFS</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Monero-Research-Lab/" rel="tag">Monero Research Lab</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Subaddresses/" rel="tag">Subaddresses</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" rel="tag">手機錢包</a></li></ul>
@@ -265,15 +265,22 @@
     return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
   }
 
-  function formatEtaRange(p50, p90, capped) {
-    if (!isFinite(p50) || p50 < 0) return "--";
+  function formatEtaMinutes(min) {
+    if (min >= 60) return formatHourMin(min);
+    var val = min < 10 ? min.toFixed(1) : String(Math.round(min));
+    return val + " 分鐘";
+  }
+
+  function formatEtaRange(lowMin, highMin, capped) {
+    if (!isFinite(lowMin) || lowMin < 0) return "--";
     if (capped) {
-      return "超過 " + (p50 >= 60 ? formatHourMin(p50) : Math.round(p50) + " 分鐘");
+      return "超過 " + formatEtaMinutes(Math.round(lowMin));
     }
-    var low = Math.max(1, Math.round(p50));
-    var high = isFinite(p90) ? Math.max(low, Math.ceil(p90)) : low;
+    var low = Math.max(1, Math.round(lowMin));
+    var high = isFinite(highMin) ? Math.max(low, Math.round(highMin)) : low;
     if (high >= 60) {
-      return "約 " + formatHourMin(p50) + " 確認";
+      if (low === high) return "約 " + formatEtaMinutes(low) + "確認";
+      return "約 " + formatEtaMinutes(low) + " – " + formatEtaMinutes(high) + "確認";
     }
     if (low === high) {
       return "約 " + low + " 分鐘確認";
@@ -295,13 +302,14 @@
     recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
 
     if (recTier) {
-      etaMainEl.textContent = formatEtaRange(Number(recTier.p50_min), Number(recTier.p90_min), Boolean(recTier.capped));
+      var recLow = Number(recTier.mean_min) || Number(recTier.p50_min);
+      etaMainEl.textContent = formatEtaRange(recLow, Number(recTier.p90_min), Boolean(recTier.capped));
       var feeXmr = Number(recTier.typical_fee_xmr);
       var twdRate = payload.price && Number(payload.price.twd);
       if (isFinite(feeXmr) && feeXmr > 0) {
         if (isFinite(twdRate) && twdRate > 0) {
           var feeTwd = feeXmr * twdRate;
-          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 1 ? "NT$" + feeTwd.toFixed(2) : "NT$" + feeTwd.toFixed(1);
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 10 ? "NT$" + feeTwd.toFixed(1) : "NT$" + Math.round(feeTwd).toLocaleString("en-US");
           etaSubEl.textContent = "預估單筆手續費約 " + twdText;
         } else {
           etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
@@ -332,6 +340,196 @@
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (json) { if (json) render(json); })
       .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">公共節點狀態</h3>
+  <div class="widget xmr-nodes-widget" id="xmr-nodes-widget" data-api="https://eta.xmr-tw.org/api/v1/nodes">
+    <ul class="xmr-nodes-list" data-role="list">
+      <li class="xmr-node-item is-checking" data-node-id="node1">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 1</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node1.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node1.xmr-tw.org:18081" aria-label="複製 Node 1 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="node2">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 2</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node2.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node2.xmr-tw.org:18081" aria-label="複製 Node 2 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="opennode">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>OpenNode</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">opennode.xmr-tw.org:18089</code>
+          <button type="button" class="xmr-node-copy" data-copy="opennode.xmr-tw.org:18089" aria-label="複製 OpenNode 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="testnet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Testnet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">testnet.xmr-tw.org:28081</code>
+          <button type="button" class="xmr-node-copy" data-copy="testnet.xmr-tw.org:28081" aria-label="複製 Testnet 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="stagenet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Stagenet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">stagenet.xmr-tw.org:38081</code>
+          <button type="button" class="xmr-node-copy" data-copy="stagenet.xmr-tw.org:38081" aria-label="複製 Stagenet 位址">複製</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="xmr-nodes-note" data-role="note" hidden></div>
+    <a class="xmr-eta-more" href="/nodes/">查看節點連線說明 →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-nodes-widget");
+  if (!root) return;
+
+  var apiUrl = root.getAttribute("data-api");
+
+  var noteEl = root.querySelector('[data-role="note"]');
+
+  function copyText(text, btn) {
+    function done() {
+      var orig = btn.textContent;
+      btn.textContent = "已複製";
+      btn.classList.add("is-copied");
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("is-copied");
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  root.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".xmr-node-copy") : null;
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy");
+    if (val) copyText(val, btn);
+  });
+
+  if (typeof window.fetch !== "function" || !apiUrl) return;
+
+  function setItemState(li, node) {
+    var state = node.status || "offline";
+    var isTest = node.network && node.network !== "mainnet";
+    li.className = "xmr-node-item is-" + state + (isTest ? " is-test" : "");
+
+    var stateEl = li.querySelector('[data-role="state"]');
+    var addrEl = li.querySelector('[data-role="addr"]');
+    var copyBtn = li.querySelector(".xmr-node-copy");
+
+    if (addrEl && node.address) {
+      addrEl.textContent = node.address;
+    }
+    if (copyBtn && node.address) {
+      copyBtn.setAttribute("data-copy", node.address);
+    }
+
+    if (!stateEl) return;
+    if (state === "online") {
+      stateEl.textContent = node.height ? "#" + Number(node.height).toLocaleString("en-US") : "在線";
+      var tip = "正常同步";
+      if (isFinite(Number(node.latency_ms)) && node.latency_ms !== null) {
+        tip += " · " + node.latency_ms + " ms";
+      }
+      stateEl.title = tip;
+    } else if (state === "syncing") {
+      stateEl.textContent = node.height_lag > 0 ? "落後 " + node.height_lag + " 塊" : "同步中";
+      stateEl.title = "節點同步中";
+    } else if (state === "checking") {
+      stateEl.textContent = "檢查中";
+      stateEl.title = "";
+    } else {
+      stateEl.textContent = "離線";
+      stateEl.title = "無法連線至節點 RPC";
+    }
+  }
+
+  function render(payload) {
+    var nodes = payload && payload.nodes;
+    if (!Array.isArray(nodes)) return;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var li = root.querySelector('[data-node-id="' + node.id + '"]');
+      if (li) setItemState(li, node);
+    }
+
+    if (noteEl) {
+      noteEl.hidden = true;
+      noteEl.textContent = "";
+    }
+  }
+
+  function showUnavailable() {
+    var items = root.querySelectorAll(".xmr-node-item");
+    for (var i = 0; i < items.length; i++) {
+      var isTest = items[i].classList.contains("is-test");
+      items[i].className = "xmr-node-item is-checking" + (isTest ? " is-test" : "");
+      var st = items[i].querySelector('[data-role="state"]');
+      if (st) st.textContent = "未知";
+    }
+    if (noteEl) {
+      noteEl.textContent = "暫時無法連線至狀態 API，節點可能維護中。";
+      noteEl.hidden = false;
+    }
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) {
+        if (json) render(json);
+        else showUnavailable();
+      })
+      .catch(function () {
+        showUnavailable();
+      });
   }
 
   load();

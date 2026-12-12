@@ -36,7 +36,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-2">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-4">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -124,12 +124,12 @@
 以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/article/monero_devmeeting_2018-08-26">https://monerobase.com/article/monero_devmeeting_2018-08-26</a> </li>
 </ul>
 <p>完整會議紀錄：</p>
-<p>1:00 PM rehrar&gt; Hello, meeting time. <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/269">https://github.com/monero-project/meta/issues/269</a><br>1:00 PM rehrar&gt; 1. Greetings<br>1:00 PM rehrar&gt; Anybody around?<br>1:00 PM pigeons&gt; H<br>1:00 PM pigeons&gt; i<br>1:00 PM jtgrassie&gt; Hi<br>1:00 PM rbrunner&gt; Hoi zäme<br>1:00 PM endogenic&gt; sort of<br>1:01 PM i2p-relay&gt; {-oneiric_} hola<br>1:01 PM +moneromooo&gt; hi<br>1:02 PM rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:02 PM rehrar&gt; Last meeting fell around the same time as Defcon, so I didn’t run one. Don’t know if another was had in my absence. But if not, then the timeline is the past month.<br>1:02 PM rbrunner&gt; There was none.<br>1:02 PM rehrar&gt; Just anything fun that they’ve worked on that people want to talk about?<br>1:03 PM jtgrassie&gt; I’ve been working on a c pool implmentation that hopefully one day we can move to the Monero project repo<br>1:04 PM jtgrassie&gt; Need help testing<br>1:04 PM ⇐ vikrant quit (uid315169@gateway/web/irccloud.com/x-yzcitzizvcvtotuf) Quit: Connection closed for inactivity<br>1:04 PM +moneromooo&gt; SChernykh posted his last CN2 mods. It’s going to be merged soon for testing. Last BP code is also going to be merged soon. There were also some more speedups, but those might not be merged before the fork.<br>1:05 PM endogenic&gt; we could use some help reviewing the light wallet PR<br>1:05 PM rbrunner&gt; So those CN2 mods will become the new PoW<br>1:05 PM +moneromooo&gt; Preliminary Trezor code from ph4r05.<br>1:05 PM endogenic&gt; PRs<br>1:05 PM rbrunner&gt; ?<br>1:05 PM jtgrassie&gt; Any updates on vtnerd’s MMS work?<br>1:05 PM endogenic&gt; no<br>1:05 PM endogenic&gt; it’s now on hold<br>1:05 PM endogenic&gt; we have to do the server first<br>1:06 PM +moneromooo&gt; Gamma fake out selection is now in.<br>1:06 PM jtgrassie&gt; endogenic: thx for heads up<br>1:06 PM rehrar&gt; moneromooo: that’s an update to the selection algo?<br>1:06 PM +moneromooo&gt; Some older PRs need reviewing to if they’re to be merged.<br>1:06 PM +moneromooo&gt; Yes.<br>1:07 PM endogenic&gt; jtgrassie: my design plan for messaging we more general and differently scalable than what people are thinking anyway<br>1:07 PM rehrar&gt; Cool! Can I pass that along to the PoW newsletter guys?<br>1:07 PM endogenic&gt; s/we/is/<br>1:07 PM jtgrassie&gt; great<br>1:07 PM +moneromooo&gt; Yes, there will likely be one more minor change but it’s going to be basically what SChernykh posted now.<br>1:08 PM i2p-relay&gt; {-oneiric_} moneromooo: which PRs need review?<br>1:08 PM rehrar&gt; Great, thanks.<br>1:08 PM rbrunner&gt; Well, regarding messaging and MMS, that’s me I would say, not vtnerd :) Although vtnerd gave me a lot of good advice about the general architecture<br>1:08 PM rbrunner&gt; Still working on it<br>1:08 PM +moneromooo&gt; The ones which aren’t reviewed, not marked DO NOT MERGE, and which are at least a few days old.<br>1:09 PM i2p-relay&gt; {-oneiric_} Ok, thanks, will take a look<br>1:09 PM +moneromooo&gt; 4147 4160 4208 at least.<br>1:09 PM rehrar&gt; Well, oneiric you can talk about those further if there are any questions on them<br>1:09 PM rehrar&gt; because up next we have: 3. Code + ticket discussion / Q &amp; A<br>1:10 PM rehrar&gt; beautiful how that works out, eh?<br>1:11 PM i2p-relay&gt; {-oneiric_} :) definitely<br>1:12 PM +moneromooo&gt; Once those two (CNv2 and BPs) are merged, testnet will reorg. Would be nice if people could run this and test a bit.<br>1:12 PM rbrunner&gt; How far back this time?<br>1:12 PM +moneromooo&gt; That should be… maybe tuesday.<br>1:12 PM +moneromooo&gt; 1.05e6 or so<br>1:12 PM rbrunner&gt; Should do this automatically now, right?<br>1:12 PM rbrunner&gt; I mean drop all the blocks<br>1:13 PM +moneromooo&gt; It won’t. You can drop thoe blocks with monero-blockchain-import, or export/import till the right height or a bit before.<br>1:14 PM → cardboardoranges joined (<del><a href="mailto:&#x63;&#97;&#x72;&#x64;&#x62;&#111;&#x61;&#114;&#100;&#64;&#x61;&#56;&#50;&#x2d;&#x31;&#x36;&#49;&#45;&#50;&#x31;&#48;&#45;&#49;&#56;&#x36;&#46;&#x61;&#100;&#115;&#108;&#46;&#x78;&#115;&#52;&#97;&#108;&#x6c;&#46;&#x6e;&#x6c;">&#x63;&#97;&#x72;&#x64;&#x62;&#111;&#x61;&#114;&#100;&#64;&#x61;&#56;&#50;&#x2d;&#x31;&#x36;&#49;&#45;&#50;&#x31;&#48;&#45;&#49;&#56;&#x36;&#46;&#x61;&#100;&#115;&#108;&#46;&#x78;&#115;&#52;&#97;&#108;&#x6c;&#46;&#x6e;&#x6c;</a>)<br>1:14 PM rbrunner&gt; So I mis-remember. I thought that was an improvement once, that it can automatically drop copious amounts of “wrong” blocks<br>1:15 PM +moneromooo&gt; It can, but not those.<br>1:15 PM rbrunner&gt; Not “wrong” enough then :)<br>1:15 PM rbrunner&gt; No problem of course<br>1:17 PM rehrar&gt; Alright, anything else?<br>1:17 PM rehrar&gt; Ok, it’s not on the agenda, because I’m pretty sure I know the answer, but what’s the word on the street of code freezes, tags, builds, etc.<br>1:18 PM rehrar&gt; ?<br>1:18 PM +moneromooo&gt; When it’s ready :)<br>1:18 PM rehrar&gt; Can I quote you on that?<br>1:18 PM +moneromooo&gt; Pony said he should be able to merge/reorg on tuesday. The fork will likely be 18 october.<br>1:19 PM rbrunner&gt; Word on monero-gui is that there is still a 0.12.4.0 on the way<br>1:19 PM rbrunner&gt; Despite the next hardfor approaching fast<br>1:19 PM rehrar&gt; Is that the same with CLI?<br>1:19 PM rehrar&gt; oh, wait, I understand<br>1:19 PM rehrar&gt; are there truth to these as of yet unsubstantiated rumors?<br>1:19 PM rehrar&gt; *is<br>1:19 PM rbrunner&gt; Which ones?<br>1:20 PM i2p-relay&gt; {-oneiric_} does 4147 still need review? it looks like stoffu already reviewed<br>1:21 PM +moneromooo&gt; I was imprecise. I meant a review alongside an OK.<br>1:21 PM rehrar&gt; the ones of 0.12.4.0<br>1:21 PM +moneromooo&gt; Assuming you did not find a bug of course.<br>1:22 PM rbrunner&gt; Well, Fluffypony said that on the gui channel, although without a date<br>1:22 PM i2p-relay&gt; {-oneiric_} Alright, I’ll start making my way through them then. Thanks moneromooo<br>1:22 PM +moneromooo&gt; Thanks.<br>1:22 PM rehrar&gt; ok :P well that’s that then<br>1:22 PM rehrar&gt; 4. Any additional meeting items<br>1:22 PM +moneromooo&gt; 4147 is in fact large and can wait. Small ones are better for you to look at.<br>1:23 PM +moneromooo&gt; We need either another pony or reproducible builds…<br>1:24 PM i2p-relay&gt; {-oneiric_} :) cloning ftw<br>1:24 PM rehrar&gt; moneromooo: is this something we should seriously bring to the core team?<br>1:24 PM rehrar&gt; I would be more than happy to do so.<br>1:25 PM +moneromooo&gt; TheCharlatan is supposed to be bring it, and did start already.<br>1:25 PM rehrar&gt; Well, I can’t make them make reproducible builds a thing, obviously<br>1:25 PM rehrar&gt; but I can talk with them about stepping up their build game<br>1:25 PM rbrunner&gt; Although that Charlatan is not often around, or are they?<br>1:26 PM rbrunner&gt; To hear about progress and/or problems on the way<br>1:26 PM +moneromooo&gt; If you think you can be succesful, sure.<br>1:26 PM rehrar&gt; Is there a particular skillset needed to get reproducible builds working?<br>1:26 PM pigeons&gt; TheCharlatan is pretty responsive<br>1:26 PM rehrar&gt; Does anyone have said skillset? And can we FFS it?<br>1:27 PM +moneromooo&gt; TheCharlatan’s skill set :)<br>1:27 PM jtgrassie&gt; As I recall TheCharlatan got quite a bit done on this already.<br>1:27 PM vtnerd&gt; its not easy rehrar, theres all kinds of shit in the code that are likely problematic<br>1:27 PM vtnerd&gt; even <strong>FILE</strong> should wreck reproducible AFAIK<br>1:28 PM rbrunner&gt; Could, you mean, not should?<br>1:28 PM +moneromooo&gt; It should not, in theory.<br>1:28 PM vtnerd&gt; it expands to the whole file path<br>1:28 PM rehrar&gt; Let’s pay TheCharlatan all the money<br>1:29 PM pigeons&gt; Last I heard he was running into some issues with the smartcard lib for the hardware wallets, which there is also a PR to replace<br>1:29 PM rbrunner&gt; Maybe somebody invite them to the next meeting? Would probably be an interesting meet<br>1:30 PM rbrunner&gt; I would love to hear a little more about it<br>1:30 PM rehrar&gt; do they usually hang out here?<br>1:30 PM pigeons&gt; yes<br>1:30 PM vtnerd&gt; ah, just put <strong>FILE</strong> in a fixed location for the build <code>/tmp/monero_build/...</code> would do it<br>1:30 PM vtnerd&gt; damn so many small things<br>1:31 PM +moneromooo&gt; Most of them are already taken care of by exiting tools.<br>1:31 PM rbrunner&gt; You mean some sort of post-processing?<br>1:34 PM rehrar&gt; I’ll give this a couple more minutes for more discussion. If there is none, we can move on. :)<br>1:34 PM +moneromooo&gt; If you’re asking about the reproducible builds, it’s typically down to setting up a known environment.<br>1:34 PM jtgrassie&gt; BTW 3430 is the PR TheCharlatan was/is working on<br>1:35 PM +moneromooo&gt; And that includes paths, libs, compiler, user uid/gid, clock…<br>1:35 PM +moneromooo&gt; Timezone, linker, archiver, other processing tools, arch.<br>1:36 PM +moneromooo&gt; If you’re unlucky, PRNG :)<br>1:36 PM → Tom_Cruise joined (</del><a href="mailto:&#x54;&#111;&#109;&#x40;&#99;&#x70;&#101;&#x2d;&#50;&#x34;&#45;&#x32;&#x34;&#x2d;&#49;&#51;&#51;&#45;&#x32;&#x33;&#x38;&#46;&#115;&#x6f;&#x63;&#97;&#x6c;&#46;&#x72;&#x65;&#x73;&#x2e;&#x72;&#114;&#46;&#x63;&#x6f;&#109;">&#x54;&#111;&#109;&#x40;&#99;&#x70;&#101;&#x2d;&#50;&#x34;&#45;&#x32;&#x34;&#x2d;&#49;&#51;&#51;&#45;&#x32;&#x33;&#x38;&#46;&#115;&#x6f;&#x63;&#97;&#x6c;&#46;&#x72;&#x65;&#x73;&#x2e;&#x72;&#114;&#46;&#x63;&#x6f;&#109;</a>)<br>1:37 PM rbrunner&gt; Fascinating stuff.<br>1:37 PM rehrar&gt; Alright. 5. Confirm next meeting date/time<br>1:38 PM rehrar&gt; Sept 9th? 17:00 UTC</p>
+<p>1:00 PM rehrar&gt; Hello, meeting time. <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/269">https://github.com/monero-project/meta/issues/269</a><br>1:00 PM rehrar&gt; 1. Greetings<br>1:00 PM rehrar&gt; Anybody around?<br>1:00 PM pigeons&gt; H<br>1:00 PM pigeons&gt; i<br>1:00 PM jtgrassie&gt; Hi<br>1:00 PM rbrunner&gt; Hoi zäme<br>1:00 PM endogenic&gt; sort of<br>1:01 PM i2p-relay&gt; {-oneiric_} hola<br>1:01 PM +moneromooo&gt; hi<br>1:02 PM rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:02 PM rehrar&gt; Last meeting fell around the same time as Defcon, so I didn’t run one. Don’t know if another was had in my absence. But if not, then the timeline is the past month.<br>1:02 PM rbrunner&gt; There was none.<br>1:02 PM rehrar&gt; Just anything fun that they’ve worked on that people want to talk about?<br>1:03 PM jtgrassie&gt; I’ve been working on a c pool implmentation that hopefully one day we can move to the Monero project repo<br>1:04 PM jtgrassie&gt; Need help testing<br>1:04 PM ⇐ vikrant quit (uid315169@gateway/web/irccloud.com/x-yzcitzizvcvtotuf) Quit: Connection closed for inactivity<br>1:04 PM +moneromooo&gt; SChernykh posted his last CN2 mods. It’s going to be merged soon for testing. Last BP code is also going to be merged soon. There were also some more speedups, but those might not be merged before the fork.<br>1:05 PM endogenic&gt; we could use some help reviewing the light wallet PR<br>1:05 PM rbrunner&gt; So those CN2 mods will become the new PoW<br>1:05 PM +moneromooo&gt; Preliminary Trezor code from ph4r05.<br>1:05 PM endogenic&gt; PRs<br>1:05 PM rbrunner&gt; ?<br>1:05 PM jtgrassie&gt; Any updates on vtnerd’s MMS work?<br>1:05 PM endogenic&gt; no<br>1:05 PM endogenic&gt; it’s now on hold<br>1:05 PM endogenic&gt; we have to do the server first<br>1:06 PM +moneromooo&gt; Gamma fake out selection is now in.<br>1:06 PM jtgrassie&gt; endogenic: thx for heads up<br>1:06 PM rehrar&gt; moneromooo: that’s an update to the selection algo?<br>1:06 PM +moneromooo&gt; Some older PRs need reviewing to if they’re to be merged.<br>1:06 PM +moneromooo&gt; Yes.<br>1:07 PM endogenic&gt; jtgrassie: my design plan for messaging we more general and differently scalable than what people are thinking anyway<br>1:07 PM rehrar&gt; Cool! Can I pass that along to the PoW newsletter guys?<br>1:07 PM endogenic&gt; s/we/is/<br>1:07 PM jtgrassie&gt; great<br>1:07 PM +moneromooo&gt; Yes, there will likely be one more minor change but it’s going to be basically what SChernykh posted now.<br>1:08 PM i2p-relay&gt; {-oneiric_} moneromooo: which PRs need review?<br>1:08 PM rehrar&gt; Great, thanks.<br>1:08 PM rbrunner&gt; Well, regarding messaging and MMS, that’s me I would say, not vtnerd :) Although vtnerd gave me a lot of good advice about the general architecture<br>1:08 PM rbrunner&gt; Still working on it<br>1:08 PM +moneromooo&gt; The ones which aren’t reviewed, not marked DO NOT MERGE, and which are at least a few days old.<br>1:09 PM i2p-relay&gt; {-oneiric_} Ok, thanks, will take a look<br>1:09 PM +moneromooo&gt; 4147 4160 4208 at least.<br>1:09 PM rehrar&gt; Well, oneiric you can talk about those further if there are any questions on them<br>1:09 PM rehrar&gt; because up next we have: 3. Code + ticket discussion / Q &amp; A<br>1:10 PM rehrar&gt; beautiful how that works out, eh?<br>1:11 PM i2p-relay&gt; {-oneiric_} :) definitely<br>1:12 PM +moneromooo&gt; Once those two (CNv2 and BPs) are merged, testnet will reorg. Would be nice if people could run this and test a bit.<br>1:12 PM rbrunner&gt; How far back this time?<br>1:12 PM +moneromooo&gt; That should be… maybe tuesday.<br>1:12 PM +moneromooo&gt; 1.05e6 or so<br>1:12 PM rbrunner&gt; Should do this automatically now, right?<br>1:12 PM rbrunner&gt; I mean drop all the blocks<br>1:13 PM +moneromooo&gt; It won’t. You can drop thoe blocks with monero-blockchain-import, or export/import till the right height or a bit before.<br>1:14 PM → cardboardoranges joined (<del><a href="mailto:&#99;&#97;&#114;&#100;&#x62;&#x6f;&#97;&#114;&#100;&#x40;&#x61;&#x38;&#50;&#45;&#49;&#54;&#x31;&#45;&#x32;&#x31;&#x30;&#x2d;&#x31;&#56;&#x36;&#x2e;&#x61;&#100;&#x73;&#108;&#46;&#x78;&#x73;&#x34;&#97;&#x6c;&#108;&#46;&#110;&#x6c;">&#99;&#97;&#114;&#100;&#x62;&#x6f;&#97;&#114;&#100;&#x40;&#x61;&#x38;&#50;&#45;&#49;&#54;&#x31;&#45;&#x32;&#x31;&#x30;&#x2d;&#x31;&#56;&#x36;&#x2e;&#x61;&#100;&#x73;&#108;&#46;&#x78;&#x73;&#x34;&#97;&#x6c;&#108;&#46;&#110;&#x6c;</a>)<br>1:14 PM rbrunner&gt; So I mis-remember. I thought that was an improvement once, that it can automatically drop copious amounts of “wrong” blocks<br>1:15 PM +moneromooo&gt; It can, but not those.<br>1:15 PM rbrunner&gt; Not “wrong” enough then :)<br>1:15 PM rbrunner&gt; No problem of course<br>1:17 PM rehrar&gt; Alright, anything else?<br>1:17 PM rehrar&gt; Ok, it’s not on the agenda, because I’m pretty sure I know the answer, but what’s the word on the street of code freezes, tags, builds, etc.<br>1:18 PM rehrar&gt; ?<br>1:18 PM +moneromooo&gt; When it’s ready :)<br>1:18 PM rehrar&gt; Can I quote you on that?<br>1:18 PM +moneromooo&gt; Pony said he should be able to merge/reorg on tuesday. The fork will likely be 18 october.<br>1:19 PM rbrunner&gt; Word on monero-gui is that there is still a 0.12.4.0 on the way<br>1:19 PM rbrunner&gt; Despite the next hardfor approaching fast<br>1:19 PM rehrar&gt; Is that the same with CLI?<br>1:19 PM rehrar&gt; oh, wait, I understand<br>1:19 PM rehrar&gt; are there truth to these as of yet unsubstantiated rumors?<br>1:19 PM rehrar&gt; *is<br>1:19 PM rbrunner&gt; Which ones?<br>1:20 PM i2p-relay&gt; {-oneiric_} does 4147 still need review? it looks like stoffu already reviewed<br>1:21 PM +moneromooo&gt; I was imprecise. I meant a review alongside an OK.<br>1:21 PM rehrar&gt; the ones of 0.12.4.0<br>1:21 PM +moneromooo&gt; Assuming you did not find a bug of course.<br>1:22 PM rbrunner&gt; Well, Fluffypony said that on the gui channel, although without a date<br>1:22 PM i2p-relay&gt; {-oneiric_} Alright, I’ll start making my way through them then. Thanks moneromooo<br>1:22 PM +moneromooo&gt; Thanks.<br>1:22 PM rehrar&gt; ok :P well that’s that then<br>1:22 PM rehrar&gt; 4. Any additional meeting items<br>1:22 PM +moneromooo&gt; 4147 is in fact large and can wait. Small ones are better for you to look at.<br>1:23 PM +moneromooo&gt; We need either another pony or reproducible builds…<br>1:24 PM i2p-relay&gt; {-oneiric_} :) cloning ftw<br>1:24 PM rehrar&gt; moneromooo: is this something we should seriously bring to the core team?<br>1:24 PM rehrar&gt; I would be more than happy to do so.<br>1:25 PM +moneromooo&gt; TheCharlatan is supposed to be bring it, and did start already.<br>1:25 PM rehrar&gt; Well, I can’t make them make reproducible builds a thing, obviously<br>1:25 PM rehrar&gt; but I can talk with them about stepping up their build game<br>1:25 PM rbrunner&gt; Although that Charlatan is not often around, or are they?<br>1:26 PM rbrunner&gt; To hear about progress and/or problems on the way<br>1:26 PM +moneromooo&gt; If you think you can be succesful, sure.<br>1:26 PM rehrar&gt; Is there a particular skillset needed to get reproducible builds working?<br>1:26 PM pigeons&gt; TheCharlatan is pretty responsive<br>1:26 PM rehrar&gt; Does anyone have said skillset? And can we FFS it?<br>1:27 PM +moneromooo&gt; TheCharlatan’s skill set :)<br>1:27 PM jtgrassie&gt; As I recall TheCharlatan got quite a bit done on this already.<br>1:27 PM vtnerd&gt; its not easy rehrar, theres all kinds of shit in the code that are likely problematic<br>1:27 PM vtnerd&gt; even <strong>FILE</strong> should wreck reproducible AFAIK<br>1:28 PM rbrunner&gt; Could, you mean, not should?<br>1:28 PM +moneromooo&gt; It should not, in theory.<br>1:28 PM vtnerd&gt; it expands to the whole file path<br>1:28 PM rehrar&gt; Let’s pay TheCharlatan all the money<br>1:29 PM pigeons&gt; Last I heard he was running into some issues with the smartcard lib for the hardware wallets, which there is also a PR to replace<br>1:29 PM rbrunner&gt; Maybe somebody invite them to the next meeting? Would probably be an interesting meet<br>1:30 PM rbrunner&gt; I would love to hear a little more about it<br>1:30 PM rehrar&gt; do they usually hang out here?<br>1:30 PM pigeons&gt; yes<br>1:30 PM vtnerd&gt; ah, just put <strong>FILE</strong> in a fixed location for the build <code>/tmp/monero_build/...</code> would do it<br>1:30 PM vtnerd&gt; damn so many small things<br>1:31 PM +moneromooo&gt; Most of them are already taken care of by exiting tools.<br>1:31 PM rbrunner&gt; You mean some sort of post-processing?<br>1:34 PM rehrar&gt; I’ll give this a couple more minutes for more discussion. If there is none, we can move on. :)<br>1:34 PM +moneromooo&gt; If you’re asking about the reproducible builds, it’s typically down to setting up a known environment.<br>1:34 PM jtgrassie&gt; BTW 3430 is the PR TheCharlatan was/is working on<br>1:35 PM +moneromooo&gt; And that includes paths, libs, compiler, user uid/gid, clock…<br>1:35 PM +moneromooo&gt; Timezone, linker, archiver, other processing tools, arch.<br>1:36 PM +moneromooo&gt; If you’re unlucky, PRNG :)<br>1:36 PM → Tom_Cruise joined (</del><a href="mailto:&#x54;&#x6f;&#109;&#64;&#99;&#112;&#101;&#x2d;&#50;&#x34;&#x2d;&#50;&#x34;&#x2d;&#49;&#51;&#x33;&#x2d;&#x32;&#51;&#x38;&#x2e;&#x73;&#111;&#x63;&#x61;&#x6c;&#46;&#114;&#x65;&#x73;&#x2e;&#x72;&#x72;&#46;&#x63;&#x6f;&#x6d;">&#x54;&#x6f;&#109;&#64;&#99;&#112;&#101;&#x2d;&#50;&#x34;&#x2d;&#50;&#x34;&#x2d;&#49;&#51;&#x33;&#x2d;&#x32;&#51;&#x38;&#x2e;&#x73;&#111;&#x63;&#x61;&#x6c;&#46;&#114;&#x65;&#x73;&#x2e;&#x72;&#x72;&#46;&#x63;&#x6f;&#x6d;</a>)<br>1:37 PM rbrunner&gt; Fascinating stuff.<br>1:37 PM rehrar&gt; Alright. 5. Confirm next meeting date/time<br>1:38 PM rehrar&gt; Sept 9th? 17:00 UTC</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/08/29/devmeeting-20180826/" data-id="cmxju7gav004125m26kl936yn" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/08/29/devmeeting-20180826/" data-id="cmxk3enuk004129m2dqo8a9c0" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/CrptoNight/" rel="tag">CrptoNight</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Trezor/" rel="tag">Trezor</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/reproducible-build/" rel="tag">reproducible build</a></li></ul>
@@ -254,15 +254,22 @@
     return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
   }
 
-  function formatEtaRange(p50, p90, capped) {
-    if (!isFinite(p50) || p50 < 0) return "--";
+  function formatEtaMinutes(min) {
+    if (min >= 60) return formatHourMin(min);
+    var val = min < 10 ? min.toFixed(1) : String(Math.round(min));
+    return val + " 分鐘";
+  }
+
+  function formatEtaRange(lowMin, highMin, capped) {
+    if (!isFinite(lowMin) || lowMin < 0) return "--";
     if (capped) {
-      return "超過 " + (p50 >= 60 ? formatHourMin(p50) : Math.round(p50) + " 分鐘");
+      return "超過 " + formatEtaMinutes(Math.round(lowMin));
     }
-    var low = Math.max(1, Math.round(p50));
-    var high = isFinite(p90) ? Math.max(low, Math.ceil(p90)) : low;
+    var low = Math.max(1, Math.round(lowMin));
+    var high = isFinite(highMin) ? Math.max(low, Math.round(highMin)) : low;
     if (high >= 60) {
-      return "約 " + formatHourMin(p50) + " 確認";
+      if (low === high) return "約 " + formatEtaMinutes(low) + "確認";
+      return "約 " + formatEtaMinutes(low) + " – " + formatEtaMinutes(high) + "確認";
     }
     if (low === high) {
       return "約 " + low + " 分鐘確認";
@@ -284,13 +291,14 @@
     recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
 
     if (recTier) {
-      etaMainEl.textContent = formatEtaRange(Number(recTier.p50_min), Number(recTier.p90_min), Boolean(recTier.capped));
+      var recLow = Number(recTier.mean_min) || Number(recTier.p50_min);
+      etaMainEl.textContent = formatEtaRange(recLow, Number(recTier.p90_min), Boolean(recTier.capped));
       var feeXmr = Number(recTier.typical_fee_xmr);
       var twdRate = payload.price && Number(payload.price.twd);
       if (isFinite(feeXmr) && feeXmr > 0) {
         if (isFinite(twdRate) && twdRate > 0) {
           var feeTwd = feeXmr * twdRate;
-          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 1 ? "NT$" + feeTwd.toFixed(2) : "NT$" + feeTwd.toFixed(1);
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 10 ? "NT$" + feeTwd.toFixed(1) : "NT$" + Math.round(feeTwd).toLocaleString("en-US");
           etaSubEl.textContent = "預估單筆手續費約 " + twdText;
         } else {
           etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
@@ -321,6 +329,196 @@
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (json) { if (json) render(json); })
       .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">公共節點狀態</h3>
+  <div class="widget xmr-nodes-widget" id="xmr-nodes-widget" data-api="https://eta.xmr-tw.org/api/v1/nodes">
+    <ul class="xmr-nodes-list" data-role="list">
+      <li class="xmr-node-item is-checking" data-node-id="node1">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 1</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node1.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node1.xmr-tw.org:18081" aria-label="複製 Node 1 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="node2">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 2</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node2.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node2.xmr-tw.org:18081" aria-label="複製 Node 2 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="opennode">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>OpenNode</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">opennode.xmr-tw.org:18089</code>
+          <button type="button" class="xmr-node-copy" data-copy="opennode.xmr-tw.org:18089" aria-label="複製 OpenNode 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="testnet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Testnet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">testnet.xmr-tw.org:28081</code>
+          <button type="button" class="xmr-node-copy" data-copy="testnet.xmr-tw.org:28081" aria-label="複製 Testnet 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="stagenet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Stagenet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">stagenet.xmr-tw.org:38081</code>
+          <button type="button" class="xmr-node-copy" data-copy="stagenet.xmr-tw.org:38081" aria-label="複製 Stagenet 位址">複製</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="xmr-nodes-note" data-role="note" hidden></div>
+    <a class="xmr-eta-more" href="/nodes/">查看節點連線說明 →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-nodes-widget");
+  if (!root) return;
+
+  var apiUrl = root.getAttribute("data-api");
+
+  var noteEl = root.querySelector('[data-role="note"]');
+
+  function copyText(text, btn) {
+    function done() {
+      var orig = btn.textContent;
+      btn.textContent = "已複製";
+      btn.classList.add("is-copied");
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("is-copied");
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  root.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".xmr-node-copy") : null;
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy");
+    if (val) copyText(val, btn);
+  });
+
+  if (typeof window.fetch !== "function" || !apiUrl) return;
+
+  function setItemState(li, node) {
+    var state = node.status || "offline";
+    var isTest = node.network && node.network !== "mainnet";
+    li.className = "xmr-node-item is-" + state + (isTest ? " is-test" : "");
+
+    var stateEl = li.querySelector('[data-role="state"]');
+    var addrEl = li.querySelector('[data-role="addr"]');
+    var copyBtn = li.querySelector(".xmr-node-copy");
+
+    if (addrEl && node.address) {
+      addrEl.textContent = node.address;
+    }
+    if (copyBtn && node.address) {
+      copyBtn.setAttribute("data-copy", node.address);
+    }
+
+    if (!stateEl) return;
+    if (state === "online") {
+      stateEl.textContent = node.height ? "#" + Number(node.height).toLocaleString("en-US") : "在線";
+      var tip = "正常同步";
+      if (isFinite(Number(node.latency_ms)) && node.latency_ms !== null) {
+        tip += " · " + node.latency_ms + " ms";
+      }
+      stateEl.title = tip;
+    } else if (state === "syncing") {
+      stateEl.textContent = node.height_lag > 0 ? "落後 " + node.height_lag + " 塊" : "同步中";
+      stateEl.title = "節點同步中";
+    } else if (state === "checking") {
+      stateEl.textContent = "檢查中";
+      stateEl.title = "";
+    } else {
+      stateEl.textContent = "離線";
+      stateEl.title = "無法連線至節點 RPC";
+    }
+  }
+
+  function render(payload) {
+    var nodes = payload && payload.nodes;
+    if (!Array.isArray(nodes)) return;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var li = root.querySelector('[data-node-id="' + node.id + '"]');
+      if (li) setItemState(li, node);
+    }
+
+    if (noteEl) {
+      noteEl.hidden = true;
+      noteEl.textContent = "";
+    }
+  }
+
+  function showUnavailable() {
+    var items = root.querySelectorAll(".xmr-node-item");
+    for (var i = 0; i < items.length; i++) {
+      var isTest = items[i].classList.contains("is-test");
+      items[i].className = "xmr-node-item is-checking" + (isTest ? " is-test" : "");
+      var st = items[i].querySelector('[data-role="state"]');
+      if (st) st.textContent = "未知";
+    }
+    if (noteEl) {
+      noteEl.textContent = "暫時無法連線至狀態 API，節點可能維護中。";
+      noteEl.hidden = false;
+    }
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) {
+        if (json) render(json);
+        else showUnavailable();
+      })
+      .catch(function () {
+        showUnavailable();
+      });
   }
 
   load();

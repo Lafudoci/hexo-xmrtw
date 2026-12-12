@@ -35,7 +35,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-2">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-4">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -121,12 +121,12 @@
 </ul>
 <span id="more"></span>
 <p>以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/wiki/DevMeeting_2017-12-03">https://monerobase.com/wiki/DevMeeting_2017-12-03</a> </p>
-<p>完整會議紀錄：<br>fluffypony&gt; 1. Greetings<br>fluffypony&gt; 2. Brief review of what’s been completed since the previous meeting<br>fluffypony&gt; 3. Code + ticket discussion / Q &amp; A<br>fluffypony&gt; 4. Any additional meeting items<br>fluffypony&gt; 5. Confirm next meeting date/time<br>fluffypony&gt; so 1. Greetings<br>fluffypony&gt; hi<br>ArticMine&gt; Hi<br>iDunk&gt; o/<br>fluffypony&gt; luigi1111 (if you’re back) / smooth / hyc / moneromooo etc.<br>moneromooo&gt; here<br>gingeropolous&gt; etc here * hotoatmeal watching * WWW-XMRTalk-Org| (b84bd44d@gateway/web/cgi-irc/kiwiirc.com/ip.184.75.212.77) has joined<br>fluffypony&gt; 2. Brief review of what’s been completed since the previous meeting<br>Slack_3&gt;<br>serhack&gt; hi :slightly_smiling_face:<br>fluffypony&gt; lots of stuff<br>sarang&gt; MRL has working Java test code for complete multi-output bulletproofs<br>sarang&gt; It’s being ported over to C++<br>moneromooo&gt; (not the multi output one)<br>sarang&gt; The Java part is complete<br>moneromooo&gt; Sorry, I meant just about the port ^_^<br>sarang&gt; Discussions are ongoing about if/how the fee structure would be modified to prevent large-output txn DoS<br>fluffypony&gt; what’s wrong with per-byte fees?<br>sarang&gt; You can load a txn with tons of outputs<br>sarang&gt; but verification is linear in the # of outputs<br>dEBRUYNE&gt; fluffypony: verification is linear, whilst size is log<br>dEBRUYNE&gt; basically<br>sarang&gt; So for low fees you can force the network to verify<br>fluffypony&gt; ah ok, makes sense<br>sarang&gt; So we need to incentivize the use of aggregate BPs while basically scaling the fee to the number of outputs etc.<br>sarang&gt; But things are looking good<br>sarang&gt; Verification is still quite efficient<br>sarang&gt; and with the multi-output setup, space savings are unreal<br>moneromooo&gt; In fact, the per byte fee needs to be done first, as per kB is way too coarse for this.<br>sarang&gt; Yeah a single output BP is about 704 bytes, while a 2-output BP is something like 768 bytes<br>sarang&gt; (including commitments)<br>sarang&gt; it’s just too damn good<br>fluffypony&gt; nice<br>dEBRUYNE&gt; For clarification, a single output is currently ~ 6 kB, whereas a 2-output is ~ 12 kB * hotoatmeal was about to ask<br>sarang&gt; So we’ll continue moving forward with porting and testing<br>manifest&gt; serhack here?<br>dEBRUYNE&gt; A typical Monero transaction has 2 ins + 2 outs<br>Slack_3&gt;<br>serhack&gt; yep manifest<br>manifest&gt; i was wondering who was the m8 that was gonna work on the go-library since i started on it myself a little bit swell<br>fluffypony&gt; dEBRUYNE: this would also be a major cost-saving for pool payments<br>fluffypony&gt; manifest: we’re in a meeting<br>sarang&gt; For reference, the size of an M-output BP is 32*(2*log(64*M)+9) bytes (this doesn’t count the amount commitments)<br>sarang&gt; add 32 bytes for each of the M amount commitments if you want to include them<br>sarang&gt; (log is base 2)<br>Slack_3&gt;<br>rehrar&gt; manifest you can hop on mattermost.getmonero.org. Serhack is also there and you guys can PM and chat so as not to disrupt the meeting. Thanks. :)<br>ArticMine&gt; I have to give some thought to the fees to deal with the verification issue<br>fluffypony&gt; ok so beyond BP is there anything else worth noting?<br>sarang&gt; We do require a power of 2 in the # of outputs * Gdhhyfjjs467 (adf42c28@gateway/web/cgi-irc/kiwiirc.com/ip.173.244.44.40) has joined<br>pigeons&gt; So sometimes you just create an additional change output, or how do you cause always a power of 2?<br>sarang&gt; We’ll need to either pad with dummy outputs or split into power-of-2 proofs<br>ArticMine&gt; Split the change into two tx * WWW-XMRTalk-Org| has quit (Quit: <a target="_blank" rel="noopener" href="http://www.kiwiirc.com/">http://www.kiwiirc.com/</a> - A hand crafted IRC client)<br>pigeons&gt; OK<br>sarang&gt; The dummy output doesn’t need to actually represent anything<br>sarang&gt; It just needs to be there for the proof<br>sarang&gt; It can be amount 0<br>ArticMine&gt; that will work also<br>sarang&gt; Anyway, that’s my 3 cents<br>luigi1111&gt; Better to split<br>luigi1111&gt; Space is cheap gp<br>luigi1111&gt; Cpu is expensive*<br>ArticMine&gt; We will have to price cpu<br>moneromooo&gt; There’s a possible optimization for “filler” outs AIUI.<br>luigi1111&gt; Probably not as good as not using them :)<br>sarang&gt; There aren’t any security proofs for a non-power-of-2 proof<br>moneromooo&gt; I was led to think it was not inherent in the scheme, though ?<br>sarang&gt; It is<br>moneromooo&gt; aw…<br>sarang&gt; At least for right now<br>sarang&gt; There’s a recursive step that split arrays in half<br>ArticMine&gt; The issue I see is that the penalty only prices space<br>sarang&gt; The authors of the paper are looking into a generalization, but it doesn’t exist yet<br>luigi1111&gt; That’s interesting<br>fluffypony&gt; ok so<br>fluffypony&gt; anything else from the last two weeks worth noting?<br>sarang&gt; suraeNoether is completing review for multisig<br>sarang&gt; He is unable to be here today * amiuhle (<del><a href="mailto:&#x61;&#x6d;&#x69;&#117;&#x68;&#108;&#x65;&#x40;&#50;&#x30;&#x36;&#46;&#x32;&#50;&#x33;&#46;&#x31;&#x37;&#x38;&#x2e;&#50;&#55;">&#x61;&#x6d;&#x69;&#117;&#x68;&#108;&#x65;&#x40;&#50;&#x30;&#x36;&#46;&#x32;&#50;&#x33;&#46;&#x31;&#x37;&#x38;&#x2e;&#50;&#55;</a>) has joined<br>Gdhhyfjjs467&gt; Has a code freeze date for the next for been set yet?<br>fluffypony&gt; Gdhhyfjjs467: yeah we’ll be branching towards the end of the month<br>fluffypony&gt; assuming our comfort levels are ok<br>Slack_3&gt;<br>rehrar&gt; This was discussed briefly in MRL channel with the idea that if BPs are not too far off, would it be worth delaying the next hard fork by a couple months so it can be in?<br>dEBRUYNE&gt; The plan is to include multisig right?<br>dEBRUYNE&gt; ^ fluffypony<br>luigi1111&gt; Yes<br>fluffypony&gt; no need to delay the hard fork<br>luigi1111&gt; I don’t think the upcoming fork does anything useful though<br>luigi1111&gt; So there’s that<br>fluffypony&gt; if BP is ready it’ll go into the Sept fork<br>dEBRUYNE&gt; Should we fork if there’s nothing to fork for?<br>luigi1111&gt; Who knows ^_^<br>fluffypony&gt; luigi1111: consistency, then<br>fluffypony&gt; well, that’s what we committed to with the fork schedule<br>fluffypony&gt; “even if it’s just bumping the block version number”<br>dEBRUYNE&gt; Sure, but didn’t we also discuss slowing things down once the ecosystem got bigger?<br>moneromooo&gt; We did not commit to an exact fork schedule.<br>luigi1111&gt; And who is this we :)<br>moneromooo&gt; I, at least, did not :P<br>hotoatmeal&gt; does the wallet release schedule track the protocol fork schedule exactly?<br>hotoatmeal&gt; or do they have different cadences<br>moneromooo&gt; The wallet needs to update for a fairly large subset of consensus changes.<br>pigeons&gt; the wallet-cli and wallet-rpc are included with the daemon release that supports the fork<br>moneromooo&gt; So it’s convenient to release at the same time.<br>fluffypony&gt; dEBRUYNE: I don’t think we’re at a point where we can go to annual<br>moneromooo&gt; Besides, the wallet and daemon rely on the same libs.<br>Slack_3&gt;<br>rehrar&gt; Isn’t ZMQ also in the new release? Or has that been there for a while now?<br>fluffypony&gt; yes ZMQ is in the new release<br>moneromooo&gt; There’s some of it in, but some of it’s still missing.<br>pigeons&gt; there is some support for zmq over rpc, and more is comming, like tx/block notify and some changes to the existing zmq rpc * cialu has quit (Ping timeout: 240 seconds)<br>pigeons&gt; *rpc over zmq<br>hotoatmeal&gt; moneromooo: yeah, mainly thinking about when I need to spend time to get those two memwipe patches (and the third I haven’t written yet) reviewed/merged<br>pigeons&gt; the notify is what the people i hear from are waiting for, and tewinget told me a few weeks ago he’s got the basics worked out<br>Slack_3&gt;<br>rehrar&gt; Are we still waiting on him for stuff?<br>moneromooo&gt; There’s a patch waiting on changes IIRC.<br>moneromooo&gt; (for 0mq)<br>Slack_3&gt;<br>rehrar&gt; *sigh* tewinget, can you please get this stuff done? Seriously.<br>moneromooo&gt; Especially as I think some of the large pool speedups were lost.<br>moneromooo&gt; (not 100% sure)<br>hotoatmeal&gt; is there a way to detect that the network has forked, and your client hasn’t gone with it?<br>moneromooo&gt; Kinda.<br>hotoatmeal&gt; my local daemon got left behind on the last one, because I forgot to update<br>fluffypony&gt; you can make an educated guess<br>hotoatmeal&gt; cue colorful headscratching<br>moneromooo&gt; Current daemon should moan if it sees blocks with a higher version than what it knows about.<br>fluffypony&gt; and there’s auto-update records that notify<br>moneromooo&gt; The block verison thing is a bit vulnerable to someone mining a bad block on purpose to make you think there’s been a fork though.<br>fluffypony&gt; yeah<br>moneromooo&gt; Losing 10 monero in the process or whatever it is :)<br>fluffypony&gt; ok let’s move it along, then<br>fluffypony&gt; 3. Code + ticket discussion / Q &amp; A<br>fluffypony&gt; are there any issues that could do with some input / resolution?<br>moneromooo&gt; The handful of oldest ones.<br>moneromooo&gt; The PRNG one.<br>moneromooo&gt; ones.<br>moneromooo&gt; For multisig, I think it’s pretty much ready to go in, stoffu’s done a lot of careful reviewing.<br>fluffypony&gt; ok - what’s the blocker on switching to the Bitcoin one?<br>hotoatmeal&gt; moneromooo: what still needs doing / deciding on your part of the memwipe ones, and how can I help there?<br>moneromooo&gt; Mainly deciding whether we want to, or not.<br>moneromooo&gt; And bitcoin has two RNGs, the one I ported, and one that’s closer to what we have. so there’s the possibility of entropy attrition using only the “good” one.<br>moneromooo&gt; hotoatmeal: the only thing left IIRC was switching from std::vector<br>char&gt; to std::unique_ptr<br>char[]&gt; and I feel more confident getting it right with vector.<br>moneromooo&gt; Other than that, nothing I think.<br>fluffypony&gt; moneromooo: by “good” one you mean the ported one?<br>moneromooo&gt; That can be done later by someoine who’s familiar with how the refcounting works with operators though.<br>moneromooo&gt; Yes. The one that uses getrandom, etc. * Gdhhyfjjs467 has quit (Quit: <a target="_blank" rel="noopener" href="http://www.kiwiirc.com/">http://www.kiwiirc.com/</a> - A hand crafted IRC client)<br>fluffypony&gt; ok so I think if they haven’t hit entropy attrition problems over the past few years it’s unlikely we will - thoughts?<br>moneromooo&gt; Let me rephrase:<br>moneromooo&gt; Bitcoin has two RNGs: a good one using HW, and a… hmmm, less good ? one similar to our keccak based one<br>moneromooo&gt; Using the keccak based one does not deplete entropy nearly as fast as using the good one. Monero can use a lot of entropy (eg, range proofs).<br>moneromooo&gt; Therefore, I’m wondering whether using the good one all the time is worse than not.<br>hotoatmeal&gt; moneromooo: ok, I’ll pick up the vector vs unique_ptr part of that later this month<br>moneromooo&gt; Thanks<br>fluffypony&gt; ok so what if we used the good one for critical stuff like privkey generation * Gdhhyfjjs467 (adf42c28@gateway/web/cgi-irc/kiwiirc.com/ip.173.244.44.40) has joined<br>fluffypony&gt; and output selection<br>hotoatmeal&gt; and if you give me some pointers, can look at whatever that refcounted operators thing is in Jan<br>fluffypony&gt; and the stream one for range proofs<br>moneromooo&gt; Well, if I knew that, I’d know the answer to my question, since they’re opposites.<br>moneromooo&gt; Anyway, to go back to multisig, I tihnk it’s good to go now. If you haven’t yet reviewed it, and want to do so, do so now. * hotoatmeal drops out<br>fluffypony&gt; ok<br>fluffypony&gt; 4. Any additional meeting items<br>moneromooo&gt; When do we want bulletproofs on testnet ?<br>dEBRUYNE&gt; Tomorrow!<br>fluffypony&gt; hah hah<br>moneromooo&gt; A day may be a bit short to get people to update in time.<br>fluffypony&gt; are we going to wait for the multi output stuff?<br>sarang&gt; I think we should<br>moneromooo&gt; Not sure. This is not quite finished (multiple of 2 requirement), and has a non trivial impact on fees.<br>sarang&gt; Hrmm true, the fee thing<br>sarang&gt; :/<br>moneromooo&gt; And I’d really, really like to get smaller txes double plus quick.<br>fluffypony&gt; ok so how would this work<br>ArticMine&gt; A lot of people do<br>sarang&gt; In case it’s relevant, every single-output proof is still a valid multiproof<br>moneromooo&gt; That’s nice.<br>sarang&gt; (provided we define the Gi and Hi in the same order)<br>sarang&gt; (not sure if my extended code addressed that, will check)<br>moneromooo&gt; So, no clear votes for or against. Except me ^_^ so that’s 100% of expressed votes :P * sarang checks the math on that<br>fluffypony&gt; moneromooo: I asked how it would work<br>moneromooo&gt; The fork ? I imagine similar to rct. Allow bulletproofs at fork f, optionally disallow borromean at f+1.<br>moneromooo&gt; (the code currently does not do that second part)<br>moneromooo&gt; That might become a bit more complicated if we start allowing aggregated proofs at f+1.<br>moneromooo&gt; But not very much.<br>dEBRUYNE&gt; so moneromooo, you’d like to start with single output right? And then eventually switch to multioutput<br>moneromooo&gt; Yes.<br>Slack_3&gt;<br>rehrar&gt; Sorry if this was answered, but is there an ETA on multioutput port from Java? * Huskar has quit (Quit: Konversation terminated!)<br>moneromooo&gt; No. It doesn’t appear to be a lot of work though.<br>fluffypony&gt; so then txs with more than 1 output would use borromean? * blasty- (</del><a href="mailto:&#x62;&#108;&#x61;&#115;&#116;&#x79;&#x40;&#x73;&#104;&#x61;&#100;&#x6f;&#119;&#98;&#x72;&#x6f;&#x6b;&#101;&#46;&#114;&#115;">&#x62;&#108;&#x61;&#115;&#116;&#x79;&#x40;&#x73;&#104;&#x61;&#100;&#x6f;&#119;&#98;&#x72;&#x6f;&#x6b;&#101;&#46;&#114;&#115;</a>) has joined<br>moneromooo&gt; No. They’d use two bulletproofs.<br>sarang&gt; yup<br>Slack_3&gt;<br>rehrar&gt; Which is still a savings.<br>sarang&gt; Still great space savings<br>sarang&gt; And no DoS issues<br>dEBRUYNE&gt; 2 bulletproofs is 1.3 kb give or take right?<br>fluffypony&gt; ok<br>dEBRUYNE&gt; And we can keep our current fee structure<br>sarang&gt; dEBRUYNE: yes<br>moneromooo&gt; Most of it, in fact. Txes are <del>2.2 kB.<br>Slack_3&gt;<br>rehrar&gt; I think that’s worth it. And then it can be enhanced even further with multioutput later. But the immediate savings would be appreciated.<br>Slack_3&gt;<br>rehrar&gt; And gives time for the fee dislogue<br>fluffypony&gt; and what’s our confidence level like in this? like is it March-fork-worthy?<br>Slack_3&gt;<br>rehrar&gt; Dialogue*<br>moneromooo&gt; Well, we can know better if we fork in a couple days on testnet :)<br>ArticMine&gt; I have an idea on the fee issue<br>Slack_3&gt;<br>rehrar&gt; It can be deployed to testnet asap no.<br>Slack_3&gt;<br>rehrar&gt; ?<br>moneromooo&gt; That’s what I’m asking about, yes.<br>fluffypony&gt; could we fork testnet this coming weekend?<br>moneromooo&gt; Works for me. Gives time for review.<br>Slack_3&gt;<br>rehrar&gt; Exciting!<br>sarang&gt; Yes and the code should definitely be reviewed by others<br>endogenic&gt; who?<br>endogenic&gt; if you had your pick<br>JollyMort[m]&gt; could someone do me a favor and send me the log of this channel from 2017-04-18?<br>sarang&gt; Ideally andytoshi since he’s a paper author<br>moneromooo&gt; If I had my pick…<br>sarang&gt; suraeNoether<br>fluffypony&gt; Satoshi<br>endogenic&gt; fluffypony: on it<br>sarang&gt; Someone who digs the maths<br>Gdhhyfjjs467&gt; So Evan duffield?<br>dEBRUYNE&gt; luigi1111 I guess<br>endogenic&gt; vtnerd hyc fyi<br>moneromooo&gt; Oh yeah, luigi1111 is a good one.<br>Slack_3&gt;<br>rehrar&gt; Let’s just get all hands on deck for this?<br>endogenic&gt; ok that means you too rehrar<br>Gdhhyfjjs467&gt; Lol jk. I like andytoshi idea<br>sarang&gt; I’m sure we’ll find additional optimizations… I know for a fact my implementation of scalar operations into vectors could be refactored<br>Slack_3&gt;<br>rehrar&gt; I will understand none of it, but I’ll look at it and either nod approvingly or cringe based on a coin toss.<br>sarang&gt; but I didn’t in Java in order to keep it clean and understandable<br>endogenic&gt; i move to instate rehrar as new RNG<br>moneromooo&gt; The slice op ? Yes, but I don’t think it takes much time compared to the muls.<br>sarang&gt; Random Nod Generator? * cialu (</del><a href="mailto:&#x63;&#x69;&#x61;&#108;&#117;&#64;&#x31;&#x35;&#49;&#x2e;&#52;&#49;&#46;&#x31;&#51;&#48;&#46;&#x31;&#50;&#x37;">&#x63;&#x69;&#x61;&#108;&#117;&#64;&#x31;&#x35;&#49;&#x2e;&#52;&#49;&#46;&#x31;&#51;&#48;&#46;&#x31;&#50;&#x37;</a>) has joined<br>sarang&gt; Well and operations involving many vector ops could run a single loop per element, instead of per operation<br>sarang&gt; but they’re generally fast and it makes things clean * nicksname has quit (Ping timeout: 260 seconds)<br>sarang&gt; I’m not a huge fan of sacrificing clarity for a tiny speedup<br>sarang&gt; I’d like to chat with moneromooo post-meeting about our basepoint selection, to ease the transition into multiproofs later<br>sarang&gt; For those who want to compare code to paper, this is the paper: <a target="_blank" rel="noopener" href="http://web.stanford.edu/~buenz/pubs/bulletproofs.pdf">http://web.stanford.edu/~buenz/pubs/bulletproofs.pdf</a> * nicksname (adf43028@gateway/web/freenode/ip.173.244.48.40) has joined<br>moneromooo&gt; I pushed the patch as 2883 if people want to start reviewing ^_^<br>Slack_3&gt;<br>rehrar&gt; Can I make a Reddit post calling devs to review it?<br>moneromooo&gt; Reddit.. devs ?<br>dEBRUYNE&gt; ^ that lol<br>Slack_3&gt;<br>rehrar&gt; :P nvm then<br>dEBRUYNE&gt; The people able to review it will be watching Github<br>endogenic&gt; rehrar: answer is in the question :P<br>fluffypony&gt; oh<br>fluffypony&gt; I guess meeting ~done<br>fluffypony&gt; 5. Confirm next meeting date/time<br>fluffypony&gt; Sunday the 17th</p>
+<p>完整會議紀錄：<br>fluffypony&gt; 1. Greetings<br>fluffypony&gt; 2. Brief review of what’s been completed since the previous meeting<br>fluffypony&gt; 3. Code + ticket discussion / Q &amp; A<br>fluffypony&gt; 4. Any additional meeting items<br>fluffypony&gt; 5. Confirm next meeting date/time<br>fluffypony&gt; so 1. Greetings<br>fluffypony&gt; hi<br>ArticMine&gt; Hi<br>iDunk&gt; o/<br>fluffypony&gt; luigi1111 (if you’re back) / smooth / hyc / moneromooo etc.<br>moneromooo&gt; here<br>gingeropolous&gt; etc here * hotoatmeal watching * WWW-XMRTalk-Org| (b84bd44d@gateway/web/cgi-irc/kiwiirc.com/ip.184.75.212.77) has joined<br>fluffypony&gt; 2. Brief review of what’s been completed since the previous meeting<br>Slack_3&gt;<br>serhack&gt; hi :slightly_smiling_face:<br>fluffypony&gt; lots of stuff<br>sarang&gt; MRL has working Java test code for complete multi-output bulletproofs<br>sarang&gt; It’s being ported over to C++<br>moneromooo&gt; (not the multi output one)<br>sarang&gt; The Java part is complete<br>moneromooo&gt; Sorry, I meant just about the port ^_^<br>sarang&gt; Discussions are ongoing about if/how the fee structure would be modified to prevent large-output txn DoS<br>fluffypony&gt; what’s wrong with per-byte fees?<br>sarang&gt; You can load a txn with tons of outputs<br>sarang&gt; but verification is linear in the # of outputs<br>dEBRUYNE&gt; fluffypony: verification is linear, whilst size is log<br>dEBRUYNE&gt; basically<br>sarang&gt; So for low fees you can force the network to verify<br>fluffypony&gt; ah ok, makes sense<br>sarang&gt; So we need to incentivize the use of aggregate BPs while basically scaling the fee to the number of outputs etc.<br>sarang&gt; But things are looking good<br>sarang&gt; Verification is still quite efficient<br>sarang&gt; and with the multi-output setup, space savings are unreal<br>moneromooo&gt; In fact, the per byte fee needs to be done first, as per kB is way too coarse for this.<br>sarang&gt; Yeah a single output BP is about 704 bytes, while a 2-output BP is something like 768 bytes<br>sarang&gt; (including commitments)<br>sarang&gt; it’s just too damn good<br>fluffypony&gt; nice<br>dEBRUYNE&gt; For clarification, a single output is currently ~ 6 kB, whereas a 2-output is ~ 12 kB * hotoatmeal was about to ask<br>sarang&gt; So we’ll continue moving forward with porting and testing<br>manifest&gt; serhack here?<br>dEBRUYNE&gt; A typical Monero transaction has 2 ins + 2 outs<br>Slack_3&gt;<br>serhack&gt; yep manifest<br>manifest&gt; i was wondering who was the m8 that was gonna work on the go-library since i started on it myself a little bit swell<br>fluffypony&gt; dEBRUYNE: this would also be a major cost-saving for pool payments<br>fluffypony&gt; manifest: we’re in a meeting<br>sarang&gt; For reference, the size of an M-output BP is 32*(2*log(64*M)+9) bytes (this doesn’t count the amount commitments)<br>sarang&gt; add 32 bytes for each of the M amount commitments if you want to include them<br>sarang&gt; (log is base 2)<br>Slack_3&gt;<br>rehrar&gt; manifest you can hop on mattermost.getmonero.org. Serhack is also there and you guys can PM and chat so as not to disrupt the meeting. Thanks. :)<br>ArticMine&gt; I have to give some thought to the fees to deal with the verification issue<br>fluffypony&gt; ok so beyond BP is there anything else worth noting?<br>sarang&gt; We do require a power of 2 in the # of outputs * Gdhhyfjjs467 (adf42c28@gateway/web/cgi-irc/kiwiirc.com/ip.173.244.44.40) has joined<br>pigeons&gt; So sometimes you just create an additional change output, or how do you cause always a power of 2?<br>sarang&gt; We’ll need to either pad with dummy outputs or split into power-of-2 proofs<br>ArticMine&gt; Split the change into two tx * WWW-XMRTalk-Org| has quit (Quit: <a target="_blank" rel="noopener" href="http://www.kiwiirc.com/">http://www.kiwiirc.com/</a> - A hand crafted IRC client)<br>pigeons&gt; OK<br>sarang&gt; The dummy output doesn’t need to actually represent anything<br>sarang&gt; It just needs to be there for the proof<br>sarang&gt; It can be amount 0<br>ArticMine&gt; that will work also<br>sarang&gt; Anyway, that’s my 3 cents<br>luigi1111&gt; Better to split<br>luigi1111&gt; Space is cheap gp<br>luigi1111&gt; Cpu is expensive*<br>ArticMine&gt; We will have to price cpu<br>moneromooo&gt; There’s a possible optimization for “filler” outs AIUI.<br>luigi1111&gt; Probably not as good as not using them :)<br>sarang&gt; There aren’t any security proofs for a non-power-of-2 proof<br>moneromooo&gt; I was led to think it was not inherent in the scheme, though ?<br>sarang&gt; It is<br>moneromooo&gt; aw…<br>sarang&gt; At least for right now<br>sarang&gt; There’s a recursive step that split arrays in half<br>ArticMine&gt; The issue I see is that the penalty only prices space<br>sarang&gt; The authors of the paper are looking into a generalization, but it doesn’t exist yet<br>luigi1111&gt; That’s interesting<br>fluffypony&gt; ok so<br>fluffypony&gt; anything else from the last two weeks worth noting?<br>sarang&gt; suraeNoether is completing review for multisig<br>sarang&gt; He is unable to be here today * amiuhle (<del><a href="mailto:&#x61;&#109;&#x69;&#117;&#104;&#x6c;&#x65;&#x40;&#x32;&#x30;&#54;&#46;&#50;&#x32;&#51;&#x2e;&#49;&#55;&#56;&#46;&#x32;&#55;">&#x61;&#109;&#x69;&#117;&#104;&#x6c;&#x65;&#x40;&#x32;&#x30;&#54;&#46;&#50;&#x32;&#51;&#x2e;&#49;&#55;&#56;&#46;&#x32;&#55;</a>) has joined<br>Gdhhyfjjs467&gt; Has a code freeze date for the next for been set yet?<br>fluffypony&gt; Gdhhyfjjs467: yeah we’ll be branching towards the end of the month<br>fluffypony&gt; assuming our comfort levels are ok<br>Slack_3&gt;<br>rehrar&gt; This was discussed briefly in MRL channel with the idea that if BPs are not too far off, would it be worth delaying the next hard fork by a couple months so it can be in?<br>dEBRUYNE&gt; The plan is to include multisig right?<br>dEBRUYNE&gt; ^ fluffypony<br>luigi1111&gt; Yes<br>fluffypony&gt; no need to delay the hard fork<br>luigi1111&gt; I don’t think the upcoming fork does anything useful though<br>luigi1111&gt; So there’s that<br>fluffypony&gt; if BP is ready it’ll go into the Sept fork<br>dEBRUYNE&gt; Should we fork if there’s nothing to fork for?<br>luigi1111&gt; Who knows ^_^<br>fluffypony&gt; luigi1111: consistency, then<br>fluffypony&gt; well, that’s what we committed to with the fork schedule<br>fluffypony&gt; “even if it’s just bumping the block version number”<br>dEBRUYNE&gt; Sure, but didn’t we also discuss slowing things down once the ecosystem got bigger?<br>moneromooo&gt; We did not commit to an exact fork schedule.<br>luigi1111&gt; And who is this we :)<br>moneromooo&gt; I, at least, did not :P<br>hotoatmeal&gt; does the wallet release schedule track the protocol fork schedule exactly?<br>hotoatmeal&gt; or do they have different cadences<br>moneromooo&gt; The wallet needs to update for a fairly large subset of consensus changes.<br>pigeons&gt; the wallet-cli and wallet-rpc are included with the daemon release that supports the fork<br>moneromooo&gt; So it’s convenient to release at the same time.<br>fluffypony&gt; dEBRUYNE: I don’t think we’re at a point where we can go to annual<br>moneromooo&gt; Besides, the wallet and daemon rely on the same libs.<br>Slack_3&gt;<br>rehrar&gt; Isn’t ZMQ also in the new release? Or has that been there for a while now?<br>fluffypony&gt; yes ZMQ is in the new release<br>moneromooo&gt; There’s some of it in, but some of it’s still missing.<br>pigeons&gt; there is some support for zmq over rpc, and more is comming, like tx/block notify and some changes to the existing zmq rpc * cialu has quit (Ping timeout: 240 seconds)<br>pigeons&gt; *rpc over zmq<br>hotoatmeal&gt; moneromooo: yeah, mainly thinking about when I need to spend time to get those two memwipe patches (and the third I haven’t written yet) reviewed/merged<br>pigeons&gt; the notify is what the people i hear from are waiting for, and tewinget told me a few weeks ago he’s got the basics worked out<br>Slack_3&gt;<br>rehrar&gt; Are we still waiting on him for stuff?<br>moneromooo&gt; There’s a patch waiting on changes IIRC.<br>moneromooo&gt; (for 0mq)<br>Slack_3&gt;<br>rehrar&gt; *sigh* tewinget, can you please get this stuff done? Seriously.<br>moneromooo&gt; Especially as I think some of the large pool speedups were lost.<br>moneromooo&gt; (not 100% sure)<br>hotoatmeal&gt; is there a way to detect that the network has forked, and your client hasn’t gone with it?<br>moneromooo&gt; Kinda.<br>hotoatmeal&gt; my local daemon got left behind on the last one, because I forgot to update<br>fluffypony&gt; you can make an educated guess<br>hotoatmeal&gt; cue colorful headscratching<br>moneromooo&gt; Current daemon should moan if it sees blocks with a higher version than what it knows about.<br>fluffypony&gt; and there’s auto-update records that notify<br>moneromooo&gt; The block verison thing is a bit vulnerable to someone mining a bad block on purpose to make you think there’s been a fork though.<br>fluffypony&gt; yeah<br>moneromooo&gt; Losing 10 monero in the process or whatever it is :)<br>fluffypony&gt; ok let’s move it along, then<br>fluffypony&gt; 3. Code + ticket discussion / Q &amp; A<br>fluffypony&gt; are there any issues that could do with some input / resolution?<br>moneromooo&gt; The handful of oldest ones.<br>moneromooo&gt; The PRNG one.<br>moneromooo&gt; ones.<br>moneromooo&gt; For multisig, I think it’s pretty much ready to go in, stoffu’s done a lot of careful reviewing.<br>fluffypony&gt; ok - what’s the blocker on switching to the Bitcoin one?<br>hotoatmeal&gt; moneromooo: what still needs doing / deciding on your part of the memwipe ones, and how can I help there?<br>moneromooo&gt; Mainly deciding whether we want to, or not.<br>moneromooo&gt; And bitcoin has two RNGs, the one I ported, and one that’s closer to what we have. so there’s the possibility of entropy attrition using only the “good” one.<br>moneromooo&gt; hotoatmeal: the only thing left IIRC was switching from std::vector<br>char&gt; to std::unique_ptr<br>char[]&gt; and I feel more confident getting it right with vector.<br>moneromooo&gt; Other than that, nothing I think.<br>fluffypony&gt; moneromooo: by “good” one you mean the ported one?<br>moneromooo&gt; That can be done later by someoine who’s familiar with how the refcounting works with operators though.<br>moneromooo&gt; Yes. The one that uses getrandom, etc. * Gdhhyfjjs467 has quit (Quit: <a target="_blank" rel="noopener" href="http://www.kiwiirc.com/">http://www.kiwiirc.com/</a> - A hand crafted IRC client)<br>fluffypony&gt; ok so I think if they haven’t hit entropy attrition problems over the past few years it’s unlikely we will - thoughts?<br>moneromooo&gt; Let me rephrase:<br>moneromooo&gt; Bitcoin has two RNGs: a good one using HW, and a… hmmm, less good ? one similar to our keccak based one<br>moneromooo&gt; Using the keccak based one does not deplete entropy nearly as fast as using the good one. Monero can use a lot of entropy (eg, range proofs).<br>moneromooo&gt; Therefore, I’m wondering whether using the good one all the time is worse than not.<br>hotoatmeal&gt; moneromooo: ok, I’ll pick up the vector vs unique_ptr part of that later this month<br>moneromooo&gt; Thanks<br>fluffypony&gt; ok so what if we used the good one for critical stuff like privkey generation * Gdhhyfjjs467 (adf42c28@gateway/web/cgi-irc/kiwiirc.com/ip.173.244.44.40) has joined<br>fluffypony&gt; and output selection<br>hotoatmeal&gt; and if you give me some pointers, can look at whatever that refcounted operators thing is in Jan<br>fluffypony&gt; and the stream one for range proofs<br>moneromooo&gt; Well, if I knew that, I’d know the answer to my question, since they’re opposites.<br>moneromooo&gt; Anyway, to go back to multisig, I tihnk it’s good to go now. If you haven’t yet reviewed it, and want to do so, do so now. * hotoatmeal drops out<br>fluffypony&gt; ok<br>fluffypony&gt; 4. Any additional meeting items<br>moneromooo&gt; When do we want bulletproofs on testnet ?<br>dEBRUYNE&gt; Tomorrow!<br>fluffypony&gt; hah hah<br>moneromooo&gt; A day may be a bit short to get people to update in time.<br>fluffypony&gt; are we going to wait for the multi output stuff?<br>sarang&gt; I think we should<br>moneromooo&gt; Not sure. This is not quite finished (multiple of 2 requirement), and has a non trivial impact on fees.<br>sarang&gt; Hrmm true, the fee thing<br>sarang&gt; :/<br>moneromooo&gt; And I’d really, really like to get smaller txes double plus quick.<br>fluffypony&gt; ok so how would this work<br>ArticMine&gt; A lot of people do<br>sarang&gt; In case it’s relevant, every single-output proof is still a valid multiproof<br>moneromooo&gt; That’s nice.<br>sarang&gt; (provided we define the Gi and Hi in the same order)<br>sarang&gt; (not sure if my extended code addressed that, will check)<br>moneromooo&gt; So, no clear votes for or against. Except me ^_^ so that’s 100% of expressed votes :P * sarang checks the math on that<br>fluffypony&gt; moneromooo: I asked how it would work<br>moneromooo&gt; The fork ? I imagine similar to rct. Allow bulletproofs at fork f, optionally disallow borromean at f+1.<br>moneromooo&gt; (the code currently does not do that second part)<br>moneromooo&gt; That might become a bit more complicated if we start allowing aggregated proofs at f+1.<br>moneromooo&gt; But not very much.<br>dEBRUYNE&gt; so moneromooo, you’d like to start with single output right? And then eventually switch to multioutput<br>moneromooo&gt; Yes.<br>Slack_3&gt;<br>rehrar&gt; Sorry if this was answered, but is there an ETA on multioutput port from Java? * Huskar has quit (Quit: Konversation terminated!)<br>moneromooo&gt; No. It doesn’t appear to be a lot of work though.<br>fluffypony&gt; so then txs with more than 1 output would use borromean? * blasty- (</del><a href="mailto:&#98;&#x6c;&#97;&#x73;&#x74;&#121;&#64;&#x73;&#104;&#97;&#x64;&#111;&#x77;&#x62;&#x72;&#x6f;&#107;&#x65;&#46;&#114;&#115;">&#98;&#x6c;&#97;&#x73;&#x74;&#121;&#64;&#x73;&#104;&#97;&#x64;&#111;&#x77;&#x62;&#x72;&#x6f;&#107;&#x65;&#46;&#114;&#115;</a>) has joined<br>moneromooo&gt; No. They’d use two bulletproofs.<br>sarang&gt; yup<br>Slack_3&gt;<br>rehrar&gt; Which is still a savings.<br>sarang&gt; Still great space savings<br>sarang&gt; And no DoS issues<br>dEBRUYNE&gt; 2 bulletproofs is 1.3 kb give or take right?<br>fluffypony&gt; ok<br>dEBRUYNE&gt; And we can keep our current fee structure<br>sarang&gt; dEBRUYNE: yes<br>moneromooo&gt; Most of it, in fact. Txes are <del>2.2 kB.<br>Slack_3&gt;<br>rehrar&gt; I think that’s worth it. And then it can be enhanced even further with multioutput later. But the immediate savings would be appreciated.<br>Slack_3&gt;<br>rehrar&gt; And gives time for the fee dislogue<br>fluffypony&gt; and what’s our confidence level like in this? like is it March-fork-worthy?<br>Slack_3&gt;<br>rehrar&gt; Dialogue*<br>moneromooo&gt; Well, we can know better if we fork in a couple days on testnet :)<br>ArticMine&gt; I have an idea on the fee issue<br>Slack_3&gt;<br>rehrar&gt; It can be deployed to testnet asap no.<br>Slack_3&gt;<br>rehrar&gt; ?<br>moneromooo&gt; That’s what I’m asking about, yes.<br>fluffypony&gt; could we fork testnet this coming weekend?<br>moneromooo&gt; Works for me. Gives time for review.<br>Slack_3&gt;<br>rehrar&gt; Exciting!<br>sarang&gt; Yes and the code should definitely be reviewed by others<br>endogenic&gt; who?<br>endogenic&gt; if you had your pick<br>JollyMort[m]&gt; could someone do me a favor and send me the log of this channel from 2017-04-18?<br>sarang&gt; Ideally andytoshi since he’s a paper author<br>moneromooo&gt; If I had my pick…<br>sarang&gt; suraeNoether<br>fluffypony&gt; Satoshi<br>endogenic&gt; fluffypony: on it<br>sarang&gt; Someone who digs the maths<br>Gdhhyfjjs467&gt; So Evan duffield?<br>dEBRUYNE&gt; luigi1111 I guess<br>endogenic&gt; vtnerd hyc fyi<br>moneromooo&gt; Oh yeah, luigi1111 is a good one.<br>Slack_3&gt;<br>rehrar&gt; Let’s just get all hands on deck for this?<br>endogenic&gt; ok that means you too rehrar<br>Gdhhyfjjs467&gt; Lol jk. I like andytoshi idea<br>sarang&gt; I’m sure we’ll find additional optimizations… I know for a fact my implementation of scalar operations into vectors could be refactored<br>Slack_3&gt;<br>rehrar&gt; I will understand none of it, but I’ll look at it and either nod approvingly or cringe based on a coin toss.<br>sarang&gt; but I didn’t in Java in order to keep it clean and understandable<br>endogenic&gt; i move to instate rehrar as new RNG<br>moneromooo&gt; The slice op ? Yes, but I don’t think it takes much time compared to the muls.<br>sarang&gt; Random Nod Generator? * cialu (</del><a href="mailto:&#x63;&#105;&#x61;&#108;&#x75;&#64;&#49;&#53;&#x31;&#46;&#52;&#49;&#46;&#49;&#51;&#x30;&#x2e;&#49;&#x32;&#x37;">&#x63;&#105;&#x61;&#108;&#x75;&#64;&#49;&#53;&#x31;&#46;&#52;&#49;&#46;&#49;&#51;&#x30;&#x2e;&#49;&#x32;&#x37;</a>) has joined<br>sarang&gt; Well and operations involving many vector ops could run a single loop per element, instead of per operation<br>sarang&gt; but they’re generally fast and it makes things clean * nicksname has quit (Ping timeout: 260 seconds)<br>sarang&gt; I’m not a huge fan of sacrificing clarity for a tiny speedup<br>sarang&gt; I’d like to chat with moneromooo post-meeting about our basepoint selection, to ease the transition into multiproofs later<br>sarang&gt; For those who want to compare code to paper, this is the paper: <a target="_blank" rel="noopener" href="http://web.stanford.edu/~buenz/pubs/bulletproofs.pdf">http://web.stanford.edu/~buenz/pubs/bulletproofs.pdf</a> * nicksname (adf43028@gateway/web/freenode/ip.173.244.48.40) has joined<br>moneromooo&gt; I pushed the patch as 2883 if people want to start reviewing ^_^<br>Slack_3&gt;<br>rehrar&gt; Can I make a Reddit post calling devs to review it?<br>moneromooo&gt; Reddit.. devs ?<br>dEBRUYNE&gt; ^ that lol<br>Slack_3&gt;<br>rehrar&gt; :P nvm then<br>dEBRUYNE&gt; The people able to review it will be watching Github<br>endogenic&gt; rehrar: answer is in the question :P<br>fluffypony&gt; oh<br>fluffypony&gt; I guess meeting ~done<br>fluffypony&gt; 5. Confirm next meeting date/time<br>fluffypony&gt; Sunday the 17th</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/12/05/devmeeting-20171203/" data-id="cmxju7gan002f25m27jq732dt" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/12/05/devmeeting-20171203/" data-id="cmxk3enub002f29m2hmu9g0xy" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ZeroMQ/" rel="tag">ZeroMQ</a></li></ul>
@@ -251,15 +251,22 @@
     return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
   }
 
-  function formatEtaRange(p50, p90, capped) {
-    if (!isFinite(p50) || p50 < 0) return "--";
+  function formatEtaMinutes(min) {
+    if (min >= 60) return formatHourMin(min);
+    var val = min < 10 ? min.toFixed(1) : String(Math.round(min));
+    return val + " 分鐘";
+  }
+
+  function formatEtaRange(lowMin, highMin, capped) {
+    if (!isFinite(lowMin) || lowMin < 0) return "--";
     if (capped) {
-      return "超過 " + (p50 >= 60 ? formatHourMin(p50) : Math.round(p50) + " 分鐘");
+      return "超過 " + formatEtaMinutes(Math.round(lowMin));
     }
-    var low = Math.max(1, Math.round(p50));
-    var high = isFinite(p90) ? Math.max(low, Math.ceil(p90)) : low;
+    var low = Math.max(1, Math.round(lowMin));
+    var high = isFinite(highMin) ? Math.max(low, Math.round(highMin)) : low;
     if (high >= 60) {
-      return "約 " + formatHourMin(p50) + " 確認";
+      if (low === high) return "約 " + formatEtaMinutes(low) + "確認";
+      return "約 " + formatEtaMinutes(low) + " – " + formatEtaMinutes(high) + "確認";
     }
     if (low === high) {
       return "約 " + low + " 分鐘確認";
@@ -281,13 +288,14 @@
     recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
 
     if (recTier) {
-      etaMainEl.textContent = formatEtaRange(Number(recTier.p50_min), Number(recTier.p90_min), Boolean(recTier.capped));
+      var recLow = Number(recTier.mean_min) || Number(recTier.p50_min);
+      etaMainEl.textContent = formatEtaRange(recLow, Number(recTier.p90_min), Boolean(recTier.capped));
       var feeXmr = Number(recTier.typical_fee_xmr);
       var twdRate = payload.price && Number(payload.price.twd);
       if (isFinite(feeXmr) && feeXmr > 0) {
         if (isFinite(twdRate) && twdRate > 0) {
           var feeTwd = feeXmr * twdRate;
-          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 1 ? "NT$" + feeTwd.toFixed(2) : "NT$" + feeTwd.toFixed(1);
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 10 ? "NT$" + feeTwd.toFixed(1) : "NT$" + Math.round(feeTwd).toLocaleString("en-US");
           etaSubEl.textContent = "預估單筆手續費約 " + twdText;
         } else {
           etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
@@ -318,6 +326,196 @@
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (json) { if (json) render(json); })
       .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">公共節點狀態</h3>
+  <div class="widget xmr-nodes-widget" id="xmr-nodes-widget" data-api="https://eta.xmr-tw.org/api/v1/nodes">
+    <ul class="xmr-nodes-list" data-role="list">
+      <li class="xmr-node-item is-checking" data-node-id="node1">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 1</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node1.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node1.xmr-tw.org:18081" aria-label="複製 Node 1 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="node2">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 2</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node2.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node2.xmr-tw.org:18081" aria-label="複製 Node 2 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="opennode">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>OpenNode</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">opennode.xmr-tw.org:18089</code>
+          <button type="button" class="xmr-node-copy" data-copy="opennode.xmr-tw.org:18089" aria-label="複製 OpenNode 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="testnet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Testnet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">testnet.xmr-tw.org:28081</code>
+          <button type="button" class="xmr-node-copy" data-copy="testnet.xmr-tw.org:28081" aria-label="複製 Testnet 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="stagenet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Stagenet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">stagenet.xmr-tw.org:38081</code>
+          <button type="button" class="xmr-node-copy" data-copy="stagenet.xmr-tw.org:38081" aria-label="複製 Stagenet 位址">複製</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="xmr-nodes-note" data-role="note" hidden></div>
+    <a class="xmr-eta-more" href="/nodes/">查看節點連線說明 →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-nodes-widget");
+  if (!root) return;
+
+  var apiUrl = root.getAttribute("data-api");
+
+  var noteEl = root.querySelector('[data-role="note"]');
+
+  function copyText(text, btn) {
+    function done() {
+      var orig = btn.textContent;
+      btn.textContent = "已複製";
+      btn.classList.add("is-copied");
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("is-copied");
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  root.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".xmr-node-copy") : null;
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy");
+    if (val) copyText(val, btn);
+  });
+
+  if (typeof window.fetch !== "function" || !apiUrl) return;
+
+  function setItemState(li, node) {
+    var state = node.status || "offline";
+    var isTest = node.network && node.network !== "mainnet";
+    li.className = "xmr-node-item is-" + state + (isTest ? " is-test" : "");
+
+    var stateEl = li.querySelector('[data-role="state"]');
+    var addrEl = li.querySelector('[data-role="addr"]');
+    var copyBtn = li.querySelector(".xmr-node-copy");
+
+    if (addrEl && node.address) {
+      addrEl.textContent = node.address;
+    }
+    if (copyBtn && node.address) {
+      copyBtn.setAttribute("data-copy", node.address);
+    }
+
+    if (!stateEl) return;
+    if (state === "online") {
+      stateEl.textContent = node.height ? "#" + Number(node.height).toLocaleString("en-US") : "在線";
+      var tip = "正常同步";
+      if (isFinite(Number(node.latency_ms)) && node.latency_ms !== null) {
+        tip += " · " + node.latency_ms + " ms";
+      }
+      stateEl.title = tip;
+    } else if (state === "syncing") {
+      stateEl.textContent = node.height_lag > 0 ? "落後 " + node.height_lag + " 塊" : "同步中";
+      stateEl.title = "節點同步中";
+    } else if (state === "checking") {
+      stateEl.textContent = "檢查中";
+      stateEl.title = "";
+    } else {
+      stateEl.textContent = "離線";
+      stateEl.title = "無法連線至節點 RPC";
+    }
+  }
+
+  function render(payload) {
+    var nodes = payload && payload.nodes;
+    if (!Array.isArray(nodes)) return;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var li = root.querySelector('[data-node-id="' + node.id + '"]');
+      if (li) setItemState(li, node);
+    }
+
+    if (noteEl) {
+      noteEl.hidden = true;
+      noteEl.textContent = "";
+    }
+  }
+
+  function showUnavailable() {
+    var items = root.querySelectorAll(".xmr-node-item");
+    for (var i = 0; i < items.length; i++) {
+      var isTest = items[i].classList.contains("is-test");
+      items[i].className = "xmr-node-item is-checking" + (isTest ? " is-test" : "");
+      var st = items[i].querySelector('[data-role="state"]');
+      if (st) st.textContent = "未知";
+    }
+    if (noteEl) {
+      noteEl.textContent = "暫時無法連線至狀態 API，節點可能維護中。";
+      noteEl.hidden = false;
+    }
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) {
+        if (json) render(json);
+        else showUnavailable();
+      })
+      .catch(function () {
+        showUnavailable();
+      });
   }
 
   load();

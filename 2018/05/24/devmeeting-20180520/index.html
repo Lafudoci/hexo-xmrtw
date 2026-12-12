@@ -35,7 +35,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-2">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-4">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -126,12 +126,12 @@
 <span id="more"></span>
 <p>以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/index.php/article/devmeeting_2018-05-20">https://monerobase.com/index.php/article/devmeeting_2018-05-20</a> </p>
 <p>完整會議紀錄： </p>
-<p>1:00 PM rehrar&gt; alright, meeting time!<br>1:01 PM rehrar&gt; <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/222">https://github.com/monero-project/meta/issues/222</a><br>1:01 PM rehrar&gt; 1. Greetings<br>1:01 PM rehrar&gt; Who’s ready to Monerooooo? Let me see you raise those hands and raise those voices!!!<br>1:02 PM rbrunner&gt; I don’t know how to mooo<br>1:02 PM → serhack joined (1f9d7c0b@gateway/web/cgi-irc/kiwiirc.com/ip.31.157.124.11)<br>1:02 PM erciccione_[m]&gt; whoop whoop<br>1:02 PM serhack&gt; Hi!<br>1:02 PM serhack&gt; Hi<br>1:02 PM cryptochangement&gt; rbrunner: only mooo can moo of course<br>1:02 PM rbrunner&gt; :)<br>1:02 PM rehrar&gt; Weak response. I said who’s readaaaaay?<br>1:02 PM — +moneromooo looks on suspiciously<br>1:02 PM @ArticMine&gt; hi<br>1:02 PM rehrar&gt; <em>sigh</em> Monero isn’t a rock concert, I guess.<br>1:02 PM shortfinal&gt; x<br>1:03 PM endogenic&gt; sort of here<br>1:03 PM rehrar&gt; moneromooo is a confusing name. It implies cow, but he’s obviously the GOAT ;)<br>1:03 PM vp11&gt; lol<br>1:03 PM rehrar&gt; (just learned what that meant recently)<br>1:04 PM rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:04 PM rehrar&gt; Tell me, people. Watcha been up to? Increase our morale in the market of blood.<br>1:05 PM serhack&gt; Monero Integrations Team released the Monero Payment Gateway for Opencart, a popular e-shop platform. <a target="_blank" rel="noopener" href="https://github.com/monero-integrations/monerocart">https://github.com/monero-integrations/monerocart</a><br>1:05 PM +moneromooo&gt; More sync bug fixing.<br>1:05 PM → glv joined (<del>glv@2a01:e34:ed03:c7d0:b8d2:10a6:1568:afb8)<br>1:05 PM rehrar&gt; woohoo!<br>1:06 PM +moneromooo&gt; automatic popping of bad version blocks by stoffu (when the user doesn’t update in time despite monerod moaning about it)<br>1:06 PM rehrar&gt; where are we at with 0.12.1? Mr. Potatohead said he’d be working on that this weekend, right?<br>1:07 PM ⇐ sneurlax quit (</del><a href="mailto:&#x72;&#x40;&#49;&#x37;&#x33;&#46;&#x32;&#53;&#x34;&#46;&#50;&#51;&#x33;&#x2e;&#x32;">&#x72;&#x40;&#49;&#x37;&#x33;&#46;&#x32;&#53;&#x34;&#46;&#50;&#51;&#x33;&#x2e;&#x32;</a>) Ping timeout: 260 seconds<br>1:07 PM ⇐ lithiumpt quit (<del><a href="mailto:&#x6c;&#x69;&#116;&#104;&#105;&#117;&#x6d;&#112;&#x74;&#x40;&#x31;&#x38;&#53;&#x2e;&#x31;&#53;&#x36;&#46;&#x31;&#55;&#x35;&#46;&#49;&#48;&#56;">&#x6c;&#x69;&#116;&#104;&#105;&#117;&#x6d;&#112;&#x74;&#x40;&#x31;&#x38;&#53;&#x2e;&#x31;&#53;&#x36;&#46;&#x31;&#55;&#x35;&#46;&#49;&#48;&#56;</a>) Ping timeout: 248 seconds<br>1:07 PM +moneromooo&gt; fluffypony said monday last time. Whether this is the last delay or not, who knows.<br>1:07 PM rehrar&gt; 0.12.1 will eventually just become 0.13<br>1:07 PM cryptochangement&gt; iirc he said there’s some git stuff to be done with reverting something and such<br>1:08 PM iDunk&gt; Hmm, he made an Asylum4You type thing for one of the PRs.<br>1:09 PM ⇐ NonaSuomy quit (</del>NonaSuomy@kodi/staff/TeknoJuce) Ping timeout: 250 seconds<br>1:10 PM rehrar&gt; anyone do anything recently? We been a bit slow?<br>1:10 PM rbrunner&gt; I started to program my MMS design for easy multisig. Progress is good so far, and I already know that the raw number of lines of code will be quite reasonable<br>1:10 PM ⇐ amiuhle quit (<del><a href="mailto:&#x61;&#x6d;&#105;&#117;&#104;&#x6c;&#101;&#64;&#83;&#48;&#49;&#48;&#54;&#54;&#x34;&#x37;&#x37;&#55;&#x64;&#97;&#x39;&#x38;&#x38;&#x39;&#x33;&#x2e;&#99;&#103;&#46;&#x73;&#104;&#97;&#119;&#x63;&#97;&#98;&#108;&#101;&#x2e;&#110;&#x65;&#x74;">&#x61;&#x6d;&#105;&#117;&#104;&#x6c;&#101;&#64;&#83;&#48;&#49;&#48;&#54;&#54;&#x34;&#x37;&#x37;&#55;&#x64;&#97;&#x39;&#x38;&#x38;&#x39;&#x33;&#x2e;&#99;&#103;&#46;&#x73;&#104;&#97;&#119;&#x63;&#97;&#98;&#108;&#101;&#x2e;&#110;&#x65;&#x74;</a>) Ping timeout: 276 seconds<br>1:10 PM rbrunner&gt; I even found a partner, or better said they found me: asymptotically (u/asymptotically508 on reddit) started to implement a first messaging daemon based on Bitmessage<br>1:11 PM sarang&gt; I finished up an analysis of noninteractive refunds and am finalizing coursework for my upcoming crypto outreach class<br>1:11 PM rehrar&gt; you guys are doing something really awesome!<br>1:12 PM rbrunner&gt; Is there an ELI5 for those refunds somewhere?<br>1:13 PM sarang&gt; Yes, let me pull up the link rbrunner<br>1:13 PM sarang&gt; Here’s the link to the tech note: <a target="_blank" rel="noopener" href="https://www.sharelatex.com/read/vcyxgpntfsgz">https://www.sharelatex.com/read/vcyxgpntfsgz</a><br>1:14 PM serhack&gt; The Mastering Monero Resource needs some feedbacks on the content. If you want to help, please check out on <a target="_blank" rel="noopener" href="https://github.com/monerobook/monerobook/pulls">https://github.com/monerobook/monerobook/pulls</a><br>1:14 PM rbrunner&gt; Thanks, sarang, will check that!<br>1:14 PM sarang&gt; I’ll put it in the MRL repo soon for further review<br>1:14 PM sarang&gt; I’ll be working with some Purdue researchers on a more formal version for journal submission at some point<br>1:14 PM sarang&gt; it’s a good collaboration<br>1:15 PM sarang&gt; Also, BP audits are underway still, nothing new to report<br>1:15 PM sarang&gt; funding is fully complete thanks to rehrar and the many generous contributors<br>1:15 PM rehrar&gt; still looking like completing on time?<br>1:16 PM sarang&gt; I don’t foresee any delays<br>1:16 PM rehrar&gt; yay<br>1:17 PM rehrar&gt; also, thanks serhack for the Mastering Monero update<br>1:17 PM rehrar&gt; anything else fun to report?<br>1:18 PM erciccione_[m]&gt; the guide for the GUI is erady, we only need to implement it<br>1:18 PM erciccione_[m]&gt; rehrar: could you add a link for downloading the guide on the website as soon as 0.12.1 is out?<br>1:19 PM rehrar&gt; sure<br>1:19 PM ⇐ iDunk quit (</del>iDunk@unaffiliated/idunk) Ping timeout: 260 seconds<br>1:19 PM erciccione_[m]&gt; great, thanks.<br>1:19 PM rehrar&gt; alrighty<br>1:19 PM rehrar&gt; I think serhack has one more thing, and then we’ll move on<br>1:20 PM serhack&gt; <a target="_blank" rel="noopener" href="https://masteringmonero.com/book/preview.pdf">https://masteringmonero.com/book/preview.pdf</a> - Mastering Monero Preview with some illustrations<br>1:20 PM rehrar&gt; thanks serhack<br>1:20 PM rehrar&gt; 3. Code + ticket discussion / Q &amp; A<br>1:21 PM rehrar&gt; moneromooo, you wanna take over here? It’d be best if fluffypony was here to help out with 0.12.1 release stuff<br>1:21 PM → iDunk joined (<del>iDunk@unaffiliated/idunk)<br>1:21 PM +moneromooo&gt; I just wait for pony to have some time to merge, really.<br>1:21 PM → NonaSuomy joined (</del>NonaSuomy@kodi/staff/TeknoJuce)<br>1:21 PM +moneromooo&gt; I can answer if there are quetions about code.<br>1:22 PM rehrar&gt; Hopefully he can have the time. He does have a watch after all (as we were all reminded this week)<br>1:22 PM rbrunner&gt; lol<br>1:22 PM vp11&gt; ba-dum-tss<br>1:22 PM gingeropolous&gt; aw jeesh<br>1:23 PM +moneromooo&gt; No code question ?<br>1:23 PM rehrar&gt; Any questions for our emperor moneromooo?<br>1:23 PM gingeropolous&gt; uhhmmm… what needs the most testing?<br>1:23 PM +moneromooo&gt; atm, some private code. I might contact you later if you want to test stuff ^<em>^<br>1:23 PM gingeropolous&gt; ok<br>1:24 PM gingeropolous&gt; and, when are we gonna torture ourselves with another database reformat?<br>1:24 PM +moneromooo&gt; Also last two meetings, I said I had a wallet refresh speedup patchset, and asked if people could time the difference. AFAICT nobody did, so I guess performance is a non issue for people in general.<br>1:24 PM gingeropolous&gt; i timed the diff!<br>1:24 PM → ifntifb93 joined (c4342706@gateway/web/cgi-irc/kiwiirc.com/ip.196.52.39.6)<br>1:24 PM +moneromooo&gt; The v2 db stuff is just waiting for pony to release so we can merge to master.<br>1:24 PM endogenic&gt; moneromooo: private code? monero is so centralized<br>1:24 PM +moneromooo&gt; You did, but then I asked you specifically :)<br>1:24 PM shortfinal&gt; do we have a rough idea as to the next fork? month wise? I know that’s sort of a joke considering we’re still waiting on a point release. but this past fork I remember some discussion about moving the next fork further out, towards october<br>1:24 PM rehrar&gt; no no endogenic. We’re supposed to be the most private cryptocurrency<br>1:25 PM gingeropolous&gt; no no rehrar , we’re the most fungible<br>1:25 PM endogenic&gt; hey we should make the pow algo private too, that way no asics<br>1:25 PM rehrar&gt; oh I hope note shortfinal. Bulletproofs are coming in next fork.<br>1:25 PM gingeropolous&gt; hrm, so database reformat and bulletproofs for 0.13?<br>1:25 PM endogenic&gt; i heard a rumor bulletproofs impl has to be redone<br>1:25 PM gingeropolous&gt; lucky 13.<br>1:25 PM endogenic&gt; any truth?<br>1:25 PM +moneromooo&gt; Yay, I’m totally coding in a pub, with my laptop screen plugged into the sports screen. No privacy.<br>1:25 PM sarang&gt; endogenic: ?<br>1:25 PM rehrar&gt; can’t we just have a ‘NO ASICS ALLOWED’ clause in the code of the PoW algo?<br>1:26 PM endogenic&gt; wow mooo that really narrows it down for us<br>1:26 PM — +moneromooo thinks again and does not feed<br>1:26 PM endogenic&gt; sarang: someone told me they heard that was a result of an audit<br>1:26 PM sarang&gt; oh lol<br>1:26 PM sarang&gt; that<br>1:27 PM → Lloydimiller4</em> joined (<del>Lloydimil@unaffiliated/lloydimiller4)<br>1:27 PM dEBRUYNE&gt; I think sarang joked about that in the MRL channel<br>1:27 PM dEBRUYNE&gt; I can see someone taking it seriously though lol<br>1:27 PM gingeropolous&gt; re: timing, moneromooo - i’ll make a post on reddit to try and get some more testers. its on your fork called some branch something something<br>1:27 PM sarang&gt; BREAKING: no BPs<br>1:27 PM dEBRUYNE&gt; mswip gingeropolous<br>1:27 PM dEBRUYNE&gt; Also PRed I think (not sure if merged)<br>1:27 PM rehrar&gt; bullet proofs aren’t bullet proof<br>1:28 PM +moneromooo&gt; Yes, that one, thanks. It does switch the db to v2 btw.<br>1:28 PM @ArticMine&gt; Someone fell for the joke<br>1:28 PM gingeropolous&gt; or is it mswipe2 dEBRUYNE moneromooo ?<br>1:28 PM shortfinal&gt; I’m falling for it right now, help. can’t get up.<br>1:28 PM shortfinal&gt; lifealert<br>1:28 PM +moneromooo&gt; That one doesn’t exist AFAIK. Joke again ?<br>1:28 PM endogenic&gt; dEBRUYNE: oh ok they were busy at the time so that could have been the case<br>1:29 PM → lithiumpt joined (</del><a href="mailto:&#x6c;&#105;&#116;&#104;&#x69;&#x75;&#109;&#x70;&#116;&#64;&#49;&#56;&#x35;&#46;&#x31;&#53;&#x36;&#46;&#x31;&#x37;&#53;&#46;&#49;&#48;&#56;">&#x6c;&#105;&#116;&#104;&#x69;&#x75;&#109;&#x70;&#116;&#64;&#49;&#56;&#x35;&#46;&#x31;&#53;&#x36;&#46;&#x31;&#x37;&#53;&#46;&#49;&#48;&#56;</a>)<br>1:29 PM cryptochangement&gt; I opened up #3839 earlier for mining to subaddresses but stoffu said there isn’t any demand for it so we shouldn’t do it. do you have an opinion on that or should I just close it?<br>1:29 PM dEBRUYNE&gt; mswip2 gingeropolous<br>1:29 PM gingeropolous&gt; <a target="_blank" rel="noopener" href="https://github.com/moneromooo-monero/bitmonero/tree/mswip2">https://github.com/moneromooo-monero/bitmonero/tree/mswip2</a><br>1:29 PM +moneromooo&gt; It’s whatever is in PR #3716<br>1:30 PM rehrar&gt; mining to subaddress is kind of cool, honestly<br>1:30 PM rehrar&gt; if I post my XMR address on the internet (for donations or whatever)<br>1:30 PM +moneromooo&gt; OMG, 19 files changed to allow mining to a subaddress :S<br>1:31 PM rehrar&gt; and then somebody goes to a pool and puts that XMR address in the pool software, if I mined on that site, then they see how much Monero I mined.<br>1:31 PM cryptochangement&gt; yea… that was also his problem<br>1:31 PM endogenic&gt; moneromooo that’s just it<br>1:31 PM vp11&gt; rehrar, to be honest most people are mining in pools, and pool support to subaddresses is trivial (I think at least a few pools are already doing it)<br>1:31 PM endogenic&gt; multiply that by rebase work<br>1:31 PM endogenic&gt; afk<br>1:32 PM rehrar&gt; bai<br>1:32 PM cryptochangement&gt; it is basically that we shouldn’t parse the mining address until we get to actually constructing the transaction so it slightly touches a bunch of files<br>1:32 PM endogenic&gt; see you<br>1:32 PM +moneromooo&gt; I’ll read it later.<br>1:32 PM rehrar&gt; alright, move in?<br>1:32 PM cryptochangement&gt; ok thnx<br>1:33 PM rehrar&gt; <em>on<br>1:33 PM rehrar&gt; 4. Any additional meeting items<br>1:33 PM rehrar&gt; msvb-lab: wanted to ask something if I remember<br>1:34 PM sarang&gt; Oh, there was a recent proposal for time-limited outputs<br>1:35 PM rbrunner&gt; Saw it on reddit. Is that new, or has any other coin already tried something like that?<br>1:36 PM rehrar&gt; he doesn’t seem to be around so I’ll just paste what he said for people’s information<br>1:36 PM msvb-lab&gt; Ups.<br>1:36 PM rehrar&gt; oh yay!<br>1:36 PM gingeropolous&gt; i doubt any coin has tried it. most coins can just prune spent outs.<br>1:36 PM msvb-lab&gt; Indeed, firmware development for the hardware badges has begun.<br>1:36 PM msvb-lab&gt; And so if any software developers here would like to learn to program embedded systems, they can make our badges light up.<br>1:37 PM msvb-lab&gt; So my question/request is for those who are interested in charlieplexed LED badge circuits to contact me if they want to create firmware.<br>1:37 PM +moneromooo&gt; Relatedly, back when there was talk about daughter chains, I was toying with the idea of having temporary daughter chains, which would live for, N months, a new one starting every N months, offset slightly. Move monero to it for daily use, then anything left moves back before it dies (possibly to the new temp chain, since offset).<br>1:37 PM msvb-lab&gt; I’ll have a set of sneak preview badges in about a month to send out.<br>1:37 PM msvb-lab&gt; That’s all, thanks rehrar.<br>1:37 PM +moneromooo&gt; and then nobody talked about daughter chains ever again for a long time :D<br>1:38 PM sarang&gt; lol<br>1:38 PM sarang&gt; I hadn’t heard that idea<br>1:39 PM rbrunner&gt; As if syncing <em>one</em> chain wasn’t hard enough already :)<br>1:39 PM @ArticMine&gt; Daughter chains that also use demurrage and are merged mined are something that is worth looking at<br>1:39 PM rehrar&gt; is dandelion tx stuff something that can be useful for Moruno?<br>1:39 PM @ArticMine&gt; For pr unable / expiring tx for example<br>1:40 PM +moneromooo&gt; harhar: you mean for monero ?<br>1:40 PM rehrar&gt; mrunooomo: ye<br>1:41 PM rehrar&gt; do people know what I mean when I say dandelion thingies?<br>1:41 PM _Slack&gt; nanoakron&gt; mooo - which PR is the wallet refresh timing one? I’m happy to test<br>1:41 PM vp11&gt; John Alan recently published in r/Monero about the core team GPG keys, mentioning that Riccardo’s key (<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/tree/master/utils/gpg_keys">https://github.com/monero-project/monero/tree/master/utils/gpg_keys</a>) isn’t signed by anyone.<br>1:41 PM vp11&gt; As far as I’m concerned it’s not a big deal, but since a lot of people this week are finding multiple reasons to defecate over our CEO (/s), I thought at least an explanation of why it’s not a big deal could be provided by you, important people :D<br>1:41 PM rehrar&gt; sign via signal is the way to be<br>1:41 PM gingeropolous&gt; nanoakron: moneromooo&gt; It’s whatever is in PR #3716<br>1:42 PM _Slack&gt; nanoakron&gt; Thanks<br>1:42 PM +moneromooo&gt; 3716, and it does upgrade your db to v2, which means you always have to use the v2 patch with that db till it’s merged.<br>1:43 PM rehrar&gt; just google Dandelion Protocol<br>1:43 PM _Slack&gt; nanoakron&gt; Hrm…<br>1:43 PM rehrar&gt; maybe for MRL to look at<br>1:43 PM rehrar&gt; but I think good amount of overlap with kovri<br>1:43 PM rehrar&gt; in terms of what trying to accomplish<br>1:43 PM sarang&gt; The Dandelion Protocol sounds like the title of a PG-rated crime novel<br>1:44 PM rehrar&gt; Baby’s first crime thriller<br>1:44 PM rbrunner&gt; Hm, the links that come up on Google are a year old?<br>1:44 PM rehrar&gt; PIVX implemented it for a reason or other<br>1:44 PM rehrar&gt; basically to make it harder for malicious nodes to tell where tx are coming from<br>1:45 PM sarang&gt; Link to original paper: <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1701.04439.pdf">https://arxiv.org/pdf/1701.04439.pdf</a><br>1:46 PM sarang&gt; Looks like a fun exercise in sparse graph theory<br>1:46 PM rehrar&gt; just a thought<br>1:47 PM rehrar&gt; alright, nothing else?<br>1:47 PM rehrar&gt; confirm next meeting time?<br>1:47 PM rehrar&gt; #twoweeks<br>1:48 PM rehrar&gt; March 3rd. Any objections?<br>1:48 PM dEBRUYNE&gt; Perhaps endogenic could give us an update on MyMonero<br>1:48 PM rehrar&gt; he left<br>1:48 PM dEBRUYNE&gt; If he’s not afk :P<br>1:48 PM endogenic&gt; back now<br>1:48 PM iDunk&gt; Why not January 3rd ?<br>1:48 PM rehrar&gt; hai<br>1:48 PM endogenic&gt; so the desktop apps are out<br>1:48 PM endogenic&gt; go download them on github?<br>1:48 PM endogenic&gt; !</em><br>1:49 PM ifntifb93&gt; will mymonero be in fdroid?<br>1:49 PM endogenic&gt; the ios app is being reviewed by apple. they need extra time<br>1:49 PM endogenic&gt; ifntifb93: yes<br>1:49 PM endogenic&gt; definitely<br>1:49 PM dEBRUYNE&gt; Where’s the announcement haha<br>1:49 PM rehrar&gt; they don’t give you a timeline for that eh endogenic?<br>1:49 PM endogenic&gt; dEBRUYNE: we not launched yet :)<br>1:49 PM dEBRUYNE&gt; Also, I am saddened by the absence of a pre-announcement<br>1:49 PM endogenic&gt; well<br>1:49 PM endogenic&gt; this is it<br>1:50 PM ifntifb93&gt; great! is android apk available already too?<br>1:50 PM dEBRUYNE&gt; Oh perhaps you got me confused<br>1:50 PM endogenic&gt; the mymonero initial release offering<br>1:50 PM dEBRUYNE&gt; I thought the desktop apps were live already :p<br>1:50 PM unknownids&gt; woooo<br>1:50 PM endogenic&gt; ifntifb93: no i’m building the native app<br>1:50 PM unknownids&gt; mymonero ico buy buy buy<br>1:50 PM endogenic&gt; i’ll make the android source repo public so someone can help<br>1:50 PM cryptochangement&gt; is it backed by the MEA tho?<br>1:50 PM endogenic&gt; yes<br>1:50 PM endogenic&gt; naturally<br>1:50 PM cryptochangement&gt; alright I’ll go all in then<br>1:50 PM endogenic&gt; good<br>1:51 PM endogenic&gt; we’ll do a secondary and tertiary offering<br>1:51 PM ifntifb93&gt; mea is great<br>1:51 PM +moneromooo&gt; The amount of bullshit <em>in a dev meeting</em> is wasting everyone’s time.<br>1:51 PM endogenic&gt; said mooo<br>1:51 PM iDunk&gt; That’s why I basically stopped reading them.<br>1:51 PM rehrar&gt; link to Github desktop apps?<br>1:51 PM ⇐ PuebloZag quit (506d1957@gateway/web/freenode/ip.80.109.25.87) Quit: Page closed<br>1:51 PM dEBRUYNE&gt; This I guess -&gt; <a target="_blank" rel="noopener" href="https://github.com/mymonero/mymonero-app-js/releases/tag/v1.0.0-rc3">https://github.com/mymonero/mymonero-app-js/releases/tag/v1.0.0-rc3</a><br>1:52 PM rehrar&gt; great, thanks<br>1:52 PM endogenic&gt; well it seems this isnt the venue<br>1:52 PM cryptochangement&gt; looks like there are binaries and everything so it’s official!<br>1:52 PM endogenic&gt; we may be spamming<br>1:52 PM rehrar&gt; and thanks endogenic :)<br>1:52 PM rehrar&gt; next meeting on the third<br>1:52 PM rehrar&gt; thanks for coming. Meeting over.</p>
+<p>1:00 PM rehrar&gt; alright, meeting time!<br>1:01 PM rehrar&gt; <a target="_blank" rel="noopener" href="https://github.com/monero-project/meta/issues/222">https://github.com/monero-project/meta/issues/222</a><br>1:01 PM rehrar&gt; 1. Greetings<br>1:01 PM rehrar&gt; Who’s ready to Monerooooo? Let me see you raise those hands and raise those voices!!!<br>1:02 PM rbrunner&gt; I don’t know how to mooo<br>1:02 PM → serhack joined (1f9d7c0b@gateway/web/cgi-irc/kiwiirc.com/ip.31.157.124.11)<br>1:02 PM erciccione_[m]&gt; whoop whoop<br>1:02 PM serhack&gt; Hi!<br>1:02 PM serhack&gt; Hi<br>1:02 PM cryptochangement&gt; rbrunner: only mooo can moo of course<br>1:02 PM rbrunner&gt; :)<br>1:02 PM rehrar&gt; Weak response. I said who’s readaaaaay?<br>1:02 PM — +moneromooo looks on suspiciously<br>1:02 PM @ArticMine&gt; hi<br>1:02 PM rehrar&gt; <em>sigh</em> Monero isn’t a rock concert, I guess.<br>1:02 PM shortfinal&gt; x<br>1:03 PM endogenic&gt; sort of here<br>1:03 PM rehrar&gt; moneromooo is a confusing name. It implies cow, but he’s obviously the GOAT ;)<br>1:03 PM vp11&gt; lol<br>1:03 PM rehrar&gt; (just learned what that meant recently)<br>1:04 PM rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:04 PM rehrar&gt; Tell me, people. Watcha been up to? Increase our morale in the market of blood.<br>1:05 PM serhack&gt; Monero Integrations Team released the Monero Payment Gateway for Opencart, a popular e-shop platform. <a target="_blank" rel="noopener" href="https://github.com/monero-integrations/monerocart">https://github.com/monero-integrations/monerocart</a><br>1:05 PM +moneromooo&gt; More sync bug fixing.<br>1:05 PM → glv joined (<del>glv@2a01:e34:ed03:c7d0:b8d2:10a6:1568:afb8)<br>1:05 PM rehrar&gt; woohoo!<br>1:06 PM +moneromooo&gt; automatic popping of bad version blocks by stoffu (when the user doesn’t update in time despite monerod moaning about it)<br>1:06 PM rehrar&gt; where are we at with 0.12.1? Mr. Potatohead said he’d be working on that this weekend, right?<br>1:07 PM ⇐ sneurlax quit (</del><a href="mailto:&#114;&#64;&#x31;&#55;&#x33;&#x2e;&#x32;&#53;&#x34;&#46;&#x32;&#x33;&#51;&#x2e;&#50;">&#114;&#64;&#x31;&#55;&#x33;&#x2e;&#x32;&#53;&#x34;&#46;&#x32;&#x33;&#51;&#x2e;&#50;</a>) Ping timeout: 260 seconds<br>1:07 PM ⇐ lithiumpt quit (<del><a href="mailto:&#108;&#105;&#116;&#x68;&#105;&#x75;&#x6d;&#112;&#x74;&#64;&#x31;&#56;&#x35;&#x2e;&#x31;&#x35;&#54;&#46;&#x31;&#x37;&#x35;&#x2e;&#49;&#48;&#56;">&#108;&#105;&#116;&#x68;&#105;&#x75;&#x6d;&#112;&#x74;&#64;&#x31;&#56;&#x35;&#x2e;&#x31;&#x35;&#54;&#46;&#x31;&#x37;&#x35;&#x2e;&#49;&#48;&#56;</a>) Ping timeout: 248 seconds<br>1:07 PM +moneromooo&gt; fluffypony said monday last time. Whether this is the last delay or not, who knows.<br>1:07 PM rehrar&gt; 0.12.1 will eventually just become 0.13<br>1:07 PM cryptochangement&gt; iirc he said there’s some git stuff to be done with reverting something and such<br>1:08 PM iDunk&gt; Hmm, he made an Asylum4You type thing for one of the PRs.<br>1:09 PM ⇐ NonaSuomy quit (</del>NonaSuomy@kodi/staff/TeknoJuce) Ping timeout: 250 seconds<br>1:10 PM rehrar&gt; anyone do anything recently? We been a bit slow?<br>1:10 PM rbrunner&gt; I started to program my MMS design for easy multisig. Progress is good so far, and I already know that the raw number of lines of code will be quite reasonable<br>1:10 PM ⇐ amiuhle quit (<del><a href="mailto:&#x61;&#x6d;&#x69;&#117;&#104;&#x6c;&#101;&#64;&#83;&#48;&#x31;&#48;&#x36;&#x36;&#x34;&#55;&#x37;&#55;&#100;&#97;&#57;&#56;&#x38;&#x39;&#x33;&#46;&#99;&#x67;&#x2e;&#x73;&#x68;&#x61;&#x77;&#99;&#97;&#98;&#x6c;&#101;&#x2e;&#x6e;&#x65;&#116;">&#x61;&#x6d;&#x69;&#117;&#104;&#x6c;&#101;&#64;&#83;&#48;&#x31;&#48;&#x36;&#x36;&#x34;&#55;&#x37;&#55;&#100;&#97;&#57;&#56;&#x38;&#x39;&#x33;&#46;&#99;&#x67;&#x2e;&#x73;&#x68;&#x61;&#x77;&#99;&#97;&#98;&#x6c;&#101;&#x2e;&#x6e;&#x65;&#116;</a>) Ping timeout: 276 seconds<br>1:10 PM rbrunner&gt; I even found a partner, or better said they found me: asymptotically (u/asymptotically508 on reddit) started to implement a first messaging daemon based on Bitmessage<br>1:11 PM sarang&gt; I finished up an analysis of noninteractive refunds and am finalizing coursework for my upcoming crypto outreach class<br>1:11 PM rehrar&gt; you guys are doing something really awesome!<br>1:12 PM rbrunner&gt; Is there an ELI5 for those refunds somewhere?<br>1:13 PM sarang&gt; Yes, let me pull up the link rbrunner<br>1:13 PM sarang&gt; Here’s the link to the tech note: <a target="_blank" rel="noopener" href="https://www.sharelatex.com/read/vcyxgpntfsgz">https://www.sharelatex.com/read/vcyxgpntfsgz</a><br>1:14 PM serhack&gt; The Mastering Monero Resource needs some feedbacks on the content. If you want to help, please check out on <a target="_blank" rel="noopener" href="https://github.com/monerobook/monerobook/pulls">https://github.com/monerobook/monerobook/pulls</a><br>1:14 PM rbrunner&gt; Thanks, sarang, will check that!<br>1:14 PM sarang&gt; I’ll put it in the MRL repo soon for further review<br>1:14 PM sarang&gt; I’ll be working with some Purdue researchers on a more formal version for journal submission at some point<br>1:14 PM sarang&gt; it’s a good collaboration<br>1:15 PM sarang&gt; Also, BP audits are underway still, nothing new to report<br>1:15 PM sarang&gt; funding is fully complete thanks to rehrar and the many generous contributors<br>1:15 PM rehrar&gt; still looking like completing on time?<br>1:16 PM sarang&gt; I don’t foresee any delays<br>1:16 PM rehrar&gt; yay<br>1:17 PM rehrar&gt; also, thanks serhack for the Mastering Monero update<br>1:17 PM rehrar&gt; anything else fun to report?<br>1:18 PM erciccione_[m]&gt; the guide for the GUI is erady, we only need to implement it<br>1:18 PM erciccione_[m]&gt; rehrar: could you add a link for downloading the guide on the website as soon as 0.12.1 is out?<br>1:19 PM rehrar&gt; sure<br>1:19 PM ⇐ iDunk quit (</del>iDunk@unaffiliated/idunk) Ping timeout: 260 seconds<br>1:19 PM erciccione_[m]&gt; great, thanks.<br>1:19 PM rehrar&gt; alrighty<br>1:19 PM rehrar&gt; I think serhack has one more thing, and then we’ll move on<br>1:20 PM serhack&gt; <a target="_blank" rel="noopener" href="https://masteringmonero.com/book/preview.pdf">https://masteringmonero.com/book/preview.pdf</a> - Mastering Monero Preview with some illustrations<br>1:20 PM rehrar&gt; thanks serhack<br>1:20 PM rehrar&gt; 3. Code + ticket discussion / Q &amp; A<br>1:21 PM rehrar&gt; moneromooo, you wanna take over here? It’d be best if fluffypony was here to help out with 0.12.1 release stuff<br>1:21 PM → iDunk joined (<del>iDunk@unaffiliated/idunk)<br>1:21 PM +moneromooo&gt; I just wait for pony to have some time to merge, really.<br>1:21 PM → NonaSuomy joined (</del>NonaSuomy@kodi/staff/TeknoJuce)<br>1:21 PM +moneromooo&gt; I can answer if there are quetions about code.<br>1:22 PM rehrar&gt; Hopefully he can have the time. He does have a watch after all (as we were all reminded this week)<br>1:22 PM rbrunner&gt; lol<br>1:22 PM vp11&gt; ba-dum-tss<br>1:22 PM gingeropolous&gt; aw jeesh<br>1:23 PM +moneromooo&gt; No code question ?<br>1:23 PM rehrar&gt; Any questions for our emperor moneromooo?<br>1:23 PM gingeropolous&gt; uhhmmm… what needs the most testing?<br>1:23 PM +moneromooo&gt; atm, some private code. I might contact you later if you want to test stuff ^<em>^<br>1:23 PM gingeropolous&gt; ok<br>1:24 PM gingeropolous&gt; and, when are we gonna torture ourselves with another database reformat?<br>1:24 PM +moneromooo&gt; Also last two meetings, I said I had a wallet refresh speedup patchset, and asked if people could time the difference. AFAICT nobody did, so I guess performance is a non issue for people in general.<br>1:24 PM gingeropolous&gt; i timed the diff!<br>1:24 PM → ifntifb93 joined (c4342706@gateway/web/cgi-irc/kiwiirc.com/ip.196.52.39.6)<br>1:24 PM +moneromooo&gt; The v2 db stuff is just waiting for pony to release so we can merge to master.<br>1:24 PM endogenic&gt; moneromooo: private code? monero is so centralized<br>1:24 PM +moneromooo&gt; You did, but then I asked you specifically :)<br>1:24 PM shortfinal&gt; do we have a rough idea as to the next fork? month wise? I know that’s sort of a joke considering we’re still waiting on a point release. but this past fork I remember some discussion about moving the next fork further out, towards october<br>1:24 PM rehrar&gt; no no endogenic. We’re supposed to be the most private cryptocurrency<br>1:25 PM gingeropolous&gt; no no rehrar , we’re the most fungible<br>1:25 PM endogenic&gt; hey we should make the pow algo private too, that way no asics<br>1:25 PM rehrar&gt; oh I hope note shortfinal. Bulletproofs are coming in next fork.<br>1:25 PM gingeropolous&gt; hrm, so database reformat and bulletproofs for 0.13?<br>1:25 PM endogenic&gt; i heard a rumor bulletproofs impl has to be redone<br>1:25 PM gingeropolous&gt; lucky 13.<br>1:25 PM endogenic&gt; any truth?<br>1:25 PM +moneromooo&gt; Yay, I’m totally coding in a pub, with my laptop screen plugged into the sports screen. No privacy.<br>1:25 PM sarang&gt; endogenic: ?<br>1:25 PM rehrar&gt; can’t we just have a ‘NO ASICS ALLOWED’ clause in the code of the PoW algo?<br>1:26 PM endogenic&gt; wow mooo that really narrows it down for us<br>1:26 PM — +moneromooo thinks again and does not feed<br>1:26 PM endogenic&gt; sarang: someone told me they heard that was a result of an audit<br>1:26 PM sarang&gt; oh lol<br>1:26 PM sarang&gt; that<br>1:27 PM → Lloydimiller4</em> joined (<del>Lloydimil@unaffiliated/lloydimiller4)<br>1:27 PM dEBRUYNE&gt; I think sarang joked about that in the MRL channel<br>1:27 PM dEBRUYNE&gt; I can see someone taking it seriously though lol<br>1:27 PM gingeropolous&gt; re: timing, moneromooo - i’ll make a post on reddit to try and get some more testers. its on your fork called some branch something something<br>1:27 PM sarang&gt; BREAKING: no BPs<br>1:27 PM dEBRUYNE&gt; mswip gingeropolous<br>1:27 PM dEBRUYNE&gt; Also PRed I think (not sure if merged)<br>1:27 PM rehrar&gt; bullet proofs aren’t bullet proof<br>1:28 PM +moneromooo&gt; Yes, that one, thanks. It does switch the db to v2 btw.<br>1:28 PM @ArticMine&gt; Someone fell for the joke<br>1:28 PM gingeropolous&gt; or is it mswipe2 dEBRUYNE moneromooo ?<br>1:28 PM shortfinal&gt; I’m falling for it right now, help. can’t get up.<br>1:28 PM shortfinal&gt; lifealert<br>1:28 PM +moneromooo&gt; That one doesn’t exist AFAIK. Joke again ?<br>1:28 PM endogenic&gt; dEBRUYNE: oh ok they were busy at the time so that could have been the case<br>1:29 PM → lithiumpt joined (</del><a href="mailto:&#108;&#x69;&#116;&#x68;&#x69;&#x75;&#x6d;&#x70;&#116;&#x40;&#x31;&#x38;&#x35;&#x2e;&#49;&#53;&#x36;&#x2e;&#49;&#x37;&#x35;&#46;&#49;&#x30;&#x38;">&#108;&#x69;&#116;&#x68;&#x69;&#x75;&#x6d;&#x70;&#116;&#x40;&#x31;&#x38;&#x35;&#x2e;&#49;&#53;&#x36;&#x2e;&#49;&#x37;&#x35;&#46;&#49;&#x30;&#x38;</a>)<br>1:29 PM cryptochangement&gt; I opened up #3839 earlier for mining to subaddresses but stoffu said there isn’t any demand for it so we shouldn’t do it. do you have an opinion on that or should I just close it?<br>1:29 PM dEBRUYNE&gt; mswip2 gingeropolous<br>1:29 PM gingeropolous&gt; <a target="_blank" rel="noopener" href="https://github.com/moneromooo-monero/bitmonero/tree/mswip2">https://github.com/moneromooo-monero/bitmonero/tree/mswip2</a><br>1:29 PM +moneromooo&gt; It’s whatever is in PR #3716<br>1:30 PM rehrar&gt; mining to subaddress is kind of cool, honestly<br>1:30 PM rehrar&gt; if I post my XMR address on the internet (for donations or whatever)<br>1:30 PM +moneromooo&gt; OMG, 19 files changed to allow mining to a subaddress :S<br>1:31 PM rehrar&gt; and then somebody goes to a pool and puts that XMR address in the pool software, if I mined on that site, then they see how much Monero I mined.<br>1:31 PM cryptochangement&gt; yea… that was also his problem<br>1:31 PM endogenic&gt; moneromooo that’s just it<br>1:31 PM vp11&gt; rehrar, to be honest most people are mining in pools, and pool support to subaddresses is trivial (I think at least a few pools are already doing it)<br>1:31 PM endogenic&gt; multiply that by rebase work<br>1:31 PM endogenic&gt; afk<br>1:32 PM rehrar&gt; bai<br>1:32 PM cryptochangement&gt; it is basically that we shouldn’t parse the mining address until we get to actually constructing the transaction so it slightly touches a bunch of files<br>1:32 PM endogenic&gt; see you<br>1:32 PM +moneromooo&gt; I’ll read it later.<br>1:32 PM rehrar&gt; alright, move in?<br>1:32 PM cryptochangement&gt; ok thnx<br>1:33 PM rehrar&gt; <em>on<br>1:33 PM rehrar&gt; 4. Any additional meeting items<br>1:33 PM rehrar&gt; msvb-lab: wanted to ask something if I remember<br>1:34 PM sarang&gt; Oh, there was a recent proposal for time-limited outputs<br>1:35 PM rbrunner&gt; Saw it on reddit. Is that new, or has any other coin already tried something like that?<br>1:36 PM rehrar&gt; he doesn’t seem to be around so I’ll just paste what he said for people’s information<br>1:36 PM msvb-lab&gt; Ups.<br>1:36 PM rehrar&gt; oh yay!<br>1:36 PM gingeropolous&gt; i doubt any coin has tried it. most coins can just prune spent outs.<br>1:36 PM msvb-lab&gt; Indeed, firmware development for the hardware badges has begun.<br>1:36 PM msvb-lab&gt; And so if any software developers here would like to learn to program embedded systems, they can make our badges light up.<br>1:37 PM msvb-lab&gt; So my question/request is for those who are interested in charlieplexed LED badge circuits to contact me if they want to create firmware.<br>1:37 PM +moneromooo&gt; Relatedly, back when there was talk about daughter chains, I was toying with the idea of having temporary daughter chains, which would live for, N months, a new one starting every N months, offset slightly. Move monero to it for daily use, then anything left moves back before it dies (possibly to the new temp chain, since offset).<br>1:37 PM msvb-lab&gt; I’ll have a set of sneak preview badges in about a month to send out.<br>1:37 PM msvb-lab&gt; That’s all, thanks rehrar.<br>1:37 PM +moneromooo&gt; and then nobody talked about daughter chains ever again for a long time :D<br>1:38 PM sarang&gt; lol<br>1:38 PM sarang&gt; I hadn’t heard that idea<br>1:39 PM rbrunner&gt; As if syncing <em>one</em> chain wasn’t hard enough already :)<br>1:39 PM @ArticMine&gt; Daughter chains that also use demurrage and are merged mined are something that is worth looking at<br>1:39 PM rehrar&gt; is dandelion tx stuff something that can be useful for Moruno?<br>1:39 PM @ArticMine&gt; For pr unable / expiring tx for example<br>1:40 PM +moneromooo&gt; harhar: you mean for monero ?<br>1:40 PM rehrar&gt; mrunooomo: ye<br>1:41 PM rehrar&gt; do people know what I mean when I say dandelion thingies?<br>1:41 PM _Slack&gt; nanoakron&gt; mooo - which PR is the wallet refresh timing one? I’m happy to test<br>1:41 PM vp11&gt; John Alan recently published in r/Monero about the core team GPG keys, mentioning that Riccardo’s key (<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/tree/master/utils/gpg_keys">https://github.com/monero-project/monero/tree/master/utils/gpg_keys</a>) isn’t signed by anyone.<br>1:41 PM vp11&gt; As far as I’m concerned it’s not a big deal, but since a lot of people this week are finding multiple reasons to defecate over our CEO (/s), I thought at least an explanation of why it’s not a big deal could be provided by you, important people :D<br>1:41 PM rehrar&gt; sign via signal is the way to be<br>1:41 PM gingeropolous&gt; nanoakron: moneromooo&gt; It’s whatever is in PR #3716<br>1:42 PM _Slack&gt; nanoakron&gt; Thanks<br>1:42 PM +moneromooo&gt; 3716, and it does upgrade your db to v2, which means you always have to use the v2 patch with that db till it’s merged.<br>1:43 PM rehrar&gt; just google Dandelion Protocol<br>1:43 PM _Slack&gt; nanoakron&gt; Hrm…<br>1:43 PM rehrar&gt; maybe for MRL to look at<br>1:43 PM rehrar&gt; but I think good amount of overlap with kovri<br>1:43 PM rehrar&gt; in terms of what trying to accomplish<br>1:43 PM sarang&gt; The Dandelion Protocol sounds like the title of a PG-rated crime novel<br>1:44 PM rehrar&gt; Baby’s first crime thriller<br>1:44 PM rbrunner&gt; Hm, the links that come up on Google are a year old?<br>1:44 PM rehrar&gt; PIVX implemented it for a reason or other<br>1:44 PM rehrar&gt; basically to make it harder for malicious nodes to tell where tx are coming from<br>1:45 PM sarang&gt; Link to original paper: <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1701.04439.pdf">https://arxiv.org/pdf/1701.04439.pdf</a><br>1:46 PM sarang&gt; Looks like a fun exercise in sparse graph theory<br>1:46 PM rehrar&gt; just a thought<br>1:47 PM rehrar&gt; alright, nothing else?<br>1:47 PM rehrar&gt; confirm next meeting time?<br>1:47 PM rehrar&gt; #twoweeks<br>1:48 PM rehrar&gt; March 3rd. Any objections?<br>1:48 PM dEBRUYNE&gt; Perhaps endogenic could give us an update on MyMonero<br>1:48 PM rehrar&gt; he left<br>1:48 PM dEBRUYNE&gt; If he’s not afk :P<br>1:48 PM endogenic&gt; back now<br>1:48 PM iDunk&gt; Why not January 3rd ?<br>1:48 PM rehrar&gt; hai<br>1:48 PM endogenic&gt; so the desktop apps are out<br>1:48 PM endogenic&gt; go download them on github?<br>1:48 PM endogenic&gt; !</em><br>1:49 PM ifntifb93&gt; will mymonero be in fdroid?<br>1:49 PM endogenic&gt; the ios app is being reviewed by apple. they need extra time<br>1:49 PM endogenic&gt; ifntifb93: yes<br>1:49 PM endogenic&gt; definitely<br>1:49 PM dEBRUYNE&gt; Where’s the announcement haha<br>1:49 PM rehrar&gt; they don’t give you a timeline for that eh endogenic?<br>1:49 PM endogenic&gt; dEBRUYNE: we not launched yet :)<br>1:49 PM dEBRUYNE&gt; Also, I am saddened by the absence of a pre-announcement<br>1:49 PM endogenic&gt; well<br>1:49 PM endogenic&gt; this is it<br>1:50 PM ifntifb93&gt; great! is android apk available already too?<br>1:50 PM dEBRUYNE&gt; Oh perhaps you got me confused<br>1:50 PM endogenic&gt; the mymonero initial release offering<br>1:50 PM dEBRUYNE&gt; I thought the desktop apps were live already :p<br>1:50 PM unknownids&gt; woooo<br>1:50 PM endogenic&gt; ifntifb93: no i’m building the native app<br>1:50 PM unknownids&gt; mymonero ico buy buy buy<br>1:50 PM endogenic&gt; i’ll make the android source repo public so someone can help<br>1:50 PM cryptochangement&gt; is it backed by the MEA tho?<br>1:50 PM endogenic&gt; yes<br>1:50 PM endogenic&gt; naturally<br>1:50 PM cryptochangement&gt; alright I’ll go all in then<br>1:50 PM endogenic&gt; good<br>1:51 PM endogenic&gt; we’ll do a secondary and tertiary offering<br>1:51 PM ifntifb93&gt; mea is great<br>1:51 PM +moneromooo&gt; The amount of bullshit <em>in a dev meeting</em> is wasting everyone’s time.<br>1:51 PM endogenic&gt; said mooo<br>1:51 PM iDunk&gt; That’s why I basically stopped reading them.<br>1:51 PM rehrar&gt; link to Github desktop apps?<br>1:51 PM ⇐ PuebloZag quit (506d1957@gateway/web/freenode/ip.80.109.25.87) Quit: Page closed<br>1:51 PM dEBRUYNE&gt; This I guess -&gt; <a target="_blank" rel="noopener" href="https://github.com/mymonero/mymonero-app-js/releases/tag/v1.0.0-rc3">https://github.com/mymonero/mymonero-app-js/releases/tag/v1.0.0-rc3</a><br>1:52 PM rehrar&gt; great, thanks<br>1:52 PM endogenic&gt; well it seems this isnt the venue<br>1:52 PM cryptochangement&gt; looks like there are binaries and everything so it’s official!<br>1:52 PM endogenic&gt; we may be spamming<br>1:52 PM rehrar&gt; and thanks endogenic :)<br>1:52 PM rehrar&gt; next meeting on the third<br>1:52 PM rehrar&gt; thanks for coming. Meeting over.</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/05/24/devmeeting-20180520/" data-id="cmxju7gat003k25m21m0y7za3" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/05/24/devmeeting-20180520/" data-id="cmxk3enui003k29m26vzded7z" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/OpenCart/" rel="tag">OpenCart</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/mymonero/" rel="tag">mymonero</a></li></ul>
@@ -256,15 +256,22 @@
     return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
   }
 
-  function formatEtaRange(p50, p90, capped) {
-    if (!isFinite(p50) || p50 < 0) return "--";
+  function formatEtaMinutes(min) {
+    if (min >= 60) return formatHourMin(min);
+    var val = min < 10 ? min.toFixed(1) : String(Math.round(min));
+    return val + " 分鐘";
+  }
+
+  function formatEtaRange(lowMin, highMin, capped) {
+    if (!isFinite(lowMin) || lowMin < 0) return "--";
     if (capped) {
-      return "超過 " + (p50 >= 60 ? formatHourMin(p50) : Math.round(p50) + " 分鐘");
+      return "超過 " + formatEtaMinutes(Math.round(lowMin));
     }
-    var low = Math.max(1, Math.round(p50));
-    var high = isFinite(p90) ? Math.max(low, Math.ceil(p90)) : low;
+    var low = Math.max(1, Math.round(lowMin));
+    var high = isFinite(highMin) ? Math.max(low, Math.round(highMin)) : low;
     if (high >= 60) {
-      return "約 " + formatHourMin(p50) + " 確認";
+      if (low === high) return "約 " + formatEtaMinutes(low) + "確認";
+      return "約 " + formatEtaMinutes(low) + " – " + formatEtaMinutes(high) + "確認";
     }
     if (low === high) {
       return "約 " + low + " 分鐘確認";
@@ -286,13 +293,14 @@
     recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
 
     if (recTier) {
-      etaMainEl.textContent = formatEtaRange(Number(recTier.p50_min), Number(recTier.p90_min), Boolean(recTier.capped));
+      var recLow = Number(recTier.mean_min) || Number(recTier.p50_min);
+      etaMainEl.textContent = formatEtaRange(recLow, Number(recTier.p90_min), Boolean(recTier.capped));
       var feeXmr = Number(recTier.typical_fee_xmr);
       var twdRate = payload.price && Number(payload.price.twd);
       if (isFinite(feeXmr) && feeXmr > 0) {
         if (isFinite(twdRate) && twdRate > 0) {
           var feeTwd = feeXmr * twdRate;
-          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 1 ? "NT$" + feeTwd.toFixed(2) : "NT$" + feeTwd.toFixed(1);
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 10 ? "NT$" + feeTwd.toFixed(1) : "NT$" + Math.round(feeTwd).toLocaleString("en-US");
           etaSubEl.textContent = "預估單筆手續費約 " + twdText;
         } else {
           etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
@@ -323,6 +331,196 @@
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (json) { if (json) render(json); })
       .catch(function () {});
+  }
+
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title">公共節點狀態</h3>
+  <div class="widget xmr-nodes-widget" id="xmr-nodes-widget" data-api="https://eta.xmr-tw.org/api/v1/nodes">
+    <ul class="xmr-nodes-list" data-role="list">
+      <li class="xmr-node-item is-checking" data-node-id="node1">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 1</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node1.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node1.xmr-tw.org:18081" aria-label="複製 Node 1 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="node2">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Node 2</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">node2.xmr-tw.org:18081</code>
+          <button type="button" class="xmr-node-copy" data-copy="node2.xmr-tw.org:18081" aria-label="複製 Node 2 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking" data-node-id="opennode">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>OpenNode</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">opennode.xmr-tw.org:18089</code>
+          <button type="button" class="xmr-node-copy" data-copy="opennode.xmr-tw.org:18089" aria-label="複製 OpenNode 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="testnet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Testnet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">testnet.xmr-tw.org:28081</code>
+          <button type="button" class="xmr-node-copy" data-copy="testnet.xmr-tw.org:28081" aria-label="複製 Testnet 位址">複製</button>
+        </div>
+      </li>
+      <li class="xmr-node-item is-checking is-test" data-node-id="stagenet">
+        <div class="xmr-node-head">
+          <span class="xmr-node-name"><span class="xmr-node-dot" data-role="dot"></span>Stagenet</span>
+          <span class="xmr-node-state" data-role="state">檢查中</span>
+        </div>
+        <div class="xmr-node-addr-row">
+          <code class="xmr-node-addr" data-role="addr">stagenet.xmr-tw.org:38081</code>
+          <button type="button" class="xmr-node-copy" data-copy="stagenet.xmr-tw.org:38081" aria-label="複製 Stagenet 位址">複製</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="xmr-nodes-note" data-role="note" hidden></div>
+    <a class="xmr-eta-more" href="/nodes/">查看節點連線說明 →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("xmr-nodes-widget");
+  if (!root) return;
+
+  var apiUrl = root.getAttribute("data-api");
+
+  var noteEl = root.querySelector('[data-role="note"]');
+
+  function copyText(text, btn) {
+    function done() {
+      var orig = btn.textContent;
+      btn.textContent = "已複製";
+      btn.classList.add("is-copied");
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("is-copied");
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  root.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".xmr-node-copy") : null;
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy");
+    if (val) copyText(val, btn);
+  });
+
+  if (typeof window.fetch !== "function" || !apiUrl) return;
+
+  function setItemState(li, node) {
+    var state = node.status || "offline";
+    var isTest = node.network && node.network !== "mainnet";
+    li.className = "xmr-node-item is-" + state + (isTest ? " is-test" : "");
+
+    var stateEl = li.querySelector('[data-role="state"]');
+    var addrEl = li.querySelector('[data-role="addr"]');
+    var copyBtn = li.querySelector(".xmr-node-copy");
+
+    if (addrEl && node.address) {
+      addrEl.textContent = node.address;
+    }
+    if (copyBtn && node.address) {
+      copyBtn.setAttribute("data-copy", node.address);
+    }
+
+    if (!stateEl) return;
+    if (state === "online") {
+      stateEl.textContent = node.height ? "#" + Number(node.height).toLocaleString("en-US") : "在線";
+      var tip = "正常同步";
+      if (isFinite(Number(node.latency_ms)) && node.latency_ms !== null) {
+        tip += " · " + node.latency_ms + " ms";
+      }
+      stateEl.title = tip;
+    } else if (state === "syncing") {
+      stateEl.textContent = node.height_lag > 0 ? "落後 " + node.height_lag + " 塊" : "同步中";
+      stateEl.title = "節點同步中";
+    } else if (state === "checking") {
+      stateEl.textContent = "檢查中";
+      stateEl.title = "";
+    } else {
+      stateEl.textContent = "離線";
+      stateEl.title = "無法連線至節點 RPC";
+    }
+  }
+
+  function render(payload) {
+    var nodes = payload && payload.nodes;
+    if (!Array.isArray(nodes)) return;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var li = root.querySelector('[data-node-id="' + node.id + '"]');
+      if (li) setItemState(li, node);
+    }
+
+    if (noteEl) {
+      noteEl.hidden = true;
+      noteEl.textContent = "";
+    }
+  }
+
+  function showUnavailable() {
+    var items = root.querySelectorAll(".xmr-node-item");
+    for (var i = 0; i < items.length; i++) {
+      var isTest = items[i].classList.contains("is-test");
+      items[i].className = "xmr-node-item is-checking" + (isTest ? " is-test" : "");
+      var st = items[i].querySelector('[data-role="state"]');
+      if (st) st.textContent = "未知";
+    }
+    if (noteEl) {
+      noteEl.textContent = "暫時無法連線至狀態 API，節點可能維護中。";
+      noteEl.hidden = false;
+    }
+  }
+
+  function load() {
+    if (document.visibilityState === "hidden") return;
+    window.fetch(apiUrl, { mode: "cors", cache: "no-store" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (json) {
+        if (json) render(json);
+        else showUnavailable();
+      })
+      .catch(function () {
+        showUnavailable();
+      });
   }
 
   load();

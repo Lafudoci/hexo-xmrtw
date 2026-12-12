@@ -1575,3 +1575,171 @@ pre .javascript .function {
   background: #e5e7eb;
   text-decoration: none !important;
 }
+.xmr-nodes-widget {
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.xmr-nodes-list {
+  list-style: none !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 6px;
+}
+.xmr-node-item {
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 6px 8px;
+  -webkit-transition: border-color 0.15s ease;
+  -moz-transition: border-color 0.15s ease;
+  -ms-transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease;
+}
+.xmr-node-item:hover {
+  border-color: #d1d5db;
+}
+.xmr-node-item.is-test {
+  background: #fcfcfd;
+}
+.xmr-node-item.is-online .xmr-node-dot {
+  background: #10b981;
+}
+.xmr-node-item.is-online .xmr-node-state {
+  color: #047857;
+}
+.xmr-node-item.is-syncing .xmr-node-dot {
+  background: #f59e0b;
+}
+.xmr-node-item.is-syncing .xmr-node-state {
+  color: #b45309;
+}
+.xmr-node-item.is-offline .xmr-node-dot {
+  background: #ef4444;
+}
+.xmr-node-item.is-offline .xmr-node-state {
+  color: #b91c1c;
+}
+.xmr-node-item.is-checking .xmr-node-dot {
+  background: #9ca3af;
+}
+.xmr-node-item.is-checking .xmr-node-state {
+  color: #6b7280;
+}
+.xmr-node-head {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -moz-box-pack: justify;
+  -ms-flex-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 6px;
+  line-height: 1.35;
+}
+.xmr-node-name {
+  display: -webkit-inline-box;
+  display: -moz-inline-box;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-box;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: bold;
+  color: #222;
+}
+.xmr-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.xmr-node-state {
+  font-size: 11.5px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.xmr-node-addr-row {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -moz-box-pack: justify;
+  -ms-flex-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 3px;
+}
+.xmr-node-addr {
+  font-family: "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #555;
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xmr-node-copy {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 10.5px;
+  line-height: 1.2;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #4b5563;
+}
+.xmr-node-copy:hover {
+  border-color: #9ca3af;
+  color: #111827;
+}
+.xmr-node-copy.is-copied {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #047857;
+}
+.xmr-nodes-note {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: #b45309;
+  line-height: 1.4;
+}
