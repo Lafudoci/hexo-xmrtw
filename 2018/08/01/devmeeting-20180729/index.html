@@ -36,9 +36,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  
-<link rel="stylesheet" href="/css/style.css">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-2">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -122,12 +120,12 @@
 以上翻譯來自於紀錄原文: <a target="_blank" rel="noopener" href="https://monerobase.com/article/monero_devmeeting_2018-07-29">https://monerobase.com/article/monero_devmeeting_2018-07-29</a> </li>
 </ul>
 <p>完整會議紀錄：</p>
-<p>1:01 PM xmrmatterbridge&gt; rehrar&gt; 1. Greetings<br>1:02 PM endogenic&gt; yes sarang<br>1:02 PM +hyc&gt; hallo<br>1:02 PM rbrunner&gt; Hi<br>1:02 PM sarang&gt; yo<br>1:02 PM endogenic&gt; look in settings<br>1:02 PM ErCiccione&gt; Hi<br>1:02 PM pigeons&gt; hi<br>1:03 PM vtnerd&gt; hello<br>1:03 PM ⇐ ZaiRoX quit (<del><a href="mailto:&#x5a;&#97;&#x69;&#x52;&#111;&#x58;&#x2d;&#x34;&#x40;&#x31;&#56;&#53;&#46;&#57;&#x34;&#46;&#x31;&#56;&#57;&#46;&#49;&#x39;&#x30;">&#x5a;&#97;&#x69;&#x52;&#111;&#x58;&#x2d;&#x34;&#x40;&#x31;&#56;&#53;&#46;&#57;&#x34;&#46;&#x31;&#56;&#57;&#46;&#49;&#x39;&#x30;</a>) Ping timeout: 260 seconds<br>1:03 PM xmrmatterbridge&gt; rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:03 PM xmrmatterbridge&gt; rehrar&gt; Let us know your exciting stuff!<br>1:04 PM rbrunner&gt; I made an update for the Windows installer, for 0.12.3.0 - again :)<br>1:04 PM rbrunner&gt; Never loose hope<br>1:04 PM sarang&gt; All BP audit reports have come in<br>1:04 PM → cslashm joined (</del><a href="mailto:&#99;&#x73;&#x6c;&#97;&#x73;&#x68;&#109;&#x40;&#x31;&#55;&#54;&#46;&#x31;&#54;&#52;&#x2e;&#x39;&#46;&#49;&#50;&#56;">&#99;&#x73;&#x6c;&#97;&#x73;&#x68;&#109;&#x40;&#x31;&#55;&#54;&#46;&#x31;&#54;&#52;&#x2e;&#x39;&#46;&#49;&#50;&#56;</a>)<br>1:04 PM xmrmatterbridge&gt; rehrar&gt; even Bunz?<br>1:04 PM sarang&gt; Bunz provided his initial report, and is updating based on conversations we had<br>1:05 PM xmrmatterbridge&gt; rehrar&gt; Great. Care to share results?<br>1:05 PM sarang&gt; Yeah, Bunz’s initial report didn’t identify any issues that translate to the eventual production code<br>1:05 PM sarang&gt; He did identify some small optimizations we didn’t take<br>1:05 PM sarang&gt; some of which we already knew about<br>1:06 PM sarang&gt; Patches are being tested for generally small issues found by Kudelski and (especially) QuarksLab<br>1:06 PM sarang&gt; Kudelski’s final report is posted already, and QL/Bunz will be posted once finalized for public release<br>1:07 PM sarang&gt; Overall, the audit was well worth the expense<br>1:07 PM sarang&gt; IMHO<br>1:07 PM sarang&gt; Aside from that, just working on some new prototype code for ring signature stuff<br>1:07 PM xmrmatterbridge&gt; rehrar&gt; So assuming the fixes are made for these minor issues, BPs should be ready to ship for next hard fork?<br>1:07 PM sarang&gt; I see no reason to delay, once the patches are reviewed and the fee model is tested<br>1:08 PM xmrmatterbridge&gt; rehrar&gt; High fives all around then. Not deployed yet obviously, but it’s been a great effort from many people get this far.<br>1:08 PM sarang&gt; I also posted my monthly report to FFS and r/Monero, which includes a summary of this<br>1:09 PM xmrmatterbridge&gt; rehrar&gt; Other people, feel free to hop in on what you’ve done since last meeting.<br>1:09 PM vtnerd&gt; I investigated message pack encoding recently<br>1:10 PM vtnerd&gt; I have an implementation and will be attempting perf numbers shortly<br>1:10 PM rbrunner&gt; What’s that?<br>1:10 PM vtnerd&gt; it should be much faster to encode/decode - which will be an advantage for PUB/SUB<br>1:10 PM vtnerd&gt; an altnerative encoding scheme - similar in structure to JSON but its binary<br>1:11 PM → xmrscott joined (<del><a href="mailto:&#120;&#x6d;&#114;&#x73;&#99;&#111;&#116;&#x74;&#64;&#x37;&#x30;&#46;&#x33;&#57;&#x2e;&#x31;&#x30;&#57;&#x2e;&#49;&#x39;&#55;">&#120;&#x6d;&#114;&#x73;&#99;&#111;&#116;&#x74;&#64;&#x37;&#x30;&#46;&#x33;&#57;&#x2e;&#x31;&#x30;&#57;&#x2e;&#49;&#x39;&#55;</a>)<br>1:11 PM vtnerd&gt; I’m close to implementing a mechanism where its relatively painless to suport msgpack or JSON internally<br>1:11 PM → rehrar joined (</del><a href="mailto:&#x75;&#115;&#x65;&#x72;&#64;&#x63;&#45;&#49;&#55;&#52;&#x2d;&#x35;&#x36;&#45;&#53;&#x34;&#45;&#49;&#x32;&#x32;&#x2e;&#104;&#x73;&#100;&#49;&#46;&#x6e;&#109;&#x2e;&#99;&#x6f;&#x6d;&#99;&#97;&#115;&#x74;&#46;&#110;&#x65;&#116;">&#x75;&#115;&#x65;&#x72;&#64;&#x63;&#45;&#49;&#55;&#52;&#x2d;&#x35;&#x36;&#45;&#53;&#x34;&#45;&#49;&#x32;&#x32;&#x2e;&#104;&#x73;&#100;&#49;&#46;&#x6e;&#109;&#x2e;&#99;&#x6f;&#x6d;&#99;&#97;&#115;&#x74;&#46;&#110;&#x65;&#116;</a>)<br>1:11 PM +hyc&gt; nice<br>1:11 PM rehrar&gt; I’m back, baby.<br>1:11 PM rbrunner&gt; And you would pack what? …<br>1:12 PM vtnerd&gt; or at least thats the goal - the community will have to judge the painless part obviously<br>1:12 PM +hyc&gt; RPCs<br>1:12 PM vtnerd&gt; blocks / transactions<br>1:12 PM rbrunner&gt; Ah, ok<br>1:12 PM vtnerd&gt; one issue is with ZMQ is that if you use standard PUB/SUB you have to encode messages even if no one is subbed<br>1:12 PM +hyc&gt; If we were seriously going to change wire format I would’ve gone with ASN.1/DER<br>1:13 PM vtnerd&gt; I’ve looked at both, msgpack is fairly close to ASN.1, except that objects and arrays do not have their byte size prefixed. so its easier on encoding but decoder that want to jump past the entire object / array have to do more iteration<br>1:14 PM +hyc&gt; yeah see that makes no sense. it’s very rare that an encoder doesn’t know the amount of data it’s about to transmit<br>1:14 PM vtnerd&gt; that shouldn’t be huge in our cases AFAIK. There might be more tooling for ASN.1 DER at this point, and there is better support for specifying schemas in that format<br>1:14 PM vtnerd&gt; not necessarily true<br>1:15 PM vtnerd&gt; but yes, it can be done. its not a terrible format though, but we’ll see how fast it is once I have a mock up<br>1:16 PM → @ArticMine (opped) joined<br>1:16 PM vtnerd&gt; the last thing is that I will be pushing out a PR for changes to the ZMQ serialization - bug fixes found while writing the open source light wallet server<br>1:16 PM vtnerd&gt; *today<br>1:17 PM vtnerd&gt; I decided to change the format slightly since the format was clearly broken anyway<br>1:17 PM +moneromooo&gt; If we’re going to use the 0MQ RPC, it’d be nice to have this 0MQ/JSON translation layer so we can only modify the 0MQ RPC when adding/changing.<br>1:18 PM vtnerd&gt; yes I was hoping to assist with that as well<br>1:18 PM +moneromooo&gt; s/only modify/modify only/<br>1:18 PM +moneromooo&gt; Well, both, in fact.<br>1:19 PM vtnerd&gt; I think in some cases the HTTP JSON-RPC and ZMQ-JSON-RPC could call into the same code, without a terrible amount of effort<br>1:19 PM +hyc&gt; would be nice<br>1:19 PM +moneromooo&gt; That’s be good, it was disappointing that the 0mq stuff recreated the RPC handlers too.<br>1:19 PM vtnerd&gt; but it may be the case that the formats differ slightly so either there are two versions OR we break the ZMQ (since its less likely to be used)<br>1:19 PM vtnerd&gt; -thats it-<br>1:20 PM +hyc&gt; right. I can’t believe there are any actual users of the ZMQ RPCs yet<br>1:20 PM vtnerd&gt; mymonero might be the only one<br>1:20 PM vtnerd&gt; in like one area<br>1:22 PM endogenic&gt; anyway it will be nice to share data structures<br>1:23 PM rehrar&gt; so….I’m trying to be careful about treading on toes.<br>1:23 PM rehrar&gt; Anything else on this topic or can we move on?<br>1:23 PM +moneromooo&gt; So there are two things I did that aren’t just fixes/minor: a blockchain ancestry program that calculates the cardinal of an output’s ancestry.<br>1:23 PM endogenic&gt; we can extract response parsing from wallet2..<br>1:23 PM — rehrar hangs head in shame<br>1:23 PM +moneromooo&gt; Also, keeping the secret spend key encrypted/locked in memory.<br>1:24 PM +hyc&gt; has the spend key always been held in memory?<br>1:25 PM +hyc&gt; as opposed to just read from the .keys file on demand<br>1:25 PM +moneromooo&gt; Yes.<br>1:26 PM +hyc&gt; so when the wallet currently prompts for the wallet passphrase, it is not re-decrypting anything at that time?<br>1:26 PM +moneromooo&gt; Correct.<br>1:26 PM sarang&gt; Then what it the purpose of the prompt?<br>1:27 PM sarang&gt; s/it/is<br>1:27 PM +hyc&gt; sounds like an overall misfeature…<br>1:27 PM +moneromooo&gt; Well, technically it IS decrypting the wallet keys file to check the password is correct :)<br>1:27 PM +moneromooo&gt; The purpose was to protect against “steal your computer while typing” I guess.<br>1:27 PM +hyc&gt; so… we really don’t need to hold the spend key in memory<br>1:27 PM ⇐ @ArticMine quit (<del><a href="mailto:&#x41;&#114;&#x74;&#105;&#x63;&#77;&#x69;&#110;&#101;&#x40;&#83;&#x30;&#49;&#48;&#x36;&#x61;&#x63;&#50;&#48;&#50;&#x65;&#99;&#97;&#x65;&#98;&#55;&#x33;&#46;&#x76;&#110;&#46;&#x73;&#x68;&#97;&#x77;&#99;&#97;&#98;&#108;&#x65;&#x2e;&#x6e;&#x65;&#x74;">&#x41;&#114;&#x74;&#105;&#x63;&#77;&#x69;&#110;&#101;&#x40;&#83;&#x30;&#49;&#48;&#x36;&#x61;&#x63;&#50;&#48;&#50;&#x65;&#99;&#97;&#x65;&#98;&#55;&#x33;&#46;&#x76;&#110;&#46;&#x73;&#x68;&#97;&#x77;&#99;&#97;&#98;&#108;&#x65;&#x2e;&#x6e;&#x65;&#x74;</a>) Ping timeout: 260 seconds<br>1:29 PM +moneromooo&gt; If you add code to re-read the spend key at each time you need it, then you don’t need to keep it in memory.<br>1:29 PM endogenic&gt; inb4fscodeaddedtocryptonote<br>1:29 PM +hyc&gt; we’re currently prompting for the passphrase every time you’re going to do something<br>1:29 PM +hyc&gt; so it seems this is all already happening<br>1:30 PM endogenic&gt; not exactly<br>1:30 PM +moneromooo&gt; If you look at simplewallet, it’s doing something like: if (ask_pass &amp;&amp; !verify_pass()) return;<br>1:31 PM +hyc&gt; ah. meaning you can turn off that prompt<br>1:31 PM endogenic&gt; account_keys is being passed around… confirmable at a glance<br>1:31 PM +moneromooo&gt; Yes.<br>1:32 PM +hyc&gt; sounds like this is a necessary patch then<br>1:34 PM rehrar&gt; I wanted to keep this on here<br>1:34 PM rehrar&gt; 3. Point release items (GUI)<br>1:34 PM rehrar&gt; Just to say a big congrats to all GUI people.<br>1:34 PM rehrar&gt; All devs don’t here this enough, but you are all the best!<br>1:34 PM rehrar&gt; and we’re glad to have you all<br>1:34 PM rbrunner&gt; Yes, the UI is progressing fast now<br>1:35 PM rehrar&gt; I hear good things, yes.<br>1:35 PM endogenic&gt; would gui ux really be hampered by a move to text results output and possibly even integrating with simplewallet?<br>1:35 PM endogenic&gt; or nevermind<br>1:36 PM rehrar&gt; ok<br>1:36 PM rehrar&gt; 4. Code + ticket discussion / Q &amp; A<br>1:38 PM rehrar&gt; alright, so will give this another minute or so<br>1:38 PM endogenic&gt; i have lots of unanswered questions<br>1:38 PM ⇐ coppa quit (</del><a href="mailto:&#84;&#x68;&#x75;&#x6e;&#x64;&#101;&#114;&#98;&#105;&#x40;&#x38;&#56;&#x2e;&#x31;&#x39;&#x30;&#46;&#51;&#x31;&#x2e;&#49;&#49;&#x35;">&#84;&#x68;&#x75;&#x6e;&#x64;&#101;&#114;&#98;&#105;&#x40;&#x38;&#56;&#x2e;&#x31;&#x39;&#x30;&#46;&#51;&#x31;&#x2e;&#49;&#49;&#x35;</a>) Ping timeout: 256 seconds<br>1:38 PM +hyc&gt; has tevador already mentioned that randomJS is ready for testing?<br>1:39 PM rehrar&gt; your PoW hyc?<br>1:39 PM +hyc&gt; has been rewritten in C++, I assume integration with wownero is proceeding now<br>1:39 PM rehrar&gt; dude, that’s kinda awesome! Go wownero!<br>1:39 PM rbrunner&gt; A strange thing, that Wownero, like Monero on acid<br>1:40 PM rbrunner&gt; :)<br>1:40 PM +hyc&gt; so anyway, new PoW work was prompted by ticket discussion, that’s all I have<br>1:41 PM rehrar&gt; it’s one of the more exciting experiments imo<br>1:41 PM rehrar&gt; alright<br>1:41 PM rehrar&gt; 5. Any additional meeting items<br>1:41 PM rbrunner&gt; Yes, certainly more authentic test bed than just Testnet<br>1:43 PM rehrar&gt; Alright then. We can go ahead and wrap up for today.<br>1:43 PM sarang&gt; Is wownero the one that already implemented BPs?<br>1:43 PM endogenic&gt; thanks rehrar<br>1:43 PM sarang&gt; or was I dreaming that<br>1:43 PM msvb-lab&gt; Whoever is interested in learning to program microcontrollers like the ones we use in Monero hardware, please contact me and I’ll send you a Monero hardware badge.<br>1:43 PM msvb-lab&gt; …to practice.<br>1:43 PM rehrar&gt; 6. Confirm next meeting date/time<br>1:43 PM sarang&gt; msvb-lab: I love playing w/ micros<br>1:43 PM rehrar&gt; August 12th, same time good for everyone?<br>1:43 PM +hyc&gt; aug 12 some of us will still be at defcon<br>1:44 PM rehrar&gt; that’s right<br>1:44 PM rehrar&gt; should we skip and push one month out<br>1:44 PM rehrar&gt; ?<br>1:44 PM sarang&gt; ^<br>1:44 PM rehrar&gt; so the 26th? or is that too long? Maybe non Defcon people would appreciate a meeting still?<br>1:45 PM +hyc&gt; or just push 1 week later?<br>1:45 PM +hyc&gt; or do we need to maintain this particular bi-weekly cadence<br>1:45 PM rbrunner&gt; don’t think so :)<br>1:45 PM rehrar&gt; we can do one week later<br>1:45 PM rehrar&gt; community meeting is canceled for a month anyways<br>1:45 PM endogenic&gt; we should still have the meeting<br>1:45 PM rbrunner&gt; like missing the full moon or what<br>1:45 PM endogenic&gt; it’s the monero mtg not the defcon mtg..<br>1:45 PM rehrar&gt; to give people a break from so many meetings<br>1:46 PM rehrar&gt; endogenic: think so?<br>1:46 PM rehrar&gt; I can see about finding somebody to run it, since I’ll be at Defcon also.<br>1:46 PM endogenic&gt; they run themselves<br>1:46 PM rehrar&gt; alright then<br>1:46 PM endogenic&gt; if no one participates it wont happen<br>1:46 PM rehrar&gt; I’ll make the Github issue<br>1:47 PM +hyc&gt; ok. normal scheduled time then, aug 12.</p>
+<p>1:01 PM xmrmatterbridge&gt; rehrar&gt; 1. Greetings<br>1:02 PM endogenic&gt; yes sarang<br>1:02 PM +hyc&gt; hallo<br>1:02 PM rbrunner&gt; Hi<br>1:02 PM sarang&gt; yo<br>1:02 PM endogenic&gt; look in settings<br>1:02 PM ErCiccione&gt; Hi<br>1:02 PM pigeons&gt; hi<br>1:03 PM vtnerd&gt; hello<br>1:03 PM ⇐ ZaiRoX quit (<del><a href="mailto:&#90;&#x61;&#x69;&#82;&#x6f;&#88;&#45;&#x34;&#x40;&#49;&#x38;&#53;&#x2e;&#x39;&#52;&#46;&#49;&#x38;&#57;&#x2e;&#x31;&#57;&#x30;">&#90;&#x61;&#x69;&#82;&#x6f;&#88;&#45;&#x34;&#x40;&#49;&#x38;&#53;&#x2e;&#x39;&#52;&#46;&#49;&#x38;&#57;&#x2e;&#x31;&#57;&#x30;</a>) Ping timeout: 260 seconds<br>1:03 PM xmrmatterbridge&gt; rehrar&gt; 2. Brief review of what’s been completed since the previous meeting<br>1:03 PM xmrmatterbridge&gt; rehrar&gt; Let us know your exciting stuff!<br>1:04 PM rbrunner&gt; I made an update for the Windows installer, for 0.12.3.0 - again :)<br>1:04 PM rbrunner&gt; Never loose hope<br>1:04 PM sarang&gt; All BP audit reports have come in<br>1:04 PM → cslashm joined (</del><a href="mailto:&#99;&#115;&#x6c;&#x61;&#115;&#104;&#x6d;&#x40;&#49;&#55;&#54;&#x2e;&#x31;&#54;&#x34;&#46;&#57;&#46;&#49;&#50;&#56;">&#99;&#115;&#x6c;&#x61;&#115;&#104;&#x6d;&#x40;&#49;&#55;&#54;&#x2e;&#x31;&#54;&#x34;&#46;&#57;&#46;&#49;&#50;&#56;</a>)<br>1:04 PM xmrmatterbridge&gt; rehrar&gt; even Bunz?<br>1:04 PM sarang&gt; Bunz provided his initial report, and is updating based on conversations we had<br>1:05 PM xmrmatterbridge&gt; rehrar&gt; Great. Care to share results?<br>1:05 PM sarang&gt; Yeah, Bunz’s initial report didn’t identify any issues that translate to the eventual production code<br>1:05 PM sarang&gt; He did identify some small optimizations we didn’t take<br>1:05 PM sarang&gt; some of which we already knew about<br>1:06 PM sarang&gt; Patches are being tested for generally small issues found by Kudelski and (especially) QuarksLab<br>1:06 PM sarang&gt; Kudelski’s final report is posted already, and QL/Bunz will be posted once finalized for public release<br>1:07 PM sarang&gt; Overall, the audit was well worth the expense<br>1:07 PM sarang&gt; IMHO<br>1:07 PM sarang&gt; Aside from that, just working on some new prototype code for ring signature stuff<br>1:07 PM xmrmatterbridge&gt; rehrar&gt; So assuming the fixes are made for these minor issues, BPs should be ready to ship for next hard fork?<br>1:07 PM sarang&gt; I see no reason to delay, once the patches are reviewed and the fee model is tested<br>1:08 PM xmrmatterbridge&gt; rehrar&gt; High fives all around then. Not deployed yet obviously, but it’s been a great effort from many people get this far.<br>1:08 PM sarang&gt; I also posted my monthly report to FFS and r/Monero, which includes a summary of this<br>1:09 PM xmrmatterbridge&gt; rehrar&gt; Other people, feel free to hop in on what you’ve done since last meeting.<br>1:09 PM vtnerd&gt; I investigated message pack encoding recently<br>1:10 PM vtnerd&gt; I have an implementation and will be attempting perf numbers shortly<br>1:10 PM rbrunner&gt; What’s that?<br>1:10 PM vtnerd&gt; it should be much faster to encode/decode - which will be an advantage for PUB/SUB<br>1:10 PM vtnerd&gt; an altnerative encoding scheme - similar in structure to JSON but its binary<br>1:11 PM → xmrscott joined (<del><a href="mailto:&#x78;&#109;&#114;&#115;&#99;&#x6f;&#116;&#x74;&#x40;&#x37;&#48;&#x2e;&#51;&#x39;&#x2e;&#x31;&#48;&#x39;&#x2e;&#x31;&#x39;&#55;">&#x78;&#109;&#114;&#115;&#99;&#x6f;&#116;&#x74;&#x40;&#x37;&#48;&#x2e;&#51;&#x39;&#x2e;&#x31;&#48;&#x39;&#x2e;&#x31;&#x39;&#55;</a>)<br>1:11 PM vtnerd&gt; I’m close to implementing a mechanism where its relatively painless to suport msgpack or JSON internally<br>1:11 PM → rehrar joined (</del><a href="mailto:&#x75;&#x73;&#101;&#114;&#64;&#x63;&#45;&#x31;&#55;&#52;&#45;&#53;&#54;&#45;&#53;&#52;&#45;&#x31;&#x32;&#x32;&#46;&#x68;&#115;&#x64;&#x31;&#x2e;&#x6e;&#109;&#x2e;&#x63;&#x6f;&#x6d;&#99;&#97;&#x73;&#x74;&#x2e;&#110;&#x65;&#116;">&#x75;&#x73;&#101;&#114;&#64;&#x63;&#45;&#x31;&#55;&#52;&#45;&#53;&#54;&#45;&#53;&#52;&#45;&#x31;&#x32;&#x32;&#46;&#x68;&#115;&#x64;&#x31;&#x2e;&#x6e;&#109;&#x2e;&#x63;&#x6f;&#x6d;&#99;&#97;&#x73;&#x74;&#x2e;&#110;&#x65;&#116;</a>)<br>1:11 PM +hyc&gt; nice<br>1:11 PM rehrar&gt; I’m back, baby.<br>1:11 PM rbrunner&gt; And you would pack what? …<br>1:12 PM vtnerd&gt; or at least thats the goal - the community will have to judge the painless part obviously<br>1:12 PM +hyc&gt; RPCs<br>1:12 PM vtnerd&gt; blocks / transactions<br>1:12 PM rbrunner&gt; Ah, ok<br>1:12 PM vtnerd&gt; one issue is with ZMQ is that if you use standard PUB/SUB you have to encode messages even if no one is subbed<br>1:12 PM +hyc&gt; If we were seriously going to change wire format I would’ve gone with ASN.1/DER<br>1:13 PM vtnerd&gt; I’ve looked at both, msgpack is fairly close to ASN.1, except that objects and arrays do not have their byte size prefixed. so its easier on encoding but decoder that want to jump past the entire object / array have to do more iteration<br>1:14 PM +hyc&gt; yeah see that makes no sense. it’s very rare that an encoder doesn’t know the amount of data it’s about to transmit<br>1:14 PM vtnerd&gt; that shouldn’t be huge in our cases AFAIK. There might be more tooling for ASN.1 DER at this point, and there is better support for specifying schemas in that format<br>1:14 PM vtnerd&gt; not necessarily true<br>1:15 PM vtnerd&gt; but yes, it can be done. its not a terrible format though, but we’ll see how fast it is once I have a mock up<br>1:16 PM → @ArticMine (opped) joined<br>1:16 PM vtnerd&gt; the last thing is that I will be pushing out a PR for changes to the ZMQ serialization - bug fixes found while writing the open source light wallet server<br>1:16 PM vtnerd&gt; *today<br>1:17 PM vtnerd&gt; I decided to change the format slightly since the format was clearly broken anyway<br>1:17 PM +moneromooo&gt; If we’re going to use the 0MQ RPC, it’d be nice to have this 0MQ/JSON translation layer so we can only modify the 0MQ RPC when adding/changing.<br>1:18 PM vtnerd&gt; yes I was hoping to assist with that as well<br>1:18 PM +moneromooo&gt; s/only modify/modify only/<br>1:18 PM +moneromooo&gt; Well, both, in fact.<br>1:19 PM vtnerd&gt; I think in some cases the HTTP JSON-RPC and ZMQ-JSON-RPC could call into the same code, without a terrible amount of effort<br>1:19 PM +hyc&gt; would be nice<br>1:19 PM +moneromooo&gt; That’s be good, it was disappointing that the 0mq stuff recreated the RPC handlers too.<br>1:19 PM vtnerd&gt; but it may be the case that the formats differ slightly so either there are two versions OR we break the ZMQ (since its less likely to be used)<br>1:19 PM vtnerd&gt; -thats it-<br>1:20 PM +hyc&gt; right. I can’t believe there are any actual users of the ZMQ RPCs yet<br>1:20 PM vtnerd&gt; mymonero might be the only one<br>1:20 PM vtnerd&gt; in like one area<br>1:22 PM endogenic&gt; anyway it will be nice to share data structures<br>1:23 PM rehrar&gt; so….I’m trying to be careful about treading on toes.<br>1:23 PM rehrar&gt; Anything else on this topic or can we move on?<br>1:23 PM +moneromooo&gt; So there are two things I did that aren’t just fixes/minor: a blockchain ancestry program that calculates the cardinal of an output’s ancestry.<br>1:23 PM endogenic&gt; we can extract response parsing from wallet2..<br>1:23 PM — rehrar hangs head in shame<br>1:23 PM +moneromooo&gt; Also, keeping the secret spend key encrypted/locked in memory.<br>1:24 PM +hyc&gt; has the spend key always been held in memory?<br>1:25 PM +hyc&gt; as opposed to just read from the .keys file on demand<br>1:25 PM +moneromooo&gt; Yes.<br>1:26 PM +hyc&gt; so when the wallet currently prompts for the wallet passphrase, it is not re-decrypting anything at that time?<br>1:26 PM +moneromooo&gt; Correct.<br>1:26 PM sarang&gt; Then what it the purpose of the prompt?<br>1:27 PM sarang&gt; s/it/is<br>1:27 PM +hyc&gt; sounds like an overall misfeature…<br>1:27 PM +moneromooo&gt; Well, technically it IS decrypting the wallet keys file to check the password is correct :)<br>1:27 PM +moneromooo&gt; The purpose was to protect against “steal your computer while typing” I guess.<br>1:27 PM +hyc&gt; so… we really don’t need to hold the spend key in memory<br>1:27 PM ⇐ @ArticMine quit (<del><a href="mailto:&#65;&#114;&#x74;&#105;&#x63;&#x4d;&#105;&#110;&#101;&#64;&#83;&#x30;&#x31;&#48;&#x36;&#x61;&#99;&#x32;&#x30;&#50;&#x65;&#99;&#x61;&#101;&#98;&#x37;&#51;&#x2e;&#118;&#x6e;&#x2e;&#115;&#x68;&#x61;&#x77;&#99;&#97;&#98;&#x6c;&#x65;&#46;&#x6e;&#101;&#x74;">&#65;&#114;&#x74;&#105;&#x63;&#x4d;&#105;&#110;&#101;&#64;&#83;&#x30;&#x31;&#48;&#x36;&#x61;&#99;&#x32;&#x30;&#50;&#x65;&#99;&#x61;&#101;&#98;&#x37;&#51;&#x2e;&#118;&#x6e;&#x2e;&#115;&#x68;&#x61;&#x77;&#99;&#97;&#98;&#x6c;&#x65;&#46;&#x6e;&#101;&#x74;</a>) Ping timeout: 260 seconds<br>1:29 PM +moneromooo&gt; If you add code to re-read the spend key at each time you need it, then you don’t need to keep it in memory.<br>1:29 PM endogenic&gt; inb4fscodeaddedtocryptonote<br>1:29 PM +hyc&gt; we’re currently prompting for the passphrase every time you’re going to do something<br>1:29 PM +hyc&gt; so it seems this is all already happening<br>1:30 PM endogenic&gt; not exactly<br>1:30 PM +moneromooo&gt; If you look at simplewallet, it’s doing something like: if (ask_pass &amp;&amp; !verify_pass()) return;<br>1:31 PM +hyc&gt; ah. meaning you can turn off that prompt<br>1:31 PM endogenic&gt; account_keys is being passed around… confirmable at a glance<br>1:31 PM +moneromooo&gt; Yes.<br>1:32 PM +hyc&gt; sounds like this is a necessary patch then<br>1:34 PM rehrar&gt; I wanted to keep this on here<br>1:34 PM rehrar&gt; 3. Point release items (GUI)<br>1:34 PM rehrar&gt; Just to say a big congrats to all GUI people.<br>1:34 PM rehrar&gt; All devs don’t here this enough, but you are all the best!<br>1:34 PM rehrar&gt; and we’re glad to have you all<br>1:34 PM rbrunner&gt; Yes, the UI is progressing fast now<br>1:35 PM rehrar&gt; I hear good things, yes.<br>1:35 PM endogenic&gt; would gui ux really be hampered by a move to text results output and possibly even integrating with simplewallet?<br>1:35 PM endogenic&gt; or nevermind<br>1:36 PM rehrar&gt; ok<br>1:36 PM rehrar&gt; 4. Code + ticket discussion / Q &amp; A<br>1:38 PM rehrar&gt; alright, so will give this another minute or so<br>1:38 PM endogenic&gt; i have lots of unanswered questions<br>1:38 PM ⇐ coppa quit (</del><a href="mailto:&#x54;&#104;&#117;&#110;&#x64;&#x65;&#114;&#98;&#x69;&#64;&#56;&#x38;&#x2e;&#49;&#57;&#48;&#x2e;&#51;&#x31;&#46;&#x31;&#x31;&#53;">&#x54;&#104;&#117;&#110;&#x64;&#x65;&#114;&#98;&#x69;&#64;&#56;&#x38;&#x2e;&#49;&#57;&#48;&#x2e;&#51;&#x31;&#46;&#x31;&#x31;&#53;</a>) Ping timeout: 256 seconds<br>1:38 PM +hyc&gt; has tevador already mentioned that randomJS is ready for testing?<br>1:39 PM rehrar&gt; your PoW hyc?<br>1:39 PM +hyc&gt; has been rewritten in C++, I assume integration with wownero is proceeding now<br>1:39 PM rehrar&gt; dude, that’s kinda awesome! Go wownero!<br>1:39 PM rbrunner&gt; A strange thing, that Wownero, like Monero on acid<br>1:40 PM rbrunner&gt; :)<br>1:40 PM +hyc&gt; so anyway, new PoW work was prompted by ticket discussion, that’s all I have<br>1:41 PM rehrar&gt; it’s one of the more exciting experiments imo<br>1:41 PM rehrar&gt; alright<br>1:41 PM rehrar&gt; 5. Any additional meeting items<br>1:41 PM rbrunner&gt; Yes, certainly more authentic test bed than just Testnet<br>1:43 PM rehrar&gt; Alright then. We can go ahead and wrap up for today.<br>1:43 PM sarang&gt; Is wownero the one that already implemented BPs?<br>1:43 PM endogenic&gt; thanks rehrar<br>1:43 PM sarang&gt; or was I dreaming that<br>1:43 PM msvb-lab&gt; Whoever is interested in learning to program microcontrollers like the ones we use in Monero hardware, please contact me and I’ll send you a Monero hardware badge.<br>1:43 PM msvb-lab&gt; …to practice.<br>1:43 PM rehrar&gt; 6. Confirm next meeting date/time<br>1:43 PM sarang&gt; msvb-lab: I love playing w/ micros<br>1:43 PM rehrar&gt; August 12th, same time good for everyone?<br>1:43 PM +hyc&gt; aug 12 some of us will still be at defcon<br>1:44 PM rehrar&gt; that’s right<br>1:44 PM rehrar&gt; should we skip and push one month out<br>1:44 PM rehrar&gt; ?<br>1:44 PM sarang&gt; ^<br>1:44 PM rehrar&gt; so the 26th? or is that too long? Maybe non Defcon people would appreciate a meeting still?<br>1:45 PM +hyc&gt; or just push 1 week later?<br>1:45 PM +hyc&gt; or do we need to maintain this particular bi-weekly cadence<br>1:45 PM rbrunner&gt; don’t think so :)<br>1:45 PM rehrar&gt; we can do one week later<br>1:45 PM rehrar&gt; community meeting is canceled for a month anyways<br>1:45 PM endogenic&gt; we should still have the meeting<br>1:45 PM rbrunner&gt; like missing the full moon or what<br>1:45 PM endogenic&gt; it’s the monero mtg not the defcon mtg..<br>1:45 PM rehrar&gt; to give people a break from so many meetings<br>1:46 PM rehrar&gt; endogenic: think so?<br>1:46 PM rehrar&gt; I can see about finding somebody to run it, since I’ll be at Defcon also.<br>1:46 PM endogenic&gt; they run themselves<br>1:46 PM rehrar&gt; alright then<br>1:46 PM endogenic&gt; if no one participates it wont happen<br>1:46 PM rehrar&gt; I’ll make the Github issue<br>1:47 PM +hyc&gt; ok. normal scheduled time then, aug 12.</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2018/08/01/devmeeting-20180729/" data-id="cmxjtwxo3004027m2fbaxa4pw" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2018/08/01/devmeeting-20180729/" data-id="cmxju7gav003x25m23igkfz0w" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Proof-of-Work/" rel="tag">Proof of Work</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/msgpack/" rel="tag">msgpack</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/randomJS/" rel="tag">randomJS</a></li></ul>
@@ -177,15 +175,14 @@
       <div class="xmr-eta-top">
         <span class="xmr-eta-pill is-smooth" data-role="pill">
           <span class="xmr-eta-dot"></span>
-          <span data-role="status-text">鏈上通暢</span>
+          <span data-role="status-text">目前網路順暢</span>
         </span>
-        <span class="xmr-eta-height" data-role="height"></span>
       </div>
 
       <div class="xmr-eta-hero">
         <div class="xmr-eta-hero-label">
-          <span>建議手續費</span>
-          <strong data-role="rec-tier">標準</strong>
+          <span>轉帳建議費率</span>
+          <strong data-role="rec-tier">標準（預設）</strong>
         </div>
         <div class="xmr-eta-hero-val" data-role="eta-main">--</div>
         <div class="xmr-eta-hero-sub" data-role="eta-sub"></div>
@@ -193,21 +190,24 @@
 
       <div class="xmr-eta-grid">
         <div class="xmr-eta-stat">
-          <span class="xmr-eta-stat-label">區塊負載</span>
-          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+          <span class="xmr-eta-stat-label">交易排隊</span>
+          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
         </div>
         <div class="xmr-eta-stat">
-          <span class="xmr-eta-stat-label">待確認交易</span>
-          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
+          <span class="xmr-eta-stat-label">區塊使用率</span>
+          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+          <div class="xmr-eta-bar">
+            <span class="xmr-eta-bar-fill" data-role="load-bar"></span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="xmr-eta-fallback" data-role="fallback">
-      <p>即時查看 Monero 交易網路負載、建議手續費等級與預估確認時間。</p>
+      <p>即時查看 Monero 網路是否壅塞、轉帳建議手續費與預估確認時間。</p>
     </div>
 
-    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與動態 →</a>
+    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與預估 →</a>
   </div>
 </div>
 <script>
@@ -225,34 +225,45 @@
   var fallbackBox = q("fallback");
   var pillEl = q("pill");
   var statusEl = q("status-text");
-  var heightEl = q("height");
   var recTierEl = q("rec-tier");
   var etaMainEl = q("eta-main");
   var etaSubEl = q("eta-sub");
-  var loadEl = q("load");
   var mempoolEl = q("mempool");
+  var loadEl = q("load");
+  var loadBarEl = q("load-bar");
 
   var statusMap = {
-    smooth: { cls: "is-smooth", text: "鏈上通暢" },
-    busy: { cls: "is-busy", text: "鏈上忙碌" },
-    congested: { cls: "is-congested", text: "鏈上擁塞" }
+    smooth: { cls: "is-smooth", text: "目前網路順暢" },
+    busy: { cls: "is-busy", text: "目前網路稍忙" },
+    congested: { cls: "is-congested", text: "目前網路壅塞" }
   };
   var tierMap = {
     slow: "低速",
-    normal: "標準",
+    normal: "標準（預設）",
     fast: "快速",
     fastest: "極速"
   };
 
-  function formatMinutes(min) {
-    if (!isFinite(min) || min < 0) return "--";
-    if (min < 1) return "< 1 分鐘";
-    if (min < 60) {
-      return (min < 10 ? min.toFixed(1).replace(/\.0$/, "") : Math.round(min)) + " 分鐘";
-    }
+  function formatHourMin(min) {
     var h = Math.floor(min / 60);
     var m = Math.round(min % 60);
     return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
+  }
+
+  function formatEtaRange(p50, p90, capped) {
+    if (!isFinite(p50) || p50 < 0) return "--";
+    if (capped) {
+      return "超過 " + (p50 >= 60 ? formatHourMin(p50) : Math.round(p50) + " 分鐘");
+    }
+    var low = Math.max(1, Math.round(p50));
+    var high = isFinite(p90) ? Math.max(low, Math.ceil(p90)) : low;
+    if (high >= 60) {
+      return "約 " + formatHourMin(p50) + " 確認";
+    }
+    if (low === high) {
+      return "約 " + low + " 分鐘確認";
+    }
+    return "約 " + low + "–" + high + " 分鐘確認";
   }
 
   function render(payload) {
@@ -263,40 +274,37 @@
     pillEl.className = "xmr-eta-pill " + level.cls;
     statusEl.textContent = level.text;
 
-    if (isFinite(Number(data.height))) {
-      heightEl.textContent = "#" + Number(data.height).toLocaleString("en-US");
-    }
-
     var rec = data.recommendation || { tier: "normal" };
     var tiers = (data.fees && data.fees.tiers) || {};
     var recTier = tiers[rec.tier] || tiers.normal;
     recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
 
     if (recTier) {
-      var p50Str = formatMinutes(Number(recTier.p50_min));
-      etaMainEl.textContent = (recTier.capped ? "超過 " : "約 ") + p50Str;
-      var parts = [];
-      if (isFinite(Number(recTier.p90_min))) {
-        parts.push("90% 於 " + formatMinutes(Number(recTier.p90_min)) + "內");
-      }
+      etaMainEl.textContent = formatEtaRange(Number(recTier.p50_min), Number(recTier.p90_min), Boolean(recTier.capped));
       var feeXmr = Number(recTier.typical_fee_xmr);
       var twdRate = payload.price && Number(payload.price.twd);
       if (isFinite(feeXmr) && feeXmr > 0) {
         if (isFinite(twdRate) && twdRate > 0) {
           var feeTwd = feeXmr * twdRate;
-          parts.push("手續費約 NT$" + (feeTwd < 1 ? feeTwd.toFixed(2) : feeTwd.toFixed(1)));
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 1 ? "NT$" + feeTwd.toFixed(2) : "NT$" + feeTwd.toFixed(1);
+          etaSubEl.textContent = "預估單筆手續費約 " + twdText;
         } else {
-          parts.push("約 " + feeXmr.toFixed(5) + " XMR");
+          etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
         }
       }
-      etaSubEl.textContent = parts.join(" · ");
+    }
+
+    if (data.mempool && isFinite(Number(data.mempool.txs))) {
+      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
     }
 
     if (data.blocks && isFinite(Number(data.blocks.usage_pct))) {
-      loadEl.textContent = Number(data.blocks.usage_pct).toFixed(1) + "%";
-    }
-    if (data.mempool && isFinite(Number(data.mempool.txs))) {
-      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
+      var pct = Number(data.blocks.usage_pct);
+      loadEl.textContent = Math.round(pct) + "%";
+      if (loadBarEl) {
+        loadBarEl.style.width = Math.max(4, Math.min(100, pct)) + "%";
+        loadBarEl.className = "xmr-eta-bar-fill " + (pct >= 100 ? "is-congested" : pct >= 70 ? "is-busy" : "is-smooth");
+      }
     }
 
     liveBox.hidden = false;

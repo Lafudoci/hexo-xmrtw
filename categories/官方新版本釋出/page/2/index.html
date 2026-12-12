@@ -29,9 +29,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  
-<link rel="stylesheet" href="/css/style.css">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-2">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -311,15 +309,14 @@
       <div class="xmr-eta-top">
         <span class="xmr-eta-pill is-smooth" data-role="pill">
           <span class="xmr-eta-dot"></span>
-          <span data-role="status-text">鏈上通暢</span>
+          <span data-role="status-text">目前網路順暢</span>
         </span>
-        <span class="xmr-eta-height" data-role="height"></span>
       </div>
 
       <div class="xmr-eta-hero">
         <div class="xmr-eta-hero-label">
-          <span>建議手續費</span>
-          <strong data-role="rec-tier">標準</strong>
+          <span>轉帳建議費率</span>
+          <strong data-role="rec-tier">標準（預設）</strong>
         </div>
         <div class="xmr-eta-hero-val" data-role="eta-main">--</div>
         <div class="xmr-eta-hero-sub" data-role="eta-sub"></div>
@@ -327,21 +324,24 @@
 
       <div class="xmr-eta-grid">
         <div class="xmr-eta-stat">
-          <span class="xmr-eta-stat-label">區塊負載</span>
-          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+          <span class="xmr-eta-stat-label">交易排隊</span>
+          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
         </div>
         <div class="xmr-eta-stat">
-          <span class="xmr-eta-stat-label">待確認交易</span>
-          <strong class="xmr-eta-stat-val" data-role="mempool">--</strong>
+          <span class="xmr-eta-stat-label">區塊使用率</span>
+          <strong class="xmr-eta-stat-val" data-role="load">--</strong>
+          <div class="xmr-eta-bar">
+            <span class="xmr-eta-bar-fill" data-role="load-bar"></span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="xmr-eta-fallback" data-role="fallback">
-      <p>即時查看 Monero 交易網路負載、建議手續費等級與預估確認時間。</p>
+      <p>即時查看 Monero 網路是否壅塞、轉帳建議手續費與預估確認時間。</p>
     </div>
 
-    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與動態 →</a>
+    <a class="xmr-eta-more" href="/xmr-eta/">查看完整圖表與預估 →</a>
   </div>
 </div>
 <script>
@@ -359,34 +359,45 @@
   var fallbackBox = q("fallback");
   var pillEl = q("pill");
   var statusEl = q("status-text");
-  var heightEl = q("height");
   var recTierEl = q("rec-tier");
   var etaMainEl = q("eta-main");
   var etaSubEl = q("eta-sub");
-  var loadEl = q("load");
   var mempoolEl = q("mempool");
+  var loadEl = q("load");
+  var loadBarEl = q("load-bar");
 
   var statusMap = {
-    smooth: { cls: "is-smooth", text: "鏈上通暢" },
-    busy: { cls: "is-busy", text: "鏈上忙碌" },
-    congested: { cls: "is-congested", text: "鏈上擁塞" }
+    smooth: { cls: "is-smooth", text: "目前網路順暢" },
+    busy: { cls: "is-busy", text: "目前網路稍忙" },
+    congested: { cls: "is-congested", text: "目前網路壅塞" }
   };
   var tierMap = {
     slow: "低速",
-    normal: "標準",
+    normal: "標準（預設）",
     fast: "快速",
     fastest: "極速"
   };
 
-  function formatMinutes(min) {
-    if (!isFinite(min) || min < 0) return "--";
-    if (min < 1) return "< 1 分鐘";
-    if (min < 60) {
-      return (min < 10 ? min.toFixed(1).replace(/\.0$/, "") : Math.round(min)) + " 分鐘";
-    }
+  function formatHourMin(min) {
     var h = Math.floor(min / 60);
     var m = Math.round(min % 60);
     return m > 0 ? h + " 小時 " + m + " 分" : h + " 小時";
+  }
+
+  function formatEtaRange(p50, p90, capped) {
+    if (!isFinite(p50) || p50 < 0) return "--";
+    if (capped) {
+      return "超過 " + (p50 >= 60 ? formatHourMin(p50) : Math.round(p50) + " 分鐘");
+    }
+    var low = Math.max(1, Math.round(p50));
+    var high = isFinite(p90) ? Math.max(low, Math.ceil(p90)) : low;
+    if (high >= 60) {
+      return "約 " + formatHourMin(p50) + " 確認";
+    }
+    if (low === high) {
+      return "約 " + low + " 分鐘確認";
+    }
+    return "約 " + low + "–" + high + " 分鐘確認";
   }
 
   function render(payload) {
@@ -397,40 +408,37 @@
     pillEl.className = "xmr-eta-pill " + level.cls;
     statusEl.textContent = level.text;
 
-    if (isFinite(Number(data.height))) {
-      heightEl.textContent = "#" + Number(data.height).toLocaleString("en-US");
-    }
-
     var rec = data.recommendation || { tier: "normal" };
     var tiers = (data.fees && data.fees.tiers) || {};
     var recTier = tiers[rec.tier] || tiers.normal;
     recTierEl.textContent = tierMap[rec.tier] || tierMap.normal;
 
     if (recTier) {
-      var p50Str = formatMinutes(Number(recTier.p50_min));
-      etaMainEl.textContent = (recTier.capped ? "超過 " : "約 ") + p50Str;
-      var parts = [];
-      if (isFinite(Number(recTier.p90_min))) {
-        parts.push("90% 於 " + formatMinutes(Number(recTier.p90_min)) + "內");
-      }
+      etaMainEl.textContent = formatEtaRange(Number(recTier.p50_min), Number(recTier.p90_min), Boolean(recTier.capped));
       var feeXmr = Number(recTier.typical_fee_xmr);
       var twdRate = payload.price && Number(payload.price.twd);
       if (isFinite(feeXmr) && feeXmr > 0) {
         if (isFinite(twdRate) && twdRate > 0) {
           var feeTwd = feeXmr * twdRate;
-          parts.push("手續費約 NT$" + (feeTwd < 1 ? feeTwd.toFixed(2) : feeTwd.toFixed(1)));
+          var twdText = feeTwd < 0.1 ? "< NT$0.1" : feeTwd < 1 ? "NT$" + feeTwd.toFixed(2) : "NT$" + feeTwd.toFixed(1);
+          etaSubEl.textContent = "預估單筆手續費約 " + twdText;
         } else {
-          parts.push("約 " + feeXmr.toFixed(5) + " XMR");
+          etaSubEl.textContent = "預估單筆手續費約 " + feeXmr.toFixed(5) + " XMR";
         }
       }
-      etaSubEl.textContent = parts.join(" · ");
+    }
+
+    if (data.mempool && isFinite(Number(data.mempool.txs))) {
+      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
     }
 
     if (data.blocks && isFinite(Number(data.blocks.usage_pct))) {
-      loadEl.textContent = Number(data.blocks.usage_pct).toFixed(1) + "%";
-    }
-    if (data.mempool && isFinite(Number(data.mempool.txs))) {
-      mempoolEl.textContent = Number(data.mempool.txs).toLocaleString("en-US") + " 筆";
+      var pct = Number(data.blocks.usage_pct);
+      loadEl.textContent = Math.round(pct) + "%";
+      if (loadBarEl) {
+        loadBarEl.style.width = Math.max(4, Math.min(100, pct)) + "%";
+        loadBarEl.className = "xmr-eta-bar-fill " + (pct >= 100 ? "is-congested" : pct >= 70 ? "is-busy" : "is-smooth");
+      }
     }
 
     liveBox.hidden = false;
