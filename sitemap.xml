@@ -2,21 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://xmr-tw.org/xmr-eta/index.html</loc>
+    <loc>https://xmr-tw.org/nodes/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/manifest.json</loc>
+    <loc>https://xmr-tw.org/advantage/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/nodes/index.html</loc>
+    <loc>https://xmr-tw.org/xmr-eta/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -24,13 +24,6 @@
   
   <url>
     <loc>https://xmr-tw.org/2023/10/07/monero-0-18-3-1-release/</loc>
-    
-    <lastmod>2026-12-12</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/advantage/index.html</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -219,14 +212,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2018/03/08/devmeeting-20180304/</loc>
+    <loc>https://xmr-tw.org/2018/03/19/devmeeting-20180311/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2018/03/19/devmeeting-20180311/</loc>
+    <loc>https://xmr-tw.org/2018/04/27/devmeeting-20180422/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -240,7 +233,7 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2018/04/27/devmeeting-20180422/</loc>
+    <loc>https://xmr-tw.org/2018/03/08/devmeeting-20180304/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -282,14 +275,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2018/03/05/devmeeting-20180225/</loc>
+    <loc>https://xmr-tw.org/2018/03/07/core-team-announcement/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2018/03/07/core-team-announcement/</loc>
+    <loc>https://xmr-tw.org/2018/03/05/devmeeting-20180225/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -366,14 +359,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/09/22/using-coinhive/</loc>
+    <loc>https://xmr-tw.org/2017/09/18/devmeeting-20170917/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/09/18/devmeeting-20170917/</loc>
+    <loc>https://xmr-tw.org/2017/09/22/using-coinhive/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -422,13 +415,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/03/12/devmeeting-20170312/</loc>
-    
-    <lastmod>2026-12-12</lastmod>
-    
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/2017/03/30/monero-gui-beta2/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -437,6 +423,13 @@
   
   <url>
     <loc>https://xmr-tw.org/2017/04/11/monero-1288616hf/</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/2017/03/12/devmeeting-20170312/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -457,14 +450,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/06/30/monero-stealth-addresses/</loc>
+    <loc>https://xmr-tw.org/2017/07/12/monero-ringct-will-rise/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/07/12/monero-ringct-will-rise/</loc>
+    <loc>https://xmr-tw.org/2017/06/30/monero-stealth-addresses/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -506,13 +499,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/08/31/paymentid/</loc>
-    
-    <lastmod>2026-12-12</lastmod>
-    
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/2017/08/21/devmeeting-20170820/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -520,7 +506,7 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/09/08/monero0-11-0-0-helium-hydra-release/</loc>
+    <loc>https://xmr-tw.org/2017/08/31/paymentid/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -528,6 +514,13 @@
   
   <url>
     <loc>https://xmr-tw.org/2017/09/04/devmeeting-20170903/</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/2017/09/08/monero0-11-0-0-helium-hydra-release/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -599,14 +592,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/</loc>
+    <loc>https://xmr-tw.org/tags/Monero-Research-Lab/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/tags/Monero-Research-Lab/</loc>
+    <loc>https://xmr-tw.org/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -697,27 +690,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/tags/payment-id/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/%E4%BB%98%E6%AC%BEID/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/tags/MultiSig/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
@@ -739,7 +711,21 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/tags/fluffy%E5%8D%80%E5%A1%8A/</loc>
+    <loc>https://xmr-tw.org/tags/payment-id/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/%E4%BB%98%E6%AC%BEID/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -747,6 +733,13 @@
   
   <url>
     <loc>https://xmr-tw.org/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/fluffy%E5%8D%80%E5%A1%8A/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
