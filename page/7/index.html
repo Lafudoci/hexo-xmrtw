@@ -72,239 +72,10 @@
       <div class="outer">
         <section id="main">
   
-    <article id="y2017-monero-gui-build-from-git" class="article article-type-y2017" itemscope itemprop="blogPost">
+    <article id="y2017-devmeeting-20171217" class="article article-type-y2017" itemscope itemprop="blogPost">
   <div class="article-meta">
-    <a href="/2017/09/11/monero-gui-build-from-git/" class="article-date">
-  <time datetime="2017-09-11T03:56:21.000Z" itemprop="datePublished">2017-09-11</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/Monero-%E5%B0%8F%E7%A7%98%E8%A8%A3/">Monero 小秘訣</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2017/09/11/monero-gui-build-from-git/">從原始碼編譯Monero GUI錢包</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>Monero是一個開源專案，換句話說所有程式原始碼都會在GitHub上公開任人審閱與取用<br>那到底該怎麼用呢?<br>程式從原始碼到可以執行的程式之間需要一個編譯(compile)的過程 以下就是如何從GitHub自行編譯GUI錢包的過程教學 </p>
-<p>本教學適用在Windows 7, 10 的64位元系統 記憶體需求建議為8GB，硬碟空間15GB</p>
-<p>將使用Monero在GitHub上目前最新的釋出版本(v0.11.0.0)進行編譯</p>
-        
-          <p class="article-more-link">
-            <a href="/2017/09/11/monero-gui-build-from-git/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/09/11/monero-gui-build-from-git/" data-id="cmxk8utt6001j26m21ipf2fe6" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/compile/" rel="tag">compile</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/open-source/" rel="tag">open source</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2017-monero-gui-remote-node" class="article article-type-y2017" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2017/09/10/monero-gui-remote-node/" class="article-date">
-  <time datetime="2017-09-10T15:51:07.000Z" itemprop="datePublished">2017-09-10</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/Monero-%E5%B0%8F%E7%A7%98%E8%A8%A3/">Monero 小秘訣</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2017/09/10/monero-gui-remote-node/">Monero GUI錢包使用遠端節點教學</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>在使用錢包時，需要將錢包程式與區塊鏈處於同步的狀態<br>但下載完整的區塊鏈需要不少時間與硬碟空間<br>以目前來說Monero的資料庫的容量約為27GB，通常至少需要一天的時間才能完成同步<br>因此很多時候改用遠端的節點來快速同步就是一個很方便的功能</p>
-<p>   這邊簡單釐清一下錢包與節點的概念: </p>
-<p> <strong>錢包軟體 = 錢包介面 + 區塊鏈同步程式(節點)</strong> </p>
-<p> 當你執行錢包軟體時，錢包內建的節點程式會透過點對點(p2p)的方式與其他節點交換資訊<br> 每當有新區塊產生並發佈到網路上時，收到資訊的節點就會把新區塊加入資料庫<br> 因此每個節點都保存了整個區塊鏈的所有交易資訊可供其他節點取用  <br> 但也因為節點會需要花費頻寬與硬碟空間 </p>
-<p> <strong>所以許多人並不會架設完整節點，而是直接將錢包連接至現成的節點</strong> </p>
-<p> 可以是私人的節點或是公用的節點 </p>
-<p> <strong>如此一來，使用錢包的時候就再也不需要同步完整個區塊鏈資料庫</strong><br> <strong>只需要從現有的節點中掃描交易資訊，通常數秒鐘就可以完成同步以開始使用錢包</strong><br> <strong>這就是俗稱的輕錢包，一般常見的手機錢包都是利用這種模式達到快速同步的目的</strong> </p>
-<p> 以下我們就要來教你怎麼使用遠端的節點   </p>
-<p> 首先你需要有一個現成節點的IP<br> 你可以自己在某一台長時間待機的電腦執行monerod程式後找到可以存取的IP<br> 也可以使用本站提供的<a href="https://xmr-tw.org/nodes/">公用節點IP</a> </p>
-<p> 以下教學將以本站公用節點作為範例</p>
-<ol>
-<li><h4 id="若你是使用CLI指令介面的錢包"><a href="#若你是使用CLI指令介面的錢包" class="headerlink" title="若你是使用CLI指令介面的錢包:"></a>若你是使用CLI指令介面的錢包:</h4><p> 請在CLI錢包程式的目錄中建立一個bat檔，內容如下</p>
-<p>  <code>monero-wallet-cli.exe --daemon-host node1.xmr-tw.org</code> </p>
-<p> 以後只要利用這個bat檔啟動錢包程式就會是用本站的節點進行同步啦!</p>
-</li>
-<li><h4 id="若你是使用GUI錢包"><a href="#若你是使用GUI錢包" class="headerlink" title="若你是使用GUI錢包:"></a>若你是使用GUI錢包:</h4><p> 請至設定頁中 <p><img src="/2017/09/10/monero-gui-remote-node/v012GUI_remote_node.png" class=""></p> 若已啟動本機節點，請點選停止本機節點後<br> 區塊鏈同步位置填入<code>node1.xmr-tw.org</code>與<code>18081</code>即可按下連接開始使用遠端節點</p>
-</li>
-</ol>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/" data-id="cmxk8utt6001g26m281lm8jlq" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" rel="tag">輕錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" rel="tag">遠端節點</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2017-monero0-11-0-0-helium-hydra-release" class="article article-type-y2017" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2017/09/08/monero0-11-0-0-helium-hydra-release/" class="article-date">
-  <time datetime="2017-09-08T02:22:51.000Z" itemprop="datePublished">2017-09-08</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%96%B0%E7%89%88%E6%9C%AC%E9%87%8B%E5%87%BA/">官方新版本釋出</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2017/09/08/monero0-11-0-0-helium-hydra-release/">Monero正式釋出新版本0.11.0.0-代號Helium Hydra</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p><img src="/2017/09/08/monero0-11-0-0-helium-hydra-release/Helium-Hydra-1.png" class="" title="Helium-Hydra"></p>
-
-<h2 id="更新總覽"><a href="#更新總覽" class="headerlink" title="更新總覽"></a>更新總覽</h2><p>這是Monero軟體的v0.11.0.0主版本更新，並且是因應九月十五號硬分叉的<strong>必要更新</strong>。這次分叉將會提高環狀簽名的大小限制，並踢除在環狀簽名中重複的交易輸入。這次釋出的新版本提供了許多改進並及大量的bug修復。 一些重點更新項目如下:</p>
-<ul>
-<li>  區塊同步速度提升</li>
-<li>  區塊鏈檔案匯入功能的改善</li>
-<li>  將”混幣(mixin)”用詞正式改為”環簽大小(ring size)”</li>
-<li>  增加 –fluffy-blocks 選項以提供fluffy區塊(fluffy blocks)的中繼功能</li>
-<li>  不需要在輸入密碼時將未加密的錢包資訊載入到記憶體中</li>
-<li>  降低使用遠端節點時洩漏隱私的風險</li>
-<li>  增加世界語(Esperanto)的種子碼字詞表</li>
-<li>  減少RPC呼叫getblocks指令的記憶體用量</li>
-<li>  增加 “fee” 指令以顯示手續費資訊</li>
-<li>  在bc_dyn_stats指令結果中顯示平均區塊間隔時間</li>
-<li>  增加新的RPC呼叫指令: on_get_alt_blocks_hashes</li>
-<li>  啟用對ppc64le 架構的支援</li>
-<li>  在CLI中增加義大利語的支援</li>
-<li>  在transfer_split的RPC呼叫中回傳per-tx數量</li>
-<li>  在CLI中指令輸入介面改為使用readline的方式</li>
-<li>  在poolstats指令結果中顯示直方圖</li>
-<li>  在macOS版本中開始支援智慧挖礦的功能</li>
-<li>  提供編譯快照版本的功能</li>
-<li>  建立系統漏洞的的反應程序，<a target="_blank" rel="noopener" href="https://hackerone.com/monero">HackerOne portal</a>將提供漏洞獎金</li>
-<li>  增加衍生的金鑰的方式來證明付款以取代直接揭露交易金鑰(tx key)</li>
-<li>  改善在對新的交易輸出進行環簽時交易輸出的選擇方式</li>
-<li>  新增sweep_below 功能以去除小量的餘額</li>
-<li>  將mempool從記憶體中移至磁碟中的資料庫</li>
-<li>  啟用對於iOS與Android的完整節點支援性</li>
-<li>  新增功能使得可以透過RPC呼叫建立新錢包</li>
-<li>  新增離線簽署(cold-signing)的功能以及relay_tx 的指令/RPC呼叫</li>
-<li>  在CLI錢包中的transfer指令將可提供手續費選擇</li>
-<li>  改善在Linux系統中的智慧挖礦功能對於AC電源與電池電源的偵測</li>
-<li>  getblocktemplate現在將會提供預期的區塊獎勵總額</li>
-<li>  一如往常的大量bug修復及效能提升</li>
-</ul>
-<h2 id="在此版本貢獻的開發者們"><a href="#在此版本貢獻的開發者們" class="headerlink" title="在此版本貢獻的開發者們"></a>在此版本貢獻的開發者們</h2><p>這次更新有39位開發者參與工作，大部分都是無償的無私貢獻，總計送出了557個commits，包含新程式碼60254行。我們非常感謝這些開發者貢獻的時間與精神，以下為無特意排序的開發者名單:</p>
-<ul>
-<li>  moneromooo</li>
-<li>  kenshi84</li>
-<li>  Roberto Oliveira</li>
-<li>  Lee Clagett</li>
-<li>  Eugene Otto</li>
-<li>  MoroccanMalinois</li>
-<li>  Michael Shick</li>
-<li>  JollyMort</li>
-<li>  Erik de Castro Lopo</li>
-<li>  anonimal</li>
-<li>  erciccione</li>
-<li>  Guillaume Le Vaillant</li>
-<li>  rbrunner7</li>
-<li>  binaryFate</li>
-<li>  Riccardo “fluffypony” Spagni</li>
-<li>  Jaquee</li>
-<li>  Julien Klepatch</li>
-<li>  moneroexamples</li>
-<li>  Nano Akron</li>
-<li>  Antti Keränen</li>
-<li>  Jethro Grassie</li>
-<li>  xmr-eric</li>
-<li>  schnerchi</li>
-<li>  MaxXor</li>
-<li>  Andrei Muresan</li>
-<li>  Jkat</li>
-<li>  stoffu</li>
-<li>  Mike C</li>
-<li>  Gingeropolous</li>
-<li>  Jonathan Cross</li>
-<li>  m2049r</li>
-<li>  Miguel Herranz</li>
-<li>  Randi Joseph</li>
-<li>  assylias</li>
-<li>  Martin Wimpress</li>
-<li>  Ryan Mehta</li>
-<li>  Gentian</li>
-<li>  Robby Weinberg</li>
-<li>  Howard Chu</li>
-</ul>
-<h2 id="官方下載連結"><a href="#官方下載連結" class="headerlink" title="官方下載連結"></a>官方下載連結</h2><p>為了你的安全，請移駕至原文提供的連結下載: <a target="_blank" rel="noopener" href="https://getmonero.org/2017/09/07/monero-0.11.0.0-released.html">https://getmonero.org/2017/09/07/monero-0.11.0.0-released.html</a>   本文頁首圖由<a target="_blank" rel="noopener" href="https://www.reddit.com/r/MoneroCommunity/comments/6xr1zo/simple_monero_painting_wallpaper/">Codexlibero</a>授權作品修改</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/09/08/monero0-11-0-0-helium-hydra-release/" data-id="cmxk8utt5001b26m262j6bb42" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Helium-Hydra/" rel="tag">Helium Hydra</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fluffy%E5%8D%80%E5%A1%8A/" rel="tag">fluffy區塊</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2017-devmeeting-20170903" class="article article-type-y2017" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2017/09/04/devmeeting-20170903/" class="article-date">
-  <time datetime="2017-09-04T04:32:09.000Z" itemprop="datePublished">2017-09-04</time>
+    <a href="/2017/12/20/devmeeting-20171217/" class="article-date">
+  <time datetime="2017-12-20T06:25:52.000Z" itemprop="datePublished">2017-12-20</time>
 </a>
     
   <div class="article-category">
@@ -319,7 +90,7 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2017/09/04/devmeeting-20170903/">開發者會議紀錄 DevMeeting 20170903</a>
+      <a class="article-title" href="/2017/12/20/devmeeting-20171217/">開發者會議紀錄 DevMeeting 20171217</a>
     </h1>
   
 
@@ -328,53 +99,29 @@
     <div class="article-entry" itemprop="articleBody">
       
         <ul>
-<li>大多數的開發人員都在準備這個月將釋出的新版本<ul>
-<li>  由於全網算力的大幅提升，原先預估應分叉的日子會是2017年九月二十一號可能會提早到九月十六號</li>
-<li>  正在討論是否要將硬分叉的區塊高度調整到某個會比較接近九月二十一號的日子</li>
+<li>  增加了關閉DNS查詢的指令 (為了離線模式而設計的)</li>
+<li>防彈協定(BP)已開始在測試網路(testnet)中運作了<ul>
+<li>  協定中的數學部分已經很仔細的審視過了，並無明顯的錯誤，是時候來測試了</li>
+<li>  “對加密學來說最好的測試就是時間” -- Surae</li>
+<li>  關於何時可以在主要網路中啟用BP的部分討論了非常久(佔了絕大多數的開會時間)，選項分別有2018三月或九月的硬分叉</li>
+<li>  防彈協定若無法趕上三月的硬分叉，屆時可能會另有替代方案暫時降低手續費</li>
 </ul>
 </li>
-<li>hyc 已經將 SafeSync模式植入了<ul>
-<li>  monerod 將會預設使用”FAST”模式來同步區塊, 並在初次同步完成後自動改成”SAFE”模式繼續同步</li>
-<li>  這項更新將會使同步更加快速並避免資料庫的毀損</li>
-<li>  另外，也多了一個”salvage”功能來協助修復損毀的資料庫</li>
-</ul>
-</li>
-<li>knacc 已經在著手設計RuffCT的原型<ul>
-<li>  目前正在等Sarang與Surae來解決一些註釋問題(notation issues)</li>
-<li>  在這之後他們就能夠為RuffCT決定一個合理的ringsize了</li>
-</ul>
-</li>
-<li>SerHack 已經準備好釋出PrestaShop 的插件了<ul>
-<li>  未來將會釋出WHMCS，Magento，跟Shopify的插件</li>
-</ul>
-</li>
-<li>  vtnerd 正在改善MyMonero的使用經驗。現在資料庫的呈現有些問題</li>
-<li>  正在等待Dun跟Bradstreet(以Apple的名義)認證iOS版的MyMonero</li>
-<li>  lessless 有做了一份改良版的<a target="_blank" rel="noopener" href="https://lessless.github.io/">API文件</a></li>
-<li>目前還有兩個Monero硬體錢包的提案正在開放討論<ul>
-<li>  <a target="_blank" rel="noopener" href="https://forum.getmonero.org/7/open-tasks/88160/monero-firmware-for-ledger-wallet/">Ledger Fimrware port</a></li>
-<li>  <a target="_blank" rel="noopener" href="https://forum.getmonero.org/7/open-tasks/88149/dedicated-monero-hardware-wallet/">Dedicated Monero Hardware Wallet</a></li>
-</ul>
-</li>
-<li>Rehrar 正在製作Monero Project Quarterly Review文件：<ul>
-<li>  <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/0B0vhnWCa9J5QYW1yc2lRNWE2NzA/view?usp=sharing">WIP</a></li>
-</ul>
-</li>
-<li>  MoneroMooo 正在處理 Luigi’s N-1/N MultiSig</li>
-<li>  下一次開發者會議將會在2017年的九月十七號舉行</li>
+<li>  門羅幣硬體錢包小組今天有個可以簡化韌體升級程序的重大突破</li>
+<li>  下一次會議時間是2018年的一月14</li>
 </ul>
         
           <p class="article-more-link">
-            <a href="/2017/09/04/devmeeting-20170903/#more">繼續閱讀...</a>
+            <a href="/2017/12/20/devmeeting-20171217/#more">繼續閱讀...</a>
           </p>
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/09/04/devmeeting-20170903/" data-id="cmxk8utt4001826m20xks0c7s" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/12/20/devmeeting-20171217/" data-id="cmxk96rci002t28m27rktegeg" class="article-share-link">Share</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RuffCT/" rel="tag">RuffCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/mymonero/" rel="tag">mymonero</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" rel="tag">輕錢包</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Monero-Research-Lab/" rel="tag">Monero Research Lab</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/testnet/" rel="tag">testnet</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" rel="tag">密碼學</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" rel="tag">手續費</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li></ul>
 
     </footer>
   </div>
@@ -383,135 +130,10 @@
 
 
   
-    <article id="y2017-paymentid" class="article article-type-y2017" itemscope itemprop="blogPost">
+    <article id="y2017-a-note-on-xmr-fees" class="article article-type-y2017" itemscope itemprop="blogPost">
   <div class="article-meta">
-    <a href="/2017/08/31/paymentid/" class="article-date">
-  <time datetime="2017-08-31T14:57:57.000Z" itemprop="datePublished">2017-08-31</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/Monero-%E6%8A%80%E8%A1%93%E4%BB%8B%E7%B4%B9/">Monero 技術介紹</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2017/08/31/paymentid/">Monero的付款ID與整合性地址介紹</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>你在使用Monero付款時是否會感到困惑有時要附payment id有時卻不用呢？ 那就快來好好看看這篇文章嘍！<br>首先介紹一下Monero的<strong>地址(address)</strong> 它會是一組格式以4為首的95字元字串，像這樣落落長：</p>
-<p> <code>45vzSchYNDcMtFngCX8KAjPUKHDtkqa2yJiHgnAAQMisV3YVs9MPFgxhuBUw4wmFM1Q7Jd36Gcvu91mkNo7L5kkbJmxm5f5</code> </p>
-<p> 一個錢包只對應到一個地址，是在創建錢包時由種子碼(seed)產生而來，由於Monero的地址不會直接紀錄在區塊鏈上，所以同一組地址是可以放心公開並重複使用的，就像是若公開你的銀行帳號也不需擔心會被他人窺視餘額。 </p>
-<p> 接著是**付款ID(payment id)**，譬如像這樣短短一條： </p>
-<p> <code>bfa232d70e4579ba</code> </p>
-<p> 這是一個使用者可選擇性使用的交易附帶資訊，但各位若在交易所應該都遇過強制要求附上付款id吧？這原因就來自於Monero的匿名性，假設今天有人直接轉了10XMR進交易所的錢包地址，交易所根本無從分辨是哪一個客戶轉的，總不能每次都要求客戶提供tx key證明吧？所以付款ID就像是在寄包裹到某地址時的署名，收款方才得以知道這筆費用是做什麼用的，譬如商家分辨這是來自哪一筆訂單的付款，或是多個好友同時要還你同金額的錢的時候，提供付款ID就可以讓你快速辨別交易，所以有個結論很重要：</p>
-<blockquote>
-<p>沒有附payment id並不會讓錢轉到不見，但是可能會讓交易所無法辨認這筆錢是誰的</p>
-</blockquote>
-<p>只要地址正確，錢就會進到該對應的錢包，但因為不知道是誰的，交易所就沒有辦法把這筆資金正確入帳到對應客戶的名下，若不幸發生了，此時付款者可能就必須提供交易私鑰(tx key)、金額和交易時間，向交易所客服證明這筆tx id真的是屬於他的付款，GUI錢包中的進階功能/檢查交易功能就可以驗證其是否為真。 </p>
-<p>最後就是**整合型地址(integrated address)**，這很簡單地就是上述的地址與付款ID的合成版地址，譬如以上介紹的地址與付款id合成的整合型地址就會是長得像這樣: </p>
-<p><code>4FdfTRX2yV8MtFngCX8KAjPUKHDtkqa2yJiHgnAAQMisV3YVs9MPFgxhuBUw4wmFM1Q7Jd36Gcvu91mkNo7L5kkbTPMoje2BpacN4swpLH</code> </p>
-<p>目前poloniex已改用這種整合型地址接受入金，所以使用者就不需額外輸入付款id，交易後該筆交易就會自動帶出付款id。 經過以上介紹，希望大家以後在付款時看到這些名詞不會再緊張嘍！</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/08/31/paymentid/" data-id="cmxk8utt4001626m210ve5390" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/payment-id/" rel="tag">payment id</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%98%E6%AC%BEID/" rel="tag">付款ID</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" rel="tag">整合型地址</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2017-devmeeting-20170820" class="article article-type-y2017" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2017/08/21/devmeeting-20170820/" class="article-date">
-  <time datetime="2017-08-21T05:57:53.000Z" itemprop="datePublished">2017-08-21</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2017/08/21/devmeeting-20170820/">開發者會議紀錄 DevMeeting 20170820</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <ul>
-<li>RingCT 2.0團隊已與我們聯絡<ul>
-<li>  但目前這方案似乎不太可行，因RingCT2.0需要一個信任設置(trusted setup)的過程。</li>
-</ul>
-</li>
-<li>在RingCT 2.0中，Tim Ruffing 提出了透過次級線性環狀簽名+CT的方案來改進 Monero<ul>
-<li>  這篇論文的作者為Time Ruffing、Sri Aravinda Krishnan Thyagarajan、Viktoria Ronge 跟 Dominique Schröder。</li>
-<li>  Knacc 將會把資訊統整後透過java來試著植入。</li>
-<li>  surae表示 RuffCT 極為有效的讓環狀簽名的容量大幅上升(100k以上)。 “有這個之後，幾乎每筆交易都可以輕鬆地直接跟半個區塊鍊的交易資訊環簽在一起”。</li>
-<li>  surae表示 “這感覺像是外星人突然降臨然後給我們比光速還快的移動能力”。</li>
-<li>  後續在<a target="_blank" rel="noopener" href="https://www.reddit.com/r/Monero/comments/6uxx90/20170820_monero_dev_meeting_summary_and_logs/dlwbky9/">Reddit</a>上Tim 解釋了100k以上的附註可能無法實行，但至少比現有的環簽容量提升許多。</li>
-<li>  這方案有可能影響到MultiSig，因為現有的MultiSig程式碼都需要重寫，所以 MultiSig 應該會先用原樣發布，等到RuffCT上線後再重新植入。</li>
-</ul>
-</li>
-<li>手機錢包的部分<ul>
-<li>  “app store的帳號正在等待Apple要求的鄧白氏環球編碼(D-U-N-S)程序，已將文件掃描後寄到Google跟M$了”</li>
-</ul>
-</li>
-<li>  為了準備Monero即將到來的版本釋出跟分叉(還有其他東西)，已在Github上開了新的分支。</li>
-<li>針對”專案要更頻繁釋出版本”的討論，這問題是會大幅增加開發者們的負擔，而且我們其實一年也已有數個版本在釋出了。<ul>
-<li>  上述提到的專案分支也許可以解決這個問題。</li>
-</ul>
-</li>
-</ul>
-        
-          <p class="article-more-link">
-            <a href="/2017/08/21/devmeeting-20170820/#more">繼續閱讀...</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/08/21/devmeeting-20170820/" data-id="cmxk8utt5001e26m2bu1g78xl" class="article-share-link">Share</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Monero-Research-Lab/" rel="tag">Monero Research Lab</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RingCT2-0/" rel="tag">RingCT2.0</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RuffCT/" rel="tag">RuffCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" rel="tag">手機錢包</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-  
-    <article id="y2017-helium-hydra-testnetob" class="article article-type-y2017" itemscope itemprop="blogPost">
-  <div class="article-meta">
-    <a href="/2017/08/18/helium-hydra-testnetob/" class="article-date">
-  <time datetime="2017-08-18T03:11:40.000Z" itemprop="datePublished">2017-08-18</time>
+    <a href="/2017/12/16/a-note-on-xmr-fees/" class="article-date">
+  <time datetime="2017-12-15T17:23:27.000Z" itemprop="datePublished">2017-12-16</time>
 </a>
     
   <div class="article-category">
@@ -526,7 +148,7 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2017/08/18/helium-hydra-testnetob/">Monero新版本代號Helium Hydra已開始在testnet公開測試</a>
+      <a class="article-title" href="/2017/12/16/a-note-on-xmr-fees/">關於Monero手續費的一份筆記</a>
     </h1>
   
 
@@ -534,19 +156,19 @@
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>例行每半年一次的Monero硬分叉更新即將於九月登場 這次的分叉版本名為Helium Hydra 分叉區塊高度預定為1400000 為了要讓礦工與節點有足夠的時間升級到新版本，將在近期內釋出正式執行檔 但為了讓此次更新盡可能避免出現預期外的問題，我們鼓勵社群成員一起加入測試 若您有興趣參加測試請至消息來源Reddit原文依作業系統下載 <a target="_blank" rel="noopener" href="https://www.reddit.com/r/Monero/comments/6uae51/help_out_with_testing_the_upcoming_helium_hydra/">點我看Reddit原文</a></p>
+        <p>近期社群中不斷有抱怨認為Monero交易的手續費過於昂貴。雖然我們並不同意其中的一些意見，但我們還是必須先徹底地分析一下這個情況。在那之前我們必須回應一點，有些抱怨認為開發者理當要將手續費直接修改降低後釋出新版本，但這樣的作法是因小失大的，因為 1. 這個方法只是把問題向後拖延；2. 改變參數與公式需要進行硬分叉，而這需要全面的共識；3. 每當價格變化後就得介入調整手續費的作法與去中心化的生態是矛盾的。
         
           <p class="article-more-link">
-            <a href="/2017/08/18/helium-hydra-testnetob/#more">繼續閱讀...</a>
+            <a href="/2017/12/16/a-note-on-xmr-fees/#more">繼續閱讀...</a>
           </p>
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/08/18/helium-hydra-testnetob/" data-id="cmxk8utt3001226m2dj6u4om8" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/12/16/a-note-on-xmr-fees/" data-id="cmxk96rci002r28m26zrn1h82" class="article-share-link">Share</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Helium-Hydra/" rel="tag">Helium Hydra</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/testnet/" rel="tag">testnet</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Monero-Research-Lab/" rel="tag">Monero Research Lab</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" rel="tag">密碼學</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" rel="tag">手續費</a></li></ul>
 
     </footer>
   </div>
@@ -555,10 +177,187 @@
 
 
   
-    <article id="y2017-devmeeting-20170806" class="article article-type-y2017" itemscope itemprop="blogPost">
+    <article id="y2017-bulletproofs-news-update" class="article article-type-y2017" itemscope itemprop="blogPost">
   <div class="article-meta">
-    <a href="/2017/08/10/devmeeting-20170806/" class="article-date">
-  <time datetime="2017-08-10T05:25:03.000Z" itemprop="datePublished">2017-08-10</time>
+    <a href="/2017/12/09/bulletproofs-news-update/" class="article-date">
+  <time datetime="2017-12-08T16:02:53.000Z" itemprop="datePublished">2017-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/">官方消息宣布</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2017/12/09/bulletproofs-news-update/">防彈協定(Bulletproofs)將為Monero帶來更低的手續費</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>這是一篇關於防彈協定(Bulletproofs)的進度簡述與其在Monero上的應用介紹。簡單來說: 這協定令人驚艷，有效地降低了手續費，且已準備好要在測試網路(testnet)上開始測試。</p>
+<p>現行的保密交易技術(confidential transactions, CT)可將Monero的交易金額隱藏，但為了確保所有人都可以驗證交易輸入和輸出的總和為零，我們使用具有代數性質的承諾協議(commitment)，此外，我們還需要確保所有數值為正值以免造成溢位(overflow)的風險，此時範圍保護(range proofs)就發揮了作用。範圍保護可以讓每個人得以將承諾協議限制在一個特定的範圍內進行驗證，並完全不洩漏其他的交易資訊。我們現行的範圍保護協定會因交易輸出增加與範圍長度(目前為64bit)而使得容量大小呈現線性成長，這就造成了肥大的交易容量。不僅如此，若是交易中有多筆輸出，每筆輸出都需要分別有各自獨立的範圍保護，更會大幅增加交易容量，這並不是一件好事。</p>
+<p>感謝Bünz、Bootle 與其他作者近期發表的一篇論文 (<a target="_blank" rel="noopener" href="https://web.stanford.edu/~buenz/pubs/bulletproofs.pdf">原文在此</a>)，他們在論文中提出了一個更有效率的範圍保護協定，稱為防彈協定。該協定的範圍保護容量僅在範圍大小與輸出數量同時增加時才會對數成長。因此防彈協定就分為兩種方案: 單筆輸出與多筆輸出的交易。多筆輸出的交易可以是多個單筆輸出或是一個多筆的輸出組成(這會比各自獨立的範圍保護來的省容量)。</p>
+<p>讓我們來看看一個標準的雙筆輸出交易，也就是一筆傳送出去和一筆找零回自己錢包的輸出。以Monero現行的範圍保護協定下，這樣的交易容量約為13.2kB。若改用單筆輸出的防彈協定後，容量將只需要2.5kB，節省了將近80%的容量，等於節省了80%交易使用區塊的容量，也連帶地降低了80%的交易手續費。若使用多筆輸出的方案甚至可以節省更多的容量。另外，在我們的初步測試中，防彈協定認證所需的時間也比現行協定來得更快，也就是可以加速區塊鏈的驗證速度。</p>
+<p>我們已完成了可運作的防彈協定JAVA測試程式碼(<a target="_blank" rel="noopener" href="https://github.com/b-g-goodell/research-lab/tree/master/source-code/StringCT-java/src/how/monero/hodl/bulletproof">GitHub repo在此</a>)，單筆輸出與多筆輸出方案皆有。而單筆輸出的方案已經被moneromooo改寫成C++的版本(<a target="_blank" rel="noopener" href="https://github.com/monero-project/monero/pull/2883">PR在此</a>)，並且會在近期放上測試網路，正在徹底的檢查與測試程式碼。</p>
+<p>而多筆輸出的防彈方案還需要多點時間進行確認，因為防彈協定的驗證所需的運算是與輸出數呈線性正相關(容量為對數相關)，攻擊者可能會利用這點打包一筆巨大數量輸出的交易，這可能讓攻擊者得以用小額的手續費來耗費巨大的驗證運算資源，讓交易網路壟罩在著阻斷服務攻擊(denial-of-service attack, DoS)的風險下。因此我們必須調整手續費的架構，必須額外考慮到所耗費的運算資源來計算手續費，這不代表手續費會被提高，而是讓手續費在因應輸出增加時的計算方式能夠更加適當且安全。</p>
+<p>為了避免產生任何預期外的問題，我們將會以兩階段的方式來啟用防彈協定，你會先看到單筆輸出的方案上線，常見的雙筆輸出交易將會暫時以兩筆分別單筆輸出的方案的方式使用，即便如此也比現行的方案節省了可觀的容量，你將會發現交易手續費變低和錢包驗證速度加快。我們將會繼續研究多筆輸出防彈方案和其手續費架構的微調，最後將會在第二階段將之啟用，我們希望礦工是在手續費計算架構安全的情況下才使用多筆輸出的防彈方案。</p>
+<p>總而言之，防彈協定給Monero交易帶來了巨大的進步，可觀的容量節省，更快的錢包驗證速度，以及更低的手續費。如果你有在使用測試網路，千萬別錯過近期就會投入測試的防彈協定！</p>
+<p>  翻譯原文來源: <a target="_blank" rel="noopener" href="https://getmonero.org/2017/12/07/Monero-Compatible-Bulletproofs.html">https://getmonero.org/2017/12/07/Monero-Compatible-Bulletproofs.html</a></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2017/12/09/bulletproofs-news-update/" data-id="cmxk96rch002m28m27que53bq" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Monero-Research-Lab/" rel="tag">Monero Research Lab</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RingCT/" rel="tag">RingCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/testnet/" rel="tag">testnet</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2017-mymonero-import-to-gui" class="article article-type-y2017" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2017/12/05/mymonero-import-to-gui/" class="article-date">
+  <time datetime="2017-12-05T05:32:55.000Z" itemprop="datePublished">2017-12-05</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/Monero-%E5%B0%8F%E7%A7%98%E8%A8%A3/">Monero 小秘訣</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2017/12/05/mymonero-import-to-gui/">將MyMonero網頁版錢包匯入至GUI錢包</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p><a target="_blank" rel="noopener" href="https://mymonero.com/">MyMonero</a>是許多人使用的熱門網頁版錢包，使用上方便不須煩惱同步問題，但畢竟是線上服務，偶爾會發生服務中斷或延遲等狀況，這篇要來教你怎麼把MyMonero的金鑰匯入到官方的GUI錢包。 首先必須說明一點，Mymonero用的種子碼是舊式的13字記憶種子碼(seed)，而官方的錢包是25字種子碼，所以MyMonero的13字並無法適用一般的25字種子碼的回復方法，必須從MyMonero網站上取得個別的金鑰來匯入GUI錢包。</p>
+<ul>
+<li>  點選從網站上的右上角Account/Account Details</li>
+</ul>
+<p><img src="/2017/12/05/mymonero-import-to-gui/1.png" class=""></p>
+
+<ul>
+<li>  就會出現個別的錢包金鑰 (請注意這些金鑰等同於種子碼一樣為機密資訊，切勿外露)</li>
+</ul>
+<p><img src="/2017/12/05/mymonero-import-to-gui/2.png" class=""></p>
+
+<ul>
+<li>  接著啟動GUI錢包，選擇中間的從金鑰回復錢包選項。</li>
+</ul>
+<p><img src="/2017/12/05/mymonero-import-to-gui/3.png" class=""></p>
+
+<ul>
+<li>  輸入你想要的錢包名稱，選擇金鑰還原後就會出現各個金鑰的欄位。</li>
+<li>  將剛剛網站上的個別金鑰逐個填入。</li>
+<li>  回復特定高度若不清楚可不填。</li>
+<li>  最後一欄可指定產生的錢包檔案儲存的位置</li>
+</ul>
+<p><img src="/2017/12/05/mymonero-import-to-gui/5.png" class=""></p>
+
+<ul>
+<li>  接著為你的錢包檔案設定一個密碼</li>
+</ul>
+<p><img src="/2017/12/05/mymonero-import-to-gui/6.png" class=""></p>
+
+<ul>
+<li>  設定完成後就會看到錢包開始同步區塊找回錢包餘額啦！</li>
+</ul>
+<p><img src="/2017/12/05/mymonero-import-to-gui/7.png" class=""></p>
+
+<ul>
+<li>  需額外注意的是，用金鑰還原的錢包不會有種子碼資訊，因為從種子碼到金鑰是無法逆向解密的。所以從MyMonero取出金鑰匯入之後，原本的種子碼還是要收好以備不時之需喔！</li>
+</ul>
+<p><img src="/2017/12/05/mymonero-import-to-gui/8.png" class=""></p> 若你對GUI錢包的使用不熟悉，可以參考[GUI錢包的使用教學](https://lafudoci.gitbooks.io/monero-xmr/content/full-monero-client-gui.html) 與 [遠端節點的使用](https://xmr-tw.org/2017/09/10/monero-gui-remote-node/)。
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/" data-id="cmxk96rch002j28m227dx73kg" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/mymonero/" rel="tag">mymonero</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2017-monero-change-db-location" class="article article-type-y2017" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2017/12/05/monero-change-db-location/" class="article-date">
+  <time datetime="2017-12-05T04:37:14.000Z" itemprop="datePublished">2017-12-05</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/Monero-%E5%B0%8F%E7%A7%98%E8%A8%A3/">Monero 小秘訣</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2017/12/05/monero-change-db-location/">更改錢包/節點的區塊資料庫位置教學</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>目前Monero的區塊鏈大小約為34GB，雖然不是非常巨大但也不算個小數字。在運行GUI錢包或是架設獨立節點時，從網路上同步下載的資料庫預設都是儲存在<code>C:\ProgramData\bitmonero</code>之中，對於許多C槽空間緊迫的人往往會想要把它移至其他位置，以下介紹如何更改預設區塊鏈資料庫儲存位置。</p>
+        
+          <p class="article-more-link">
+            <a href="/2017/12/05/monero-change-db-location/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2017/12/05/monero-change-db-location/" data-id="cmxk96rcg002f28m20325a8q7" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/LMDB/" rel="tag">LMDB</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2017-devmeeting-20171203" class="article article-type-y2017" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2017/12/05/devmeeting-20171203/" class="article-date">
+  <time datetime="2017-12-04T16:03:21.000Z" itemprop="datePublished">2017-12-05</time>
 </a>
     
   <div class="article-category">
@@ -573,7 +372,7 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2017/08/10/devmeeting-20170806/">開發者會議紀錄 DevMeeting 20170806</a>
+      <a class="article-title" href="/2017/12/05/devmeeting-20171203/">開發者會議紀錄 DevMeeting 20171203</a>
     </h1>
   
 
@@ -582,33 +381,36 @@
     <div class="article-entry" itemprop="articleBody">
       
         <ul>
-<li>關於環簽交易使用的交易輸入預設值將有更動<ul>
-<li>  已經有普遍的共識將由規劃中的3改為5，不過改用8或10的方案也同時在討論中</li>
-<li>  也許要找社群裡的數學家Surae跟(或)Sarang來提供點意見比較好</li>
+<li>MRL 已有可運作的多筆交易輸出的bulletproofs的java測試程式碼了<ul>
+<li>  目前正在轉換為C++的版本(不包含多筆輸出的部分)</li>
+<li>  此技術對於手續費架構的影響也在研究中(輸出筆數若很大量可能會造成DoS)</li>
+<li>  單筆輸出的bulletproofs大小約略是704bytes，雙筆輸出則是768bytes左右。而依照目前門羅幣現行的版本，單筆輸出的大小是6k，雙筆輸出則是12k。</li>
+<li>  多數的bulletproofs在測試時平均大小約為2.2k</li>
+<li>  bulletproofs可能會包含於門羅幣的2018九月硬分叉</li>
+<li>  供測試網路使用的版本可能會在一周內完成</li>
 </ul>
 </li>
-<li>  *測試網路(Testnet)*的硬分叉將在2017的八月七號禮拜一進行</li>
-<li>GUI最新資訊<ul>
-<li>  Android和iOS系統的官方GUI已經在封閉/公開測試</li>
-<li>  而iOS的部分則因為app store帳號問題而延宕了</li>
-<li>  Android的版本則因linux box空間不足而耽擱了。1.5個月前的版本在此: <a target="_blank" rel="noopener" href="https://github.com/monero-project/monero-core/pull/780">https://github.com/monero-project/monero-core/pull/780</a></li>
-<li>  正在分析iOS的測試狀況，至於MyMonero，基本上是個”超想趕快把這玩意上架”的狀況。</li>
+<li>  為了準備發布新版本，程式碼將會在本月(2017十二月)底凍結</li>
+<li>  Surae Noether 的multiSig植入工作已經差不多完成檢查</li>
+<li>程式碼凍結時預計會包含到multiSig (因此multisig也會出現在下一發布版本中)<ul>
+<li>  若有開發者對multiSig的開發方向和程式碼有興趣，<strong>現在是最好的時機</strong>到github上看看</li>
 </ul>
 </li>
-<li>  monerod的記憶體流失(memory leak)的問題已經在著手處理</li>
+<li>  ZeroMQ(0MQ) 也預計會出現在下一個版本中，但此刻還有缺一些功能</li>
+<li>  依然在研究是否可以把門羅幣的亂數生產器(Random Number Generator)換成比特幣用的版本</li>
 </ul>
         
           <p class="article-more-link">
-            <a href="/2017/08/10/devmeeting-20170806/#more">繼續閱讀...</a>
+            <a href="/2017/12/05/devmeeting-20171203/#more">繼續閱讀...</a>
           </p>
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/08/10/devmeeting-20170806/" data-id="cmxk8utt3000z26m2fxkta532" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/12/05/devmeeting-20171203/" data-id="cmxk96rcg002c28m2a6bb7ktz" class="article-share-link">Share</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RingCT/" rel="tag">RingCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/mymonero/" rel="tag">mymonero</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" rel="tag">手機錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" rel="tag">硬分叉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" rel="tag">輕錢包</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ZeroMQ/" rel="tag">ZeroMQ</a></li></ul>
 
     </footer>
   </div>
@@ -617,14 +419,14 @@
 
 
   
-    <article id="y2017-ringct" class="article article-type-y2017" itemscope itemprop="blogPost">
+    <article id="y2017-monerod-node-guide" class="article article-type-y2017" itemscope itemprop="blogPost">
   <div class="article-meta">
-    <a href="/2017/07/25/ringct/" class="article-date">
-  <time datetime="2017-07-25T04:09:12.000Z" itemprop="datePublished">2017-07-25</time>
+    <a href="/2017/11/23/monerod-node-guide/" class="article-date">
+  <time datetime="2017-11-22T16:32:34.000Z" itemprop="datePublished">2017-11-23</time>
 </a>
     
   <div class="article-category">
-    <a class="article-category-link" href="/categories/Monero-%E6%8A%80%E8%A1%93%E4%BB%8B%E7%B4%B9/">Monero 技術介紹</a>
+    <a class="article-category-link" href="/categories/Monero-%E5%B0%8F%E7%A7%98%E8%A8%A3/">Monero 小秘訣</a>
   </div>
 
   </div>
@@ -635,7 +437,7 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2017/07/25/ringct/">Monero 技術介紹 (三) – 環簽交易(RingCT)</a>
+      <a class="article-title" href="/2017/11/23/monerod-node-guide/">架設Monero獨立節點教學</a>
     </h1>
   
 
@@ -643,27 +445,49 @@
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>Monero 是一種安全且無法追蹤的電子加密貨幣。它來自一個開放原始碼、去中心化且任何人皆可自由參閱的開發專案。 在這篇文章中，我們要來談談環狀簽名保密交易，通常簡稱為環簽交易(RingCT)。 在<a href="https://xmr-tw.org/2017/07/20/monero-ring-signatures/">上一篇文章</a>中，我們呈現了 Monero 是如何藉由創造無法區分的交易輸入以保護付款者的隱私。 過程中使用了數位簽名的技術，將真正的交易簽署者隱藏在數個環狀簽名輸入中完成一筆交易。 </p>
-<p>另外，我們也闡述了金鑰映像(key image)是如何用來防止交易輸入被重複花費。 然而為了更徹底的增加交易雙方的隱私，一個稱為環簽保密交易(RingCT)的協定被用來隱藏交易的金額。 </p>
-<p>在 Monero 發展早期開始啟用 RingCT 之前， Monero 的交易金額需要先分割成特別的單位數量。 譬如，一筆金額為 12.5 的交易輸出會被分割成三筆分別為10、2、0.5的金額。 這樣的方式可以讓環狀簽名在建構時可以有足夠等同的輸入來源，因為環狀簽名的輸入金額必須是一致的。 但在這個交易步驟中，每一筆交易金額都是可見的。 為了改善這個缺點， Monero 在 2017 年的一月啟用了 RingCT 協定。 在啟用 RingCT 的一個月後，大約有 98% 的交易都是使用 RingCT 協定。 而在 2017 年的九月之後，所有的 Monero 交易都會是強制使用 RingCT 協定。 </p>
-<p>如今在使用 RingCT 的協定下，每個在挖礦中新產生的 Monero 會先以可見金額的形式存在於交易輸出中。 而當這些新產生的 Monero 在第一次被轉移時，將會產生帶有金額遮罩的 RingCT 交易輸出。 如此一來， Monero 的交易將不再需要被分割為特定的單位數量。 這代表著錢包在交易時可以任意挑選一個 RingCT 的交易輸出，這大幅提高了匿蹤性。 值得注意的是，一個環狀簽名裡無法同時包含在 RingCT 啟用前的舊交易輸出與帶有金額遮罩的新交易輸出。 所以就如同新產生的 Monero 的處理方式，在 RingCT 啟用前的舊時期交易輸出必須要先轉換成 RingCT 的交易輸出，接著才能與 RingCT 的輸出形成環狀簽名。 讓我們來舉個例子來解釋 RingCT 是如何運作的。 </p>
-<p>舉例來說，若 Alice 擁有一個金額為 12.56 的交易輸出並想付款 2.5 個 Monero 給 Bob。 由於輸出是無法被花費兩次的，所以這個輸出將會被整筆花費出去，之後才會將找零返回給 Alice 。 以這個例子為例， Alice 的這筆交易將會有一筆 12.56 Monero 的輸入和兩筆輸出，第一個輸出會是要付款給 Bob 的 2.5 Monero ，而另一筆將會是 10.06 Monero 的找零將會傳送回她原本自己的錢包。 為了防止 Monero 在交易的過程中被偽造而無中生有，每一筆 Monero 的交易輸入與交易輸出各自的金額總和必須相同。 而在 RingCT 的交易中， Alice 會被要求提供一個此筆交易輸出的資訊，此資訊僅包含了讓交易網路可以驗證此筆交易的資訊，而不會公開實際上到底花費了多少金額。 儘管提供的這些資訊看起來像是隨機的數字，礦工們仍然可以從這其中驗證轉帳給 Bob 的金額與可用的餘額相同(詳見註1)。 在 RingCT 交易中，</p>
-<p>另一個重要的機制是”範圍保護”，這個可以防止有人提交了負值的交易金額， 範圍保護在加密學上保證了交易中的金額是大於零並小於特定的數字，以保護 Monero 的發行量。 基於以上的各種機制設計，使得即使外部觀察者的角度無法從交易輸出中得知真正的交易金額，但依舊是可以驗證此筆交易為有效的。 </p>
-<p>拜 Monero 擁有的隱私設計所賜，使用者可以隨意地發送給任何對象，而不用擔心有人會得知交易的金額或是交易雙方的身分。 這些特性使得 Monero 成為在保護隱私需求中最先進的數位貨幣，但這些創新的腳步不會停歇於此。 在下一部影片中，我們將討論 Kovri ，一個用 C++ 打造的 I2P 路由技術，將使得 Monero 的交易更加安全。 </p>
-<p>如果你有興趣了解是什麼讓 Monero 成為最重視隱私的加密貨幣，請參閱我們其他的文章或參閱 getmonero.org。 </p>
+        <p>本篇文章將帶領你建架設獨立的完整節點(Full-node)或是遠端節點(Remote-node)</p>
+<h2 id="錢包跟節點的關係"><a href="#錢包跟節點的關係" class="headerlink" title="錢包跟節點的關係?"></a>錢包跟節點的關係?</h2><blockquote>
+<p>一個完整的Monero錢包 = 區塊鏈同步程式 (節點) + 錢包工具程式</p>
+</blockquote>
+<p>以上就是Monero錢包的基本架構，這就也是為什麼每次打開GUI錢包時會自動出現區塊鏈同步程式啟動的原因。 因為錢包的運作需要依賴區塊鏈同步程式將區塊鏈的資料經由點對點(P2P)的方式下載到電腦上，再經由錢包工具程式掃描在區塊鏈中屬於自己的可用餘額；而每當你需要發送交易時，則是透過錢包工具程式利用私鑰簽署完交易之後，再經由區塊鏈同步程式透過P2P的方式將交易廣播到網路上。因此，運作中的區塊鏈同步程式在Monero點對點的網路中就是扮演一個節點(node)的角色。</p>
+<h2 id="節點、完整節點、遠端節點-有什麼不一樣"><a href="#節點、完整節點、遠端節點-有什麼不一樣" class="headerlink" title="節點、完整節點、遠端節點 有什麼不一樣?"></a>節點、完整節點、遠端節點 有什麼不一樣?</h2><p>前一段提到的錢包節點，它所負擔的工作只有下載區塊鏈資料和廣播錢包發出的交易，這樣可以確保區塊鏈資料是經過自己驗證的，但是，這些區塊鏈資料是從哪裡來的呢? 就正是世界各地的完整節點(Full-node)們提供的，其實區塊鏈同步程式在啟動的時候都會嘗試著透過port 18080和網路上的其他節點溝通，所以只要port 18080是暢通的狀況下，區塊鏈同步程式除了下載區塊鏈資料以外也會同時上傳區塊鏈資料給其他需要同步的節點，此時我們就稱為這個節點為完整節點(Full-node)，也就是對Monero網路提供了完整的支援工作。 而至於遠端節點(Remote-node)則是指區塊鏈同步程式單獨存在而沒有錢包工具在同一台電腦上的節點，錢包得透過網路與區塊鏈同步程式連結，如此一來，一個區塊鏈同步程式所擁有的區塊鏈資料就可以被好幾個錢包所利用，於是使用者就不需要在每一台要用錢包的電腦上放著一份動輒數十GB的區塊鏈資料庫，也可以省去每次重新下載區塊的等待時間。</p>
+<h2 id="架設獨立節點的好處"><a href="#架設獨立節點的好處" class="headerlink" title="架設獨立節點的好處"></a>架設獨立節點的好處</h2><ul>
+<li>  完整節點(Full-node)身負著去中心化的重責大任，線上的完整節點的數量越多，Monero網路也就越安全。</li>
+<li>  遠端節點(Remote-node)通常是長時間放置，隨時與區塊鏈100%同步，如此一來，當你隨時需要使用錢包時就可以連接上這個遠端節點，省去區塊P2P同步的冗長時間，只需要從遠端節點資料庫裡掃描餘額即可；此外，遠端節點也可以讓多個裝置共用，譬如手機和筆電上的錢包都可以透過同一個遠端節點來運作，本站的<a href="https://xmr-tw.org/nodes/">公共節點服務</a>就屬於此類的節點。</li>
+</ul>
 <hr>
-<p>註1: 交易中須公開的資訊由這個公式而來:rct = x_G + a_H(G) 。 </p>
-<p>在這邊最重要的變數為a與x。<br>H(G)和G是關係到許多在這篇文章所述之外的因素故在此不做解釋。<br> a是在交易中的真正金額，在文章中的例子也就是2.5。<br> x是用來作為金額遮罩的隨機數字，由錢包所自動產生。<br> 簡單來說，這個公式可以被簡單敘述為 rct = 隨機數字 + 真正的交易金額。 </p>
-<p>在RingCT的交易中，rct的值將會被發佈到交易網路中作為一個交易輸出，而交易網路或礦工將可使用這個rct值去驗證交易輸入是否等於交易輸出的金額，以確認沒有額外的 Monero 被偽造產生。 然而，對於一個外部的觀察者來說，並無從得知變數x的實際金額，所以無法得知有多少金額在交易中被實際的花費掉。 </p>
-<p>本篇翻譯來源 <a target="_blank" rel="noopener" href="https://github.com/alvinjoelsantos/promo-video/blob/master/ringct.md">https://github.com/alvinjoelsantos/promo-video/blob/master/ringct.md</a></p>
+<p><strong>在開始之前，請先至<a target="_blank" rel="noopener" href="https://getmonero.org/downloads/">官方網站下載</a>最新的Monero CLI錢包檔案，壓縮檔內即含有monerod.exe，基本操作的官方說明<a target="_blank" rel="noopener" href="https://lafudoci.gitbooks.io/monero-xmr/content/how-to-run-a-monero-node.html">可參考這邊</a>。</strong></p>
+<hr>
+<h2 id="獨立完整節點-Full-node-架設方式"><a href="#獨立完整節點-Full-node-架設方式" class="headerlink" title="獨立完整節點(Full-node)架設方式"></a>獨立完整節點(Full-node)架設方式</h2><ol>
+<li> 確認電腦上的tcp port 18080沒有被防火牆或防毒軟體阻擋。</li>
+<li> 確認路由器裡的port forward有被正確的將tcp 18080指向到該台電腦，並可能需要固定IP。</li>
+<li> 建立一個bat檔啟動monerod.exe，內容範例: <code>monerod.exe --db-sync-mode safe --block-sync-size 20 --fluffy-blocks --data-dir D:\路徑</code></li>
+<li> 讓monerod執行一段時間後輸入指令status查看，若有節點連入(in)則代表設定成功。</li>
+</ol>
+<h2 id="獨立遠端節點-Remote-node-架設方式"><a href="#獨立遠端節點-Remote-node-架設方式" class="headerlink" title="獨立遠端節點(Remote-node)架設方式"></a>獨立遠端節點(Remote-node)架設方式</h2><ol>
+<li> 確認電腦上的tcp port 18081沒有被防火牆或防毒軟體阻擋。</li>
+<li> (若有從外網連結的需求才做) 確認路由器裡的port forward有被正確的將tcp 18081指向到該台電腦，並可能需要固定IP。</li>
+<li> 建立一個bat檔啟動monerod.exe，內容範例: <code>monerod.exe --db-sync-mode safe --block-sync-size 20 --fluffy-blocks --data-dir D:\路徑 --rpc-bind-ip 192.168.xx.xx --confirm-external-bind --restricted-rpc</code></li>
+<li> 等待節點完成同步後，即可使用錢包設定端節點至該遠端節點的IP，設定連接步驟可參考<a href="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/">這篇文章</a>。</li>
+</ol>
+<h3 id="啟動參數介紹"><a href="#啟動參數介紹" class="headerlink" title="啟動參數介紹"></a>啟動參數介紹</h3><ul>
+<li>  <code>--db-sync-mode</code> 此參數可設定模式，safe效能較差但資料安全性較高，fastest則反之。</li>
+<li>  <code>--block-sync-size</code> 此參數可以設定區塊同步批次容量，10-200皆可，可依網路狀況選擇。</li>
+<li>  <code>--fluffy-blocks</code> 此參數可啟用fluffy blocks功能，節省區塊傳輸時的網路使用量。</li>
+<li>  <code>--data-dir</code> 此參數可以指定區塊鏈資料儲存的位置，預設為C:\ProgramData\bitmonero</li>
+<li>  <code>--rpc-bind-ip</code> 此參數須設定該台節點的IP。</li>
+<li>  <code>--confirm-external-bind</code> 此參數為允許外部錢包連入的必要參數。</li>
+<li>  <code>--restricted-rpc</code> 此參數可限制外部使用數個與安全性相關的API，建議使用。</li>
+<li>  <code>--rpc-bind-port</code>  此參數可更改預設的連入port 18081為指定數字。</li>
+</ul>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/07/25/ringct/" data-id="cmxk8utt2000v26m2andyf2nb" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/11/23/monerod-node-guide/" data-id="cmxk96rcf002728m2fmaffxrk" class="article-share-link">Share</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RingCT/" rel="tag">RingCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" rel="tag">環簽交易</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fluffy%E5%8D%80%E5%A1%8A/" rel="tag">fluffy區塊</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" rel="tag">遠端節點</a></li></ul>
 
     </footer>
   </div>
@@ -672,14 +496,14 @@
 
 
   
-    <article id="y2017-monero-ring-signatures" class="article article-type-y2017" itemscope itemprop="blogPost">
+    <article id="y2017-devmeeting-20171119" class="article article-type-y2017" itemscope itemprop="blogPost">
   <div class="article-meta">
-    <a href="/2017/07/20/monero-ring-signatures/" class="article-date">
-  <time datetime="2017-07-20T13:34:34.000Z" itemprop="datePublished">2017-07-20</time>
+    <a href="/2017/11/21/devmeeting-20171119/" class="article-date">
+  <time datetime="2017-11-21T02:48:06.000Z" itemprop="datePublished">2017-11-21</time>
 </a>
     
   <div class="article-category">
-    <a class="article-category-link" href="/categories/Monero-%E6%8A%80%E8%A1%93%E4%BB%8B%E7%B4%B9/">Monero 技術介紹</a>
+    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
   </div>
 
   </div>
@@ -690,7 +514,7 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2017/07/20/monero-ring-signatures/">Monero 技術介紹 (二) – 環狀簽名</a>
+      <a class="article-title" href="/2017/11/21/devmeeting-20171119/">開發者會議紀錄 DevMeeting 20171119</a>
     </h1>
   
 
@@ -698,25 +522,173 @@
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>Monero 是一種安全且無法追蹤的電子加密貨幣。它來自一個開放原始碼、去中心化且任何人皆可自由參閱的開發專案。在這篇文章中，我們要來談談環狀簽名。 </p>
-<p>在<a href="https://xmr-tw.org/2017/06/30/monero-stealth_addresses/">上一篇文章</a>中，我們討論了 Monero 是如何藉由隱匿性地址來避免交易輸出被連結到收款者的公開地址。這是使用了一次性公鑰所達成的效果。一次性公鑰僅能被收款者所再花費，且僅有收款者得以查看其在區塊鏈上所擁有的交易輸出。因此所有的交易輸出都是無法被追蹤的，可以確保收款者的隱私無虞。 </p>
-<p>而在交易輸入的這端，也就是付款者的隱私，則是藉由環狀簽名(ring signatures)來保護。 </p>
-<p>環狀簽名是一種數位形式的簽署方式，藉由混合一群簽署者的簽名來製造一份無法分辨來源的簽名，而得以授權一份交易。這可以類比是從一個共同銀行帳戶發出的支票，但無法得知真正的簽署者是誰。這份數位簽名是由一位簽署者與多位非簽署者組成的”環”所簽署，每一位參與者都是同等的。其中真正用來簽署的一次性花費金鑰，是來自於該付款者的前一筆收款交易輸出。其餘非簽署用的數個來源是來自區塊鏈上舊有的交易輸出，作為誘餌。這些輸出將被合成一個新的交易輸入。從第三方的角度來看，每一個交易輸入都是相同而無法區分彼此的。這個過程可以幫助付款者隱藏其先前的交易來源。 </p>
-<p>此時您可能會產生疑問，如果第三方無法驗證哪一個交易輸出尚未被花費，那要如何防止有人重複的花費同一筆交易輸出呢? 這種狀況可以用金鑰映像(key image)來解決。 金鑰映像是來自於交易輸出被花費時產生的一組加密金鑰，會被包含在每一筆環狀簽名的交易中。基於加密學的原理，每一個交易輸出只會對應一個金鑰映像存在於區塊鏈上，但無法回推是哪一組金鑰映像是由哪一筆交易輸出產生。所有的金鑰映像清單會被紀錄於區塊鏈中，使礦工得以驗證交易輸出沒有被重複花費。 </p>
-<p>讓我們用一個例子來看看這是怎麼運作的。 </p>
-<p>Alice 想要用環簽大小(ringsize)為5的方式付 Monero 給 Bob。此時5個交易輸入的其中1個輸入即會是來自於 Alice 的錢包，將會在交易中被消耗。其餘4個交易輸入則是隨意的在區塊鏈中挑選而來，作為誘餌。這就會形成一個5個輸入的環狀簽名，每一個輸入皆有可能為真的簽名。 對一個外部的觀察者，包括 Bob 本人，都無法得知哪一個輸入才是真正來自 Alice 的一次性花費金鑰。如此一來，藉由使用環狀簽名的技術來混淆交易輸入的來源， Monero 可以保護付款者的隱私安全，確保每一個 Monero 的來源都是無法追蹤的。 </p>
-<p>為了要提高交易雙方的隱私保護，環狀簽名保密交易，通常簡稱為 RingCT，被用來隱藏 Monero 的交易金額。</p>
-<p>RingCT 為環狀簽名協定帶來了許多好處。我們將會在下一篇討論。 </p>
-<p>如果你有興趣了解是什麼讓 Monero 成為最重視隱私的加密貨幣，請參閱我們其他的文章或參閱 getmonero.org。 </p>
-<p>本篇翻譯來源 <a target="_blank" rel="noopener" href="https://github.com/alvinjoelsantos/promo-video/blob/master/ring_signatures.md">https://github.com/alvinjoelsantos/promo-video/blob/master/ring_signatures.md</a></p>
-
+        <ul>
+<li>MRL小組已對BulletProofs做了徹底的研究<ul>
+<li>  可直接替代原先的range-proofs功能，容量大小約略是原先的10%</li>
+<li>  速度基本上是一樣的… 或許可以變快一點點</li>
+<li>  近期會把程式碼從Java test code 改寫成C/C++</li>
+</ul>
+</li>
+<li>  MultiSig的開發持續進行中</li>
+<li>許多錯誤修正的程式碼已陸續被併入專案 (hyc 算過了, 一共72個)<ul>
+<li>  掩飾使用者輸入密碼時的密碼長度</li>
+<li>  資料庫鎖定資料機制的更新</li>
+<li>  BSD的版本問題修復</li>
+<li>  修正了show_transfers的多筆交易input顯示不全的問題</li>
+</ul>
+</li>
+<li>硬體錢包<ul>
+<li>  團隊成員有二十位了</li>
+<li>  第一個里程碑已完成</li>
+<li>  原型會在本周的慕尼黑門羅幣會議展出</li>
+</ul>
+</li>
+<li>monero-core 的GitHub專案被正名為 monero-gui<ul>
+<li>  <a target="_blank" rel="noopener" href="https://i.imgur.com/89YFUj7.png">新的佈景主題</a>正在被設計中</li>
+<li>  正在著手讓GUI納入更多響應式設計</li>
+</ul>
+</li>
+<li>  Monero 整合小組已準備好發佈 Magento 電子商務插件<strong>，</strong>下一個正在朝OpenCart電子商務插件進行整合。</li>
+</ul>
+        
+          <p class="article-more-link">
+            <a href="/2017/11/21/devmeeting-20171119/#more">繼續閱讀...</a>
+          </p>
+        
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/07/20/monero-ring-signatures/" data-id="cmxk8utt1000t26m29xoagmuq" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/11/21/devmeeting-20171119/" data-id="cmxk96rce002528m2gv24fzpw" class="article-share-link">Share</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/RingCT/" rel="tag">RingCT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" rel="tag">環狀簽名</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" rel="tag">金鑰映像</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/BulletProofs/" rel="tag">BulletProofs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MultiSig/" rel="tag">MultiSig</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2017-monero-0-11-1-0" class="article article-type-y2017" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2017/10/26/monero-0-11-1-0/" class="article-date">
+  <time datetime="2017-10-26T15:11:16.000Z" itemprop="datePublished">2017-10-26</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E5%AE%98%E6%96%B9%E6%96%B0%E7%89%88%E6%9C%AC%E9%87%8B%E5%87%BA/">官方新版本釋出</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2017/10/26/monero-0-11-1-0/">Monero發布新版本v0.11.1.0更新</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <h2 id="更新總覽"><a href="#更新總覽" class="headerlink" title="更新總覽"></a>更新總覽</h2><p>此次發布的版本 v0.11.1.0為小幅度的問題修正更新。 此項更新是基於v0.11主版本的更新修正而來，主版本v0.11為因應先前九月十五號硬分叉的必要更新。該次分叉將提高了環狀簽名的大小限制為5，並踢除在環狀簽名中重複的交易輸入。這次釋出的新版本提供了許多改進並及大量的bug修復。 關於此次小幅度問題修正的一些重要更新內容:</p>
+<ul>
+<li><p>  修正一個當交易池中出現重複交易時的同步失敗問題</p>
+</li>
+<li><p>  新增了在低區塊高度時的數值下限檢查機制</p>
+</li>
+<li><p>  新增了當產生的區塊無法從交易池中找到所有的交易時的保護機制</p>
+</li>
+<li><p>  修復了當交易輸入數量較大時的交易容量的預估問題</p>
+</li>
+<li><p>  修復了LMDB在32位元系統上的問題</p>
+</li>
+<li><p>  將 get_tx_backlog 此RPC呼叫改為不受限制的呼叫</p>
+</li>
+<li><p>  改善交易確認時產生的例外狀況</p>
+</li>
+<li><p>  修復一個當檢查未確認前的交易時可能造成的程式錯誤</p>
+</li>
+<li><p>  其他數個問題修正與改善</p>
+        
+          <p class="article-more-link">
+            <a href="/2017/10/26/monero-0-11-1-0/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2017/10/26/monero-0-11-1-0/" data-id="cmxk96rcd001x28m28bied1dy" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Helium-Hydra/" rel="tag">Helium Hydra</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="y2017-devmeeting-20171022" class="article article-type-y2017" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2017/10/23/devmeeting-20171022/" class="article-date">
+  <time datetime="2017-10-23T03:26:31.000Z" itemprop="datePublished">2017-10-23</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/">開發者會議紀錄</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2017/10/23/devmeeting-20171022/">開發者會議紀錄 DevMeeting 20171022</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <ul>
+<li>最近已合併進主程式碼的新功能<ul>
+<li>  支援輕量化錢包的新API</li>
+<li>  子地址功能 (Sub-addresses)</li>
+</ul>
+</li>
+<li>  一個新的發布版本(0.11.0.1)將帶來數項問題修正，最早可能會在2017年10月23日禮拜一發布。(但還<strong>不</strong>會啟動上面的兩項新功能)</li>
+<li>有關dotnetrussel’s(Verge)的推特機器人的討論<ul>
+<li>  這真的不值得花力氣討論，因為這根本不是漏洞。</li>
+<li>  它只是透過”nestat”的指令監測該IP的port連線狀況。並不代表任何Monero的使用者或任何一筆交易。</li>
+<li>  dEBRUYNE可能會寫一些正式的文案出來闢謠。</li>
+</ul>
+</li>
+<li>  日後有關Monero硬體錢包的討論很可能會轉移到Monero社群會議(Monero Community meeting)</li>
+<li>  redfish 和hyc 正在著手處理資料庫同步和損毀的問題</li>
+</ul>
+        
+          <p class="article-more-link">
+            <a href="/2017/10/23/devmeeting-20171022/#more">繼續閱讀...</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://xmr-tw.org/2017/10/23/devmeeting-20171022/" data-id="cmxk96rce002128m24wx0h1oc" class="article-share-link">Share</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Subaddresses/" rel="tag">Subaddresses</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" rel="tag">硬體錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" rel="tag">輕錢包</a></li></ul>
 
     </footer>
   </div>
@@ -729,7 +701,7 @@
 
   <nav id="page-nav">
     
-    <a class="extend prev" rel="prev" href="/page/6/">&amp;laquo; 上一頁</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/5/">5</a><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><a class="extend next" rel="next" href="/page/8/">下一頁 &amp;raquo;</a>
+    <a class="extend prev" rel="prev" href="/page/6/">&amp;laquo; 上一頁</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/5/">5</a><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><a class="page-number" href="/page/9/">9</a><a class="page-number" href="/page/10/">10</a><a class="extend next" rel="next" href="/page/8/">下一頁 &amp;raquo;</a>
   </nav>
 
 </section>
@@ -1150,7 +1122,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">標籤雲</h3>
     <div class="widget tagcloud">
-      <a href="/tags/ASIC/" style="font-size: 10.91px;">ASIC</a> <a href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" style="font-size: 10px;">ASIC礦機</a> <a href="/tags/Beryllium-Bullet/" style="font-size: 10px;">Beryllium Bullet</a> <a href="/tags/Boron-Butterfly/" style="font-size: 10px;">Boron Butterfly</a> <a href="/tags/Borromean-Signature-Speedup/" style="font-size: 10px;">Borromean Signature Speedup</a> <a href="/tags/BulletProofs/" style="font-size: 19.09px;">BulletProofs</a> <a href="/tags/Bytecoin/" style="font-size: 10px;">Bytecoin</a> <a href="/tags/CLSAG/" style="font-size: 11.82px;">CLSAG</a> <a href="/tags/Carbon-Chamaeleon/" style="font-size: 10.91px;">Carbon Chamaeleon</a> <a href="/tags/Community/" style="font-size: 16.36px;">Community</a> <a href="/tags/Core-team/" style="font-size: 10.91px;">Core team</a> <a href="/tags/CrptoNight/" style="font-size: 10px;">CrptoNight</a> <a href="/tags/CryptoNight/" style="font-size: 10px;">CryptoNight</a> <a href="/tags/CryptoNote/" style="font-size: 10.91px;">CryptoNote</a> <a href="/tags/FCMP/" style="font-size: 11.82px;">FCMP++</a> <a href="/tags/FFS/" style="font-size: 10.91px;">FFS</a> <a href="/tags/Fluorine-Fermi/" style="font-size: 12.73px;">Fluorine Fermi</a> <a href="/tags/GUI/" style="font-size: 10.91px;">GUI</a> <a href="/tags/GUI%E9%8C%A2%E5%8C%85/" style="font-size: 20px;">GUI錢包</a> <a href="/tags/Gitlab/" style="font-size: 10px;">Gitlab</a> <a href="/tags/Helium-Hydra/" style="font-size: 11.82px;">Helium Hydra</a> <a href="/tags/Kovri/" style="font-size: 10px;">Kovri</a> <a href="/tags/LMDB/" style="font-size: 10.91px;">LMDB</a> <a href="/tags/Lithium-Luna/" style="font-size: 11.82px;">Lithium Luna</a> <a href="/tags/Mining/" style="font-size: 11.82px;">Mining</a> <a href="/tags/Monero-Research-Lab/" style="font-size: 17.27px;">Monero Research Lab</a> <a href="/tags/MultiSig/" style="font-size: 15.45px;">MultiSig</a> <a href="/tags/Nitrogen-Nebula/" style="font-size: 10.91px;">Nitrogen Nebula</a> <a href="/tags/OpenCart/" style="font-size: 10px;">OpenCart</a> <a href="/tags/Oxygen-Orion/" style="font-size: 14.55px;">Oxygen Orion</a> <a href="/tags/Proof-of-Work/" style="font-size: 10.91px;">Proof of Work</a> <a href="/tags/RandomX/" style="font-size: 10.91px;">RandomX</a> <a href="/tags/RingCT/" style="font-size: 16.36px;">RingCT</a> <a href="/tags/RingCT2-0/" style="font-size: 10px;">RingCT2.0</a> <a href="/tags/RuffCT/" style="font-size: 10.91px;">RuffCT</a> <a href="/tags/Subaddresses/" style="font-size: 15.45px;">Subaddresses</a> <a href="/tags/Tor/" style="font-size: 10px;">Tor</a> <a href="/tags/Trezor/" style="font-size: 10.91px;">Trezor</a> <a href="/tags/ZeroMQ/" style="font-size: 12.73px;">ZeroMQ</a> <a href="/tags/coinhive/" style="font-size: 10px;">coinhive</a> <a href="/tags/compile/" style="font-size: 10px;">compile</a> <a href="/tags/fluffy%E5%8D%80%E5%A1%8A/" style="font-size: 10.91px;">fluffy區塊</a> <a href="/tags/libMoneroConsensus/" style="font-size: 10px;">libMoneroConsensus</a> <a href="/tags/msgpack/" style="font-size: 10px;">msgpack</a> <a href="/tags/mymonero/" style="font-size: 14.55px;">mymonero</a> <a href="/tags/open-source/" style="font-size: 10px;">open source</a> <a href="/tags/payment-id/" style="font-size: 10px;">payment id</a> <a href="/tags/randomJS/" style="font-size: 10px;">randomJS</a> <a href="/tags/reproducible-build/" style="font-size: 10px;">reproducible build</a> <a href="/tags/testnet/" style="font-size: 11.82px;">testnet</a> <a href="/tags/%E4%BB%98%E6%AC%BEID/" style="font-size: 11.82px;">付款ID</a> <a href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" style="font-size: 10.91px;">密碼學</a> <a href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" style="font-size: 10px;">心得介紹</a> <a href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" style="font-size: 13.64px;">手機錢包</a> <a href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" style="font-size: 10.91px;">手續費</a> <a href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" style="font-size: 10px;">整合型地址</a> <a href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" style="font-size: 10px;">核心開發團隊</a> <a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 12.73px;">漏洞</a> <a href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" style="font-size: 16.36px;">環狀簽名</a> <a href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" style="font-size: 10px;">環簽交易</a> <a href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" style="font-size: 20px;">硬分叉</a> <a href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" style="font-size: 18.18px;">硬體錢包</a> <a href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" style="font-size: 14.55px;">輕錢包</a> <a href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" style="font-size: 10.91px;">遠端節點</a> <a href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" style="font-size: 11.82px;">金鑰映像</a> <a href="/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/" style="font-size: 10.91px;">開發日誌</a> <a href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" style="font-size: 10.91px;">隱匿性地址</a>
+      <a href="/tags/ASIC/" style="font-size: 10.77px;">ASIC</a> <a href="/tags/ASIC%E7%A4%A6%E6%A9%9F/" style="font-size: 10px;">ASIC礦機</a> <a href="/tags/Beryllium-Bullet/" style="font-size: 10px;">Beryllium Bullet</a> <a href="/tags/Boron-Butterfly/" style="font-size: 10px;">Boron Butterfly</a> <a href="/tags/Borromean-Signature-Speedup/" style="font-size: 10px;">Borromean Signature Speedup</a> <a href="/tags/BulletProofs/" style="font-size: 17.69px;">BulletProofs</a> <a href="/tags/Bytecoin/" style="font-size: 10px;">Bytecoin</a> <a href="/tags/CLSAG/" style="font-size: 12.31px;">CLSAG</a> <a href="/tags/Carbon-Chamaeleon/" style="font-size: 10.77px;">Carbon Chamaeleon</a> <a href="/tags/Community/" style="font-size: 20px;">Community</a> <a href="/tags/Core-team/" style="font-size: 14.62px;">Core team</a> <a href="/tags/CrptoNight/" style="font-size: 10px;">CrptoNight</a> <a href="/tags/CryptoNight/" style="font-size: 10px;">CryptoNight</a> <a href="/tags/CryptoNote/" style="font-size: 10.77px;">CryptoNote</a> <a href="/tags/FCMP/" style="font-size: 12.31px;">FCMP++</a> <a href="/tags/FFS/" style="font-size: 10.77px;">FFS</a> <a href="/tags/Fluorine-Fermi/" style="font-size: 13.08px;">Fluorine Fermi</a> <a href="/tags/GUI/" style="font-size: 10.77px;">GUI</a> <a href="/tags/GUI%E9%8C%A2%E5%8C%85/" style="font-size: 18.46px;">GUI錢包</a> <a href="/tags/Gitlab/" style="font-size: 10px;">Gitlab</a> <a href="/tags/Helium-Hydra/" style="font-size: 11.54px;">Helium Hydra</a> <a href="/tags/Kovri/" style="font-size: 10px;">Kovri</a> <a href="/tags/LMDB/" style="font-size: 10.77px;">LMDB</a> <a href="/tags/Lithium-Luna/" style="font-size: 11.54px;">Lithium Luna</a> <a href="/tags/Mining/" style="font-size: 11.54px;">Mining</a> <a href="/tags/Monero-Research-Lab/" style="font-size: 16.92px;">Monero Research Lab</a> <a href="/tags/MultiSig/" style="font-size: 15.38px;">MultiSig</a> <a href="/tags/Nitrogen-Nebula/" style="font-size: 10.77px;">Nitrogen Nebula</a> <a href="/tags/OpenCart/" style="font-size: 10px;">OpenCart</a> <a href="/tags/Oxygen-Orion/" style="font-size: 13.85px;">Oxygen Orion</a> <a href="/tags/Proof-of-Work/" style="font-size: 10.77px;">Proof of Work</a> <a href="/tags/RandomX/" style="font-size: 10.77px;">RandomX</a> <a href="/tags/RingCT/" style="font-size: 15.38px;">RingCT</a> <a href="/tags/RingCT2-0/" style="font-size: 10px;">RingCT2.0</a> <a href="/tags/RuffCT/" style="font-size: 10.77px;">RuffCT</a> <a href="/tags/Subaddresses/" style="font-size: 14.62px;">Subaddresses</a> <a href="/tags/Tor/" style="font-size: 10px;">Tor</a> <a href="/tags/Trezor/" style="font-size: 10.77px;">Trezor</a> <a href="/tags/ZeroMQ/" style="font-size: 12.31px;">ZeroMQ</a> <a href="/tags/coinhive/" style="font-size: 10px;">coinhive</a> <a href="/tags/compile/" style="font-size: 10px;">compile</a> <a href="/tags/fluffy%E5%8D%80%E5%A1%8A/" style="font-size: 10.77px;">fluffy區塊</a> <a href="/tags/libMoneroConsensus/" style="font-size: 10px;">libMoneroConsensus</a> <a href="/tags/msgpack/" style="font-size: 10px;">msgpack</a> <a href="/tags/mymonero/" style="font-size: 13.85px;">mymonero</a> <a href="/tags/open-source/" style="font-size: 10px;">open source</a> <a href="/tags/payment-id/" style="font-size: 10px;">payment id</a> <a href="/tags/randomJS/" style="font-size: 10px;">randomJS</a> <a href="/tags/reproducible-build/" style="font-size: 10px;">reproducible build</a> <a href="/tags/testnet/" style="font-size: 11.54px;">testnet</a> <a href="/tags/%E4%BB%98%E6%AC%BEID/" style="font-size: 11.54px;">付款ID</a> <a href="/tags/%E5%AF%86%E7%A2%BC%E5%AD%B8/" style="font-size: 13.08px;">密碼學</a> <a href="/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/" style="font-size: 10px;">心得介紹</a> <a href="/tags/%E6%89%8B%E6%A9%9F%E9%8C%A2%E5%8C%85/" style="font-size: 13.08px;">手機錢包</a> <a href="/tags/%E6%89%8B%E7%BA%8C%E8%B2%BB/" style="font-size: 10.77px;">手續費</a> <a href="/tags/%E6%95%B4%E5%90%88%E5%9E%8B%E5%9C%B0%E5%9D%80/" style="font-size: 10px;">整合型地址</a> <a href="/tags/%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A/" style="font-size: 10px;">核心開發團隊</a> <a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 14.62px;">漏洞</a> <a href="/tags/%E7%92%B0%E7%8B%80%E7%B0%BD%E5%90%8D/" style="font-size: 16.15px;">環狀簽名</a> <a href="/tags/%E7%92%B0%E7%B0%BD%E4%BA%A4%E6%98%93/" style="font-size: 10px;">環簽交易</a> <a href="/tags/%E7%A1%AC%E5%88%86%E5%8F%89/" style="font-size: 19.23px;">硬分叉</a> <a href="/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/" style="font-size: 16.15px;">硬體錢包</a> <a href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" style="font-size: 13.85px;">輕錢包</a> <a href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" style="font-size: 10.77px;">遠端節點</a> <a href="/tags/%E9%87%91%E9%91%B0%E6%98%A0%E5%83%8F/" style="font-size: 11.54px;">金鑰映像</a> <a href="/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/" style="font-size: 10.77px;">開發日誌</a> <a href="/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/" style="font-size: 10.77px;">隱匿性地址</a>
     </div>
   </div>
 
@@ -1159,7 +1131,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">彙整</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/">2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a></li></ul>
     </div>
   </div>
 
