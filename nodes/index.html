@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://xmr-tw.org/images/site/og_image.png">
 <meta property="article:published_time" content="2017-06-29T05:40:52.000Z">
-<meta property="article:modified_time" content="2026-12-13T15:10:21.871Z">
+<meta property="article:modified_time" content="2026-12-13T15:31:17.694Z">
 <meta property="article:author" content="XMR-TW.org">
 <meta property="article:tag" content="門羅幣, Monero, 區塊鏈, 隱匿幣">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-4">
+  <link rel="stylesheet" href="/css/style.css?v=20261213-1">
 <meta name="generator" content="Hexo 5.4.0"></head>
 
 
@@ -103,66 +103,78 @@
 </ul>
 <hr>
 <h3 id="主網公共節點連線方式（Node-1）"><a href="#主網公共節點連線方式（Node-1）" class="headerlink" title="主網公共節點連線方式（Node 1）"></a>主網公共節點連線方式（Node 1）</h3><p>本站主要節點已支援 <strong>HTTPS 加密連線</strong>與 <strong>Tor 匿名服務（.onion）</strong>，建議優先改用加密方式連線：</p>
-<table>
-<thead>
-<tr>
-<th>方式</th>
-<th>位址</th>
-<th>埠</th>
-<th>SSL</th>
-<th>適合誰</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>HTTPS（推薦）</strong></td>
-<td><code>node1.xmr-tw.org</code></td>
-<td><code>443</code></td>
-<td>開</td>
-<td>一般錢包使用者。傳輸有加密，路上的人看不到錢包送了什麼請求</td>
-</tr>
-<tr>
-<td><strong>明文（過渡期）</strong></td>
-<td><code>node1.xmr-tw.org</code></td>
-<td><code>18081</code></td>
-<td>關</td>
-<td>舊設定用，之後會淘汰</td>
-</tr>
-<tr>
-<td><strong>Tor</strong></td>
-<td><code style="white-space:normal;word-break:break-all">64eq5ilmro2z2lq4sdepgvtmxjwyqh3gzzuogv4x5x6oydolbwxrhaqd.onion</code></td>
-<td><code>18089</code></td>
-<td>關（Tor 本身已端對端加密）</td>
-<td>連自己的 IP 也不想讓節點知道的使用者</td>
-</tr>
-</tbody></table>
-<p>備用明文節點（Node 2）：<code>node2.xmr-tw.org:18081</code></p>
-<p><strong>服務異動公告</strong>：原 <a target="_blank" rel="noopener" href="https://github.com/Lafudoci/moneriote-python">Moneriot</a> 隨機節點（<code>opennode.xmr-tw.org:18089</code>）已因安全性因素停止服務，請改用上方本站提供的 HTTPS 或 Tor 節點。</p>
+<div class="xmr-node-cards">
+  <div class="xmr-node-card is-recommended">
+    <div class="xmr-node-card-top">
+      <span class="xmr-node-badge is-https">HTTPS（推薦）</span>
+      <span class="xmr-node-meta">埠 <code>443</code> · SSL <strong>開</strong></span>
+    </div>
+    <div class="xmr-node-card-addr"><code>node1.xmr-tw.org</code></div>
+    <p class="xmr-node-card-desc">一般錢包使用者。傳輸有加密，路上的人看不到錢包送了什麼請求。</p>
+  </div>
+  <div class="xmr-node-card">
+    <div class="xmr-node-card-top">
+      <span class="xmr-node-badge is-http">明文 HTTP（過渡期）</span>
+      <span class="xmr-node-meta">埠 <code>18081</code> · SSL <strong>關</strong></span>
+    </div>
+    <div class="xmr-node-card-addr"><code>node1.xmr-tw.org</code></div>
+    <p class="xmr-node-card-desc">舊設定相容用，之後會淘汰，建議盡早切換為 HTTPS 或 Tor。</p>
+  </div>
+  <div class="xmr-node-card">
+    <div class="xmr-node-card-top">
+      <span class="xmr-node-badge is-tor">Tor</span>
+      <span class="xmr-node-meta">埠 <code>18089</code> · SSL <strong>關</strong>（Tor 本身已端對端加密）</span>
+    </div>
+    <div class="xmr-node-card-addr"><code>64eq5ilmro2z2lq4sdepgvtmxjwyqh3gzzuogv4x5x6oydolbwxrhaqd.onion</code></div>
+    <p class="xmr-node-card-desc">連自己的 IP 也不想讓節點知道的使用者。</p>
+  </div>
+</div>
+
+<div class="xmr-node-notice">
+  <p><strong>備用明文節點（Node 2）</strong>：<code>node2.xmr-tw.org:18081</code></p>
+  <p><strong>服務異動公告</strong>：原 <a href="https://github.com/Lafudoci/moneriote-python" target="_blank" rel="noopener">Moneriot</a> 隨機節點（<code>opennode.xmr-tw.org:18089</code>）已因安全性因素停止服務，請改用上方本站提供的 HTTPS 或 Tor 節點。</p>
+</div>
+
 <h3 id="常見錢包設定方式"><a href="#常見錢包設定方式" class="headerlink" title="常見錢包設定方式"></a>常見錢包設定方式</h3><ul>
 <li>  <strong>Cake Wallet</strong>：新增自訂節點，位址填 <code>node1.xmr-tw.org</code>、埠 <code>443</code>，勾選開啟 SSL。要走 Tor 的話，填上方的 <code>.onion</code> 位址與埠 <code>18089</code>（關閉 SSL，需搭配 Tor／Orbot）。</li>
 <li>  <strong>Feather Wallet</strong>：在 <code>Settings → Network → Node</code> 新增自訂節點，填 <code>https://node1.xmr-tw.org:443</code>。要走 Tor 的話，直接填入上方的 <code>.onion</code> 位址與埠 <code>18089</code>（Feather 內建 Tor 會自動路由）。</li>
 <li>  <strong>Monero GUI</strong>：<code>設定 → 節點 → 遠端節點</code>，位址填 <code>node1.xmr-tw.org</code>、埠 <code>443</code>（新版 Monero GUI 預設會自動偵測並啟用 SSL；若介面有 daemon SSL 選項請設為啟用，或先加上 <code>https://</code> 前綴）。若需要圖文步驟可參考<a href="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/">遠端節點連線教學文</a>。</li>
 <li>  <strong>monero-wallet-cli（HTTPS）</strong>：</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">monero-wallet-cli --daemon-address node1.xmr-tw.org:443 --daemon-ssl enabled</span><br></pre></td></tr></table></figure>
+<pre class="xmr-cli-block"><code>monero-wallet-cli --daemon-address node1.xmr-tw.org:443 --daemon-ssl enabled</code></pre>
 
 <ul>
 <li>  <strong>monero-wallet-cli（走 Tor，本機需先啟動 Tor 服務，預設 SOCKS5 埠 <code>9050</code>）</strong>：</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">monero-wallet-cli --proxy 127.0.0.1:9050 --daemon-address 64eq5ilmro2z2lq4sdepgvtmxjwyqh3gzzuogv4x5x6oydolbwxrhaqd.onion:18089</span><br></pre></td></tr></table></figure>
+<pre class="xmr-cli-block"><code>monero-wallet-cli \
+  --proxy 127.0.0.1:9050 \
+  --daemon-address 64eq5ilmro2z2lq4sdepgvtmxjwyqh3gzzuogv4x5x6oydolbwxrhaqd.onion:18089</code></pre>
 
 <hr>
 <h3 id="開發測試專用節點"><a href="#開發測試專用節點" class="headerlink" title="開發測試專用節點"></a>開發測試專用節點</h3><p>以下開發測試專用節點與主網路的區塊鏈並不相容，若您不了解這是什麼，請不要使用。</p>
-<blockquote>
-<p>Testnet專用節點 : testnet.xmr-tw.org:28081</p>
-</blockquote>
-<blockquote>
-<p>Stagenet專用節點: stagenet.xmr-tw.org:38081</p>
-</blockquote>
+<div class="xmr-node-cards">
+  <div class="xmr-node-card">
+    <div class="xmr-node-card-top">
+      <span class="xmr-node-badge is-http">Testnet · HTTP</span>
+      <span class="xmr-node-meta">埠 <code>28081</code> · SSL <strong>關</strong></span>
+    </div>
+    <div class="xmr-node-card-addr"><code>testnet.xmr-tw.org:28081</code></div>
+    <p class="xmr-node-card-desc">Monero 測試網（Testnet）專用節點，供開發與新功能測試使用。</p>
+  </div>
+  <div class="xmr-node-card">
+    <div class="xmr-node-card-top">
+      <span class="xmr-node-badge is-http">Stagenet · HTTP</span>
+      <span class="xmr-node-meta">埠 <code>38081</code> · SSL <strong>關</strong></span>
+    </div>
+    <div class="xmr-node-card-addr"><code>stagenet.xmr-tw.org:38081</code></div>
+    <p class="xmr-node-card-desc">Monero 準主網（Stagenet）專用節點，環境與主網同步，適合模擬真實交易測試。</p>
+  </div>
+</div>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/nodes/" data-id="cmxlzqhwr000227m2emnv9h9g" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/nodes/" data-id="cmxm04yb3000026m286x4bgyk" class="article-share-link">Share</a>
       
       
     </footer>

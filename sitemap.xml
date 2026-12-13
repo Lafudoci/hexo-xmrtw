@@ -576,13 +576,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/05/17/disclosure-of-a-major-bug-in-cryptonote-based-currencies/</loc>
-    
-    <lastmod>2026-12-12</lastmod>
-    
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/2017/03/12/devmeeting-20170312/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -590,7 +583,7 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/06/30/monero-stealth-addresses/</loc>
+    <loc>https://xmr-tw.org/2017/05/17/disclosure-of-a-major-bug-in-cryptonote-based-currencies/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -598,6 +591,13 @@
   
   <url>
     <loc>https://xmr-tw.org/2017/06/30/devmeeting-20170625/</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/2017/06/30/monero-stealth-addresses/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -646,13 +646,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/08/21/devmeeting-20170820/</loc>
-    
-    <lastmod>2026-12-12</lastmod>
-    
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/2017/08/31/paymentid/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -661,6 +654,13 @@
   
   <url>
     <loc>https://xmr-tw.org/2017/09/04/devmeeting-20170903/</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/2017/08/21/devmeeting-20170820/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -704,6 +704,13 @@
   </url>
   
   <url>
+    <loc>https://xmr-tw.org/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://xmr-tw.org/tags/Bytecoin/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
@@ -725,7 +732,7 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/tags/%E9%96%8B%E7%99%BC%E6%97%A5%E8%AA%8C/</loc>
+    <loc>https://xmr-tw.org/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -733,13 +740,6 @@
   
   <url>
     <loc>https://xmr-tw.org/tags/%E9%9A%B1%E5%8C%BF%E6%80%A7%E5%9C%B0%E5%9D%80/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -837,27 +837,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/tags/MultiSig/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/RingCT2-0/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/RuffCT/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/tags/payment-id/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
@@ -879,7 +858,28 @@
   </url>
   
   <url>
+    <loc>https://xmr-tw.org/tags/MultiSig/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/RuffCT/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://xmr-tw.org/tags/%E7%A1%AC%E9%AB%94%E9%8C%A2%E5%8C%85/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/RingCT2-0/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1175,14 +1175,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/</loc>
+    <loc>https://xmr-tw.org/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/categories/%E9%96%8B%E7%99%BC%E8%80%85%E6%9C%83%E8%AD%B0%E7%B4%80%E9%8C%84/</loc>
+    <loc>https://xmr-tw.org/categories/%E5%AE%98%E6%96%B9%E6%B6%88%E6%81%AF%E5%AE%A3%E5%B8%83/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
