@@ -612,11 +612,17 @@ a.article-title:hover {
 .article-entry th {
   font-weight: bold;
   border-bottom: 3px solid #ddd;
-  padding-bottom: 0.5em;
+  padding: 0 8px 0.5em;
+  text-align: left;
+  white-space: nowrap;
 }
 .article-entry td {
   border-bottom: 1px solid #ddd;
-  padding: 10px 0;
+  padding: 10px 8px;
+  vertical-align: top;
+}
+.article-entry td code {
+  white-space: nowrap;
 }
 .article-entry blockquote {
   font-family: Georgia, "Times New Roman", serif;
@@ -1600,7 +1606,7 @@ pre .javascript .function {
   background: #fafafa;
   border: 1px solid #e5e7eb;
   border-radius: 4px;
-  padding: 6px 8px;
+  padding: 6px 7px;
   -webkit-transition: border-color 0.15s ease;
   -moz-transition: border-color 0.15s ease;
   -ms-transition: border-color 0.15s ease;
@@ -1703,12 +1709,45 @@ pre .javascript .function {
   -ms-flex-pack: justify;
   -webkit-justify-content: space-between;
   justify-content: space-between;
-  gap: 6px;
-  margin-top: 3px;
+  gap: 4px;
+  margin-top: 4px;
+}
+.xmr-node-proto {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1.25;
+  padding: 1px 3px;
+  border-radius: 3px;
+  letter-spacing: 0.01em;
+}
+.xmr-node-proto.is-https {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+.xmr-node-proto.is-tor {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+}
+.xmr-node-proto.is-http {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
 }
 .xmr-node-addr {
+  -webkit-box-flex: 1;
+  -moz-box-flex: 1;
+  box-flex: 1;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 0;
   font-family: "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: -0.02em;
   color: #555;
   background: transparent;
   padding: 0;
@@ -1720,9 +1759,9 @@ pre .javascript .function {
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
   cursor: pointer;
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.2;
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 3px;
   border: 1px solid #d1d5db;
   background: #fff;
