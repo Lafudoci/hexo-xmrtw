@@ -331,13 +331,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2019/02/16/devmeeting-20181014-2/</loc>
-    
-    <lastmod>2026-12-12</lastmod>
-    
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/2018/07/29/devmeeting-20180715/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -387,6 +380,13 @@
   </url>
   
   <url>
+    <loc>https://xmr-tw.org/2019/02/16/devmeeting-20181014-2/</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+  </url>
+  
+  <url>
     <loc>https://xmr-tw.org/2018/03/08/devmeeting-20180304/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -415,14 +415,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2018/05/24/devmeeting-20180520/</loc>
+    <loc>https://xmr-tw.org/2018/05/11/devmeeting-20180506/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2018/05/11/devmeeting-20180506/</loc>
+    <loc>https://xmr-tw.org/2018/05/24/devmeeting-20180520/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -534,14 +534,14 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/10/02/devmeeting-20171001/</loc>
+    <loc>https://xmr-tw.org/2017/10/23/devmeeting-20171022/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/2017/10/23/devmeeting-20171022/</loc>
+    <loc>https://xmr-tw.org/2017/10/02/devmeeting-20171001/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -949,62 +949,6 @@
   </url>
   
   <url>
-    <loc>https://xmr-tw.org/tags/Tor/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/Trezor/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/Boron-Butterfly/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/RandomX/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/ASIC%E7%A4%A6%E6%A9%9F/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/GUI/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xmr-tw.org/tags/Carbon-Chamaeleon/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://xmr-tw.org/tags/ASIC/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -1096,6 +1040,13 @@
   </url>
   
   <url>
+    <loc>https://xmr-tw.org/tags/Trezor/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://xmr-tw.org/tags/CryptoNight/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -1111,6 +1062,55 @@
   
   <url>
     <loc>https://xmr-tw.org/tags/Beryllium-Bullet/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/Tor/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/Boron-Butterfly/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/RandomX/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/ASIC%E7%A4%A6%E6%A9%9F/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/%E5%BF%83%E5%BE%97%E4%BB%8B%E7%B4%B9/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/GUI/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xmr-tw.org/tags/Carbon-Chamaeleon/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
