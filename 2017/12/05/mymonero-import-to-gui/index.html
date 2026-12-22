@@ -4,26 +4,26 @@
 <head>
   <meta charset="utf-8">
   
-  <title>將MyMonero網頁版錢包匯入至GUI錢包 | Monero - 台灣正體中文站</title>
+  <title>將MyMonero網頁版錢包匯入至GUI錢包（MyMonero已停止服務） | Monero - 台灣正體中文站</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/">
-  <meta name="description" content="MyMonero是許多人使用的熱門網頁版錢包，使用上方便不須煩惱同步問題，但畢竟是線上服務，偶爾會發生服務中斷或延遲等狀況，這篇要來教你怎麼把MyMonero的金鑰匯入到官方的GUI錢包。 首先必須說明一點，Mymonero用的種子碼是舊式的13字記憶種子碼(seed)，而官方的錢包是25字種子碼，所以MyMonero的13字並無法適用一般的25字種子碼的回復方法，必須從MyMonero網站上取得">
+  <meta name="description" content="2026&#x2F;12&#x2F;23 更新：MyMonero 已停止服務，本文從網站取得金鑰的步驟已無法使用。 MyMonero 已於 2026 年 1 月 6 日停止服務，並宣布於 2 月 6 日銷毀伺服器上的所有資料（官方公告）。資金記錄在區塊鏈上，不會因為網站關閉而消失，只要你還保有種子碼或金鑰，就能用其他錢包取回。 如果你還有資金在 MyMonero 錢包裡    有 25 字種子碼：可依照 Cake W">
 <meta property="og:type" content="article">
-<meta property="og:title" content="將MyMonero網頁版錢包匯入至GUI錢包">
+<meta property="og:title" content="將MyMonero網頁版錢包匯入至GUI錢包（MyMonero已停止服務）">
 <meta property="og:url" content="https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/">
 <meta property="og:site_name" content="Monero - 台灣正體中文站">
-<meta property="og:description" content="MyMonero是許多人使用的熱門網頁版錢包，使用上方便不須煩惱同步問題，但畢竟是線上服務，偶爾會發生服務中斷或延遲等狀況，這篇要來教你怎麼把MyMonero的金鑰匯入到官方的GUI錢包。 首先必須說明一點，Mymonero用的種子碼是舊式的13字記憶種子碼(seed)，而官方的錢包是25字種子碼，所以MyMonero的13字並無法適用一般的25字種子碼的回復方法，必須從MyMonero網站上取得">
+<meta property="og:description" content="2026&#x2F;12&#x2F;23 更新：MyMonero 已停止服務，本文從網站取得金鑰的步驟已無法使用。 MyMonero 已於 2026 年 1 月 6 日停止服務，並宣布於 2 月 6 日銷毀伺服器上的所有資料（官方公告）。資金記錄在區塊鏈上，不會因為網站關閉而消失，只要你還保有種子碼或金鑰，就能用其他錢包取回。 如果你還有資金在 MyMonero 錢包裡    有 25 字種子碼：可依照 Cake W">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://xmr-tw.org/images/site/og_image.png">
 <meta property="article:published_time" content="2017-12-05T05:32:55.000Z">
-<meta property="article:modified_time" content="2026-12-12T00:41:14.760Z">
+<meta property="article:modified_time" content="2026-12-23T01:00:00.000Z">
 <meta property="article:author" content="XMR-TW.org">
 <meta property="article:tag" content="GUI錢包">
 <meta property="article:tag" content="mymonero">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://xmr-tw.org/images/site/og_image.png">
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"將MyMonero網頁版錢包匯入至GUI錢包","url":"https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/"},"datePublished":"2017-12-05T05:32:55.000Z","dateModified":"2026-12-12T00:41:14.760Z","inLanguage":"zh-TW","author":{"@type":"Organization","name":"XMR-TW.org","url":"https://xmr-tw.org/"},"publisher":{"@type":"Organization","name":"Monero - 台灣正體中文站","url":"https://xmr-tw.org/","logo":{"@type":"ImageObject","url":"https://xmr-tw.org/images/site/og_image.png"}},"image":"https://xmr-tw.org/images/site/og_image.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"將MyMonero網頁版錢包匯入至GUI錢包（MyMonero已停止服務）","url":"https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/"},"datePublished":"2017-12-05T05:32:55.000Z","dateModified":"2026-12-23T01:00:00.000Z","inLanguage":"zh-TW","author":{"@type":"Organization","name":"XMR-TW.org","url":"https://xmr-tw.org/"},"publisher":{"@type":"Organization","name":"Monero - 台灣正體中文站","url":"https://xmr-tw.org/","logo":{"@type":"ImageObject","url":"https://xmr-tw.org/images/site/og_image.png"}},"image":"https://xmr-tw.org/images/site/og_image.png"}</script>
   
   <link rel="manifest" href="/manifest.json">
   <link rel="shortcut icon" sizes="192x192" href="/images/site/favicons/favicon-192.png">
@@ -91,7 +91,7 @@
         
   
     <h1 class="article-title" itemprop="name">
-      將MyMonero網頁版錢包匯入至GUI錢包
+      將MyMonero網頁版錢包匯入至GUI錢包（MyMonero已停止服務）
     </h1>
   
 
@@ -99,7 +99,25 @@
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p><a target="_blank" rel="noopener" href="https://mymonero.com/">MyMonero</a>是許多人使用的熱門網頁版錢包，使用上方便不須煩惱同步問題，但畢竟是線上服務，偶爾會發生服務中斷或延遲等狀況，這篇要來教你怎麼把MyMonero的金鑰匯入到官方的GUI錢包。 首先必須說明一點，Mymonero用的種子碼是舊式的13字記憶種子碼(seed)，而官方的錢包是25字種子碼，所以MyMonero的13字並無法適用一般的25字種子碼的回復方法，必須從MyMonero網站上取得個別的金鑰來匯入GUI錢包。</p>
+        <p><strong>2026/12/23 更新：MyMonero 已停止服務，本文從網站取得金鑰的步驟已無法使用。</strong></p>
+<p>MyMonero 已於 2026 年 1 月 6 日停止服務，並宣布於 2 月 6 日銷毀伺服器上的所有資料（<a target="_blank" rel="noopener" href="https://blog.cakewallet.com/announcing-mymoneros-sunset-and-stewardship-transition-to-cake-wallet/">官方公告</a>）。資金記錄在區塊鏈上，不會因為網站關閉而消失，只要你還保有種子碼或金鑰，就能用其他錢包取回。</p>
+<p><strong>如果你還有資金在 MyMonero 錢包裡</strong></p>
+<ul>
+<li>  <strong>有 25 字種子碼</strong>：可依照 <a target="_blank" rel="noopener" href="https://docs.cakewallet.com/tutorials/mymonero/">Cake Wallet 的 MyMonero 移轉教學</a>回復錢包。</li>
+<li>  <strong>有先前匯出的地址與金鑰（view key、spend key）</strong>：可從下方「啟動 GUI 錢包」的步驟開始，用金鑰還原到官方 GUI 錢包。記得填入 spend key，還原後才能動用資金。</li>
+<li><strong>只有 13 字種子碼</strong>：這是 MyMonero 專用的格式，推導金鑰的方式與一般 25 字種子碼不同，需要先用工具轉換出金鑰。<a target="_blank" rel="noopener" href="https://docs.getmonero.org/mnemonics/mymonero/">Monero 官方文件</a>列出的轉換工具可以離線使用：<ol>
+<li> 從該文件連結的 GitHub 專案下載 ZIP 壓縮檔，並依專案說明核對檔案的 GPG 簽章。</li>
+<li> 解壓縮後中斷電腦的網路連線，再開啟資料夾裡的網頁檔，全程在離線狀態下操作。</li>
+<li> 確認算出的地址與你原本的 MyMonero 地址完全相同後，再用得到的金鑰還原錢包。</li>
+</ol>
+</li>
+</ul>
+<p>種子碼與金鑰等同於你的資金，請只在自己信任的錢包軟體或離線工具中輸入，不需要提供給任何網站或個人。</p>
+<span id="more"></span>
+
+<hr>
+<p><strong>以下為 2017 年的原文，僅供參考：</strong></p>
+<p>MyMonero是許多人使用的熱門網頁版錢包，使用上方便不須煩惱同步問題，但畢竟是線上服務，偶爾會發生服務中斷或延遲等狀況，這篇要來教你怎麼把MyMonero的金鑰匯入到官方的GUI錢包。 首先必須說明一點，Mymonero用的種子碼是舊式的13字記憶種子碼(seed)，而官方的錢包是25字種子碼，所以MyMonero的13字並無法適用一般的25字種子碼的回復方法，必須從MyMonero網站上取得個別的金鑰來匯入GUI錢包。</p>
 <ul>
 <li>  點選從網站上的右上角Account/Account Details</li>
 </ul>
@@ -136,11 +154,14 @@
 <ul>
 <li>  需額外注意的是，用金鑰還原的錢包不會有種子碼資訊，因為從種子碼到金鑰是無法逆向解密的。所以從MyMonero取出金鑰匯入之後，原本的種子碼還是要收好以備不時之需喔！</li>
 </ul>
-<p><img src="/2017/12/05/mymonero-import-to-gui/8.png" class=""></p> 若你對GUI錢包的使用不熟悉，可以參考[GUI錢包的使用教學](https://lafudoci.gitbooks.io/monero-xmr/content/full-monero-client-gui.html) 與 [遠端節點的使用](https://xmr-tw.org/2017/09/10/monero-gui-remote-node/)。
+<p><img src="/2017/12/05/mymonero-import-to-gui/8.png" class=""></p>
+
+<p>若你對GUI錢包的使用不熟悉，可以參考<a target="_blank" rel="noopener" href="https://lafudoci.gitbooks.io/monero-xmr/content/full-monero-client-gui.html">GUI錢包的使用教學</a> 與 <a href="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/">遠端節點的使用</a>。</p>
+
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/" data-id="cmxtvqkdw002l9oh5aw04euld" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/12/05/mymonero-import-to-gui/" data-id="cmxzbv4g3002m3z7dd0v4babp" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/mymonero/" rel="tag">mymonero</a></li></ul>

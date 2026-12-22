@@ -7,16 +7,16 @@
   <title>Monero GUI錢包使用遠端節點教學 | Monero - 台灣正體中文站</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/">
-  <meta name="description" content="在使用錢包時，需要將錢包程式與區塊鏈處於同步的狀態但下載完整的區塊鏈需要不少時間與硬碟空間以目前來說Monero的資料庫的容量約為27GB，通常至少需要一天的時間才能完成同步因此很多時候改用遠端的節點來快速同步就是一個很方便的功能    這邊簡單釐清一下錢包與節點的概念:   錢包軟體 &#x3D; 錢包介面 + 區塊鏈同步程式(節點)   當你執行錢包軟體時，錢包內建的節點程式會透過點對點(p2p)的方式">
+  <meta name="description" content="在使用錢包時，需要將錢包程式與區塊鏈處於同步的狀態但下載完整的區塊鏈需要不少時間與硬碟空間以 2026 年 10 月來說，Monero 完整區塊鏈約需 265 GiB，修剪過（pruned）的也要約 105 GiB，首次同步可能需要數天因此很多時候改用遠端的節點來快速同步就是一個很方便的功能    這邊簡單釐清一下錢包與節點的概念:   錢包軟體 &#x3D; 錢包介面 + 區塊鏈同步程式(節點)   當你">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Monero GUI錢包使用遠端節點教學">
 <meta property="og:url" content="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/">
 <meta property="og:site_name" content="Monero - 台灣正體中文站">
-<meta property="og:description" content="在使用錢包時，需要將錢包程式與區塊鏈處於同步的狀態但下載完整的區塊鏈需要不少時間與硬碟空間以目前來說Monero的資料庫的容量約為27GB，通常至少需要一天的時間才能完成同步因此很多時候改用遠端的節點來快速同步就是一個很方便的功能    這邊簡單釐清一下錢包與節點的概念:   錢包軟體 &#x3D; 錢包介面 + 區塊鏈同步程式(節點)   當你執行錢包軟體時，錢包內建的節點程式會透過點對點(p2p)的方式">
+<meta property="og:description" content="在使用錢包時，需要將錢包程式與區塊鏈處於同步的狀態但下載完整的區塊鏈需要不少時間與硬碟空間以 2026 年 10 月來說，Monero 完整區塊鏈約需 265 GiB，修剪過（pruned）的也要約 105 GiB，首次同步可能需要數天因此很多時候改用遠端的節點來快速同步就是一個很方便的功能    這邊簡單釐清一下錢包與節點的概念:   錢包軟體 &#x3D; 錢包介面 + 區塊鏈同步程式(節點)   當你">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://xmr-tw.org/images/site/og_image.png">
 <meta property="article:published_time" content="2017-09-10T15:51:07.000Z">
-<meta property="article:modified_time" content="2026-12-12T00:41:14.758Z">
+<meta property="article:modified_time" content="2026-12-23T01:00:00.000Z">
 <meta property="article:author" content="XMR-TW.org">
 <meta property="article:tag" content="GUI錢包">
 <meta property="article:tag" content="輕錢包">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://xmr-tw.org/images/site/og_image.png">
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Monero GUI錢包使用遠端節點教學","url":"https://xmr-tw.org/2017/09/10/monero-gui-remote-node/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xmr-tw.org/2017/09/10/monero-gui-remote-node/"},"datePublished":"2017-09-10T15:51:07.000Z","dateModified":"2026-12-12T00:41:14.758Z","inLanguage":"zh-TW","author":{"@type":"Organization","name":"XMR-TW.org","url":"https://xmr-tw.org/"},"publisher":{"@type":"Organization","name":"Monero - 台灣正體中文站","url":"https://xmr-tw.org/","logo":{"@type":"ImageObject","url":"https://xmr-tw.org/images/site/og_image.png"}},"image":"https://xmr-tw.org/images/site/og_image.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Monero GUI錢包使用遠端節點教學","url":"https://xmr-tw.org/2017/09/10/monero-gui-remote-node/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xmr-tw.org/2017/09/10/monero-gui-remote-node/"},"datePublished":"2017-09-10T15:51:07.000Z","dateModified":"2026-12-23T01:00:00.000Z","inLanguage":"zh-TW","author":{"@type":"Organization","name":"XMR-TW.org","url":"https://xmr-tw.org/"},"publisher":{"@type":"Organization","name":"Monero - 台灣正體中文站","url":"https://xmr-tw.org/","logo":{"@type":"ImageObject","url":"https://xmr-tw.org/images/site/og_image.png"}},"image":"https://xmr-tw.org/images/site/og_image.png"}</script>
   
   <link rel="manifest" href="/manifest.json">
   <link rel="shortcut icon" sizes="192x192" href="/images/site/favicons/favicon-192.png">
@@ -100,29 +100,40 @@
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>在使用錢包時，需要將錢包程式與區塊鏈處於同步的狀態<br>但下載完整的區塊鏈需要不少時間與硬碟空間<br>以目前來說Monero的資料庫的容量約為27GB，通常至少需要一天的時間才能完成同步<br>因此很多時候改用遠端的節點來快速同步就是一個很方便的功能</p>
+        <p>在使用錢包時，需要將錢包程式與區塊鏈處於同步的狀態<br>但下載完整的區塊鏈需要不少時間與硬碟空間<br>以 2026 年 10 月來說，Monero 完整區塊鏈約需 265 GiB，修剪過（pruned）的也要約 105 GiB，首次同步可能需要數天<br>因此很多時候改用遠端的節點來快速同步就是一個很方便的功能</p>
 <p>   這邊簡單釐清一下錢包與節點的概念: </p>
 <p> <strong>錢包軟體 = 錢包介面 + 區塊鏈同步程式(節點)</strong> </p>
 <p> 當你執行錢包軟體時，錢包內建的節點程式會透過點對點(p2p)的方式與其他節點交換資訊<br> 每當有新區塊產生並發佈到網路上時，收到資訊的節點就會把新區塊加入資料庫<br> 因此每個節點都保存了整個區塊鏈的所有交易資訊可供其他節點取用  <br> 但也因為節點會需要花費頻寬與硬碟空間 </p>
 <p> <strong>所以許多人並不會架設完整節點，而是直接將錢包連接至現成的節點</strong> </p>
 <p> 可以是私人的節點或是公用的節點 </p>
-<p> <strong>如此一來，使用錢包的時候就再也不需要同步完整個區塊鏈資料庫</strong><br> <strong>只需要從現有的節點中掃描交易資訊，通常數秒鐘就可以完成同步以開始使用錢包</strong><br> <strong>這就是俗稱的輕錢包，一般常見的手機錢包都是利用這種模式達到快速同步的目的</strong> </p>
+<p> <strong>如此一來，使用錢包的時候就再也不需要同步完整個區塊鏈資料庫</strong><br> <strong>只需要從現有的節點中掃描交易資訊，就可以開始使用錢包</strong><br> <strong>這就是俗稱的輕錢包，一般常見的手機錢包都是利用這種模式達到快速同步的目的</strong> </p>
 <p> 以下我們就要來教你怎麼使用遠端的節點   </p>
-<p> 首先你需要有一個現成節點的IP<br> 你可以自己在某一台長時間待機的電腦執行monerod程式後找到可以存取的IP<br> 也可以使用本站提供的<a href="https://xmr-tw.org/nodes/">公用節點IP</a> </p>
-<p> 以下教學將以本站公用節點作為範例</p>
+<p> 使用遠端節點時，私鑰仍留在你的錢包裡，節點無法動用你的資金<br> 如果你重視隱私，也推薦<a href="https://xmr-tw.org/2017/11/23/monerod-node-guide/">自己架設節點</a>，錢包的查詢就只會送到自己的電腦 </p>
+<p> 首先你需要有一個現成節點的位址<br> 你可以自己在某一台長時間待機的電腦執行monerod程式後找到可以存取的IP<br> 也可以使用本站提供的<a href="https://xmr-tw.org/nodes/">公共節點</a> </p>
+<p> 以下教學將以本站公共節點的 HTTPS 加密連線作為範例<br> Tor 連線與其他錢包（Cake Wallet、Feather Wallet）的設定方式請見<a href="https://xmr-tw.org/nodes/">公共節點頁面</a> </p>
 <ol>
 <li><h4 id="若你是使用CLI指令介面的錢包"><a href="#若你是使用CLI指令介面的錢包" class="headerlink" title="若你是使用CLI指令介面的錢包:"></a>若你是使用CLI指令介面的錢包:</h4><p> 請在CLI錢包程式的目錄中建立一個bat檔，內容如下</p>
-<p>  <code>monero-wallet-cli.exe --daemon-host node1.xmr-tw.org</code> </p>
+<p>  <code>monero-wallet-cli.exe --daemon-address node1.xmr-tw.org:443 --daemon-ssl enabled --daemon-ssl-allow-any-cert</code> </p>
+<p> 這是最簡單的設定方式，連線全程加密，適合一般使用。<br> 使用公共 Wi-Fi 等不信任的網路時，建議開啟憑證驗證或改走 Tor，設定方法請見<a href="https://xmr-tw.org/nodes/#verify-cert">選擇適合你的連線方式</a>。</p>
 <p> 以後只要利用這個bat檔啟動錢包程式就會是用本站的節點進行同步啦!</p>
 </li>
-<li><h4 id="若你是使用GUI錢包"><a href="#若你是使用GUI錢包" class="headerlink" title="若你是使用GUI錢包:"></a>若你是使用GUI錢包:</h4><p> 請至設定頁中 <p><img src="/2017/09/10/monero-gui-remote-node/v012GUI_remote_node.png" class=""></p> 若已啟動本機節點，請點選停止本機節點後<br> 區塊鏈同步位置填入<code>node1.xmr-tw.org</code>與<code>18081</code>即可按下連接開始使用遠端節點</p>
+<li><h4 id="若你是使用GUI錢包"><a href="#若你是使用GUI錢包" class="headerlink" title="若你是使用GUI錢包:"></a>若你是使用GUI錢包:</h4><p> 請至設定頁中的「節點」分頁，選擇「遠端節點」並按下「新增遠端節點」，填入以下資訊後即可開始使用:</p>
+<ul>
+<li>  位址: <code>node1.xmr-tw.org</code></li>
+<li>  通訊埠: <code>443</code></li>
+<li>  節點登入名稱與密碼: 留空</li>
+<li>  「標記為信任的節點」選項: 保持不勾選，連接自己架設的節點時再勾選</li>
+</ul>
+<p> GUI錢包會優先使用 SSL 加密連線，若想要固定只用加密連線，可以改用上面的CLI指令。各版本的介面文字可能略有不同。</p>
 </li>
 </ol>
+<p>如果你要連接的是自己架設的節點，請把位址換成該台電腦的 IP，通訊埠則是節點預設的 <code>18081</code>。</p>
+<p>如果你先前依照本文的舊版內容，使用 <code>18081</code> 埠連接本站的 <code>node1.xmr-tw.org</code>，建議改用上面的 <code>443</code> 埠，連線就會加密。</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/" data-id="cmxtvqkdq001i9oh51z1b5uge" class="article-share-link">Share</a>
+      <a data-url="https://xmr-tw.org/2017/09/10/monero-gui-remote-node/" data-id="cmxzbv4fw001j3z7df6ob9lcb" class="article-share-link">Share</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GUI%E9%8C%A2%E5%8C%85/" rel="tag">GUI錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BC%95%E9%8C%A2%E5%8C%85/" rel="tag">輕錢包</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%81%A0%E7%AB%AF%E7%AF%80%E9%BB%9E/" rel="tag">遠端節點</a></li></ul>
